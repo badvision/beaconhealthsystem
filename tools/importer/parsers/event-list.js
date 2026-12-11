@@ -94,6 +94,14 @@ export default function parse(element, { document }) {
     if (venue) cells.push(['Venue', venue]);
   }
 
+  // organizer page view (/organizer/<slug>/): pre-filter on the organizer name (header title,
+  // optional; any catalog piece of the view resolves to the same .tribe-events-view)
+  if (view.matches('.tribe-events-view--organizer')) {
+    const orgTitle = view.querySelector('.tribe-events-header__title-text, .tribe-events-header__title h1');
+    const organizer = clean(orgTitle && orgTitle.textContent);
+    if (organizer) cells.push(['Organizer', organizer]);
+  }
+
   // one count per event: list rows (li) when present, else the event articles / photo tiles
   // (a list row wraps its article, so counting both doubled the page size)
   const rows = view.querySelectorAll('.tribe-events-calendar-list__event-row');

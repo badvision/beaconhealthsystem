@@ -64154,7 +64154,303 @@
         "https://www.beaconhealthsystem.org/organizer/test/"
       ],
       "description": "Event organizer page: organizer name and contact details with their upcoming events",
-      "blocks": []
+      "blocks": [
+        {
+          "name": "alert-banner",
+          "instances": [
+            "section.header-notice"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/organizer/20488/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-cancer-care/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-community-impact/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-health-system/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-sports-performance/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/bridget-hardy/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/del-stukel/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/kristyn-beaver/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mayes/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mrozinski/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/sunburst-races/": [
+              "body > div.wrapper > div > section"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/test/": [
+              "body > div.wrapper > div > section"
+            ]
+          }
+        },
+        {
+          "name": "organizer-details",
+          "instances": [
+            "div.tribe-events-view div.tribe-events-pro-organizer__meta"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/organizer/20488/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-cancer-care/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-community-impact/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-health-system/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-sports-performance/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/bridget-hardy/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/del-stukel/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/kristyn-beaver/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mayes/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mrozinski/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/sunburst-races/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/test/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-pro-organizer__meta.tribe-common-g-row.tribe-events-pro-organizer__meta--has-details"
+            ]
+          }
+        },
+        {
+          "name": "event-list",
+          "instances": [
+            "div.tribe-events-view .tribe-events-c-top-bar",
+            "div.tribe-events-view .tribe-events-c-subscribe-dropdown__container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/organizer/20488/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-email-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-cancer-care/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-phone-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-community-impact/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-health-system/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-sports-performance/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/bridget-hardy/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/del-stukel/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/kristyn-beaver/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mayes/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-email-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mrozinski/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-email-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/sunburst-races/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-website-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/test/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__messages.tribe-events-c-messages.tribe-common-b2.tribe-events-pro-organizer__meta-email-icon-svg",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ]
+          }
+        },
+        {
+          "name": "cards-teaser",
+          "instances": [
+            "div.be-related-link-container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/organizer/20488/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-cancer-care/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-community-impact/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-health-system/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/beacon-sports-performance/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/bridget-hardy/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/del-stukel/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/kristyn-beaver/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mayes/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/morgan-mrozinski/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/sunburst-races/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ],
+            "https://www.beaconhealthsystem.org/organizer/test/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "notice",
+          "name": "notice",
+          "selector": [
+            "section.header-notice"
+          ],
+          "style": null,
+          "blocks": [
+            "alert-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "events",
+          "name": "organizer events view (organizer name h1, back link, organizer meta, events from this organizer)",
+          "selector": [
+            "div.tribe-events-view"
+          ],
+          "style": "organizer-view",
+          "blocks": [
+            "organizer-details",
+            "event-list"
+          ],
+          "defaultContent": [
+            "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__title",
+            "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > nav",
+            "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--organizer.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.tribe-events-pro.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__content-title",
+            "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-block-header"
+          ]
+        },
+        {
+          "id": "related-links",
+          "name": "related links",
+          "selector": [
+            "div.be-ix-link-block"
+          ],
+          "style": "pale-blue",
+          "blocks": [
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.beaconhealthsystem.org/organizer/20488/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/beacon-cancer-care/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/beacon-community-impact/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/beacon-health-system/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/beacon-sports-performance/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/bridget-hardy/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/del-stukel/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/kristyn-beaver/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/morgan-mayes/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/morgan-mrozinski/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/sunburst-races/": [
+          "div.geo-modal"
+        ],
+        "https://www.beaconhealthsystem.org/organizer/test/": [
+          "div.geo-modal"
+        ]
+      }
     },
     {
       "name": "content-page",

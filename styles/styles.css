@@ -1051,31 +1051,31 @@ main > .section.location-nearby .location-cards-card-body p:last-child a:any-lin
 /* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
 
 /* name h1 42/58 bold, back link 16px, meta box, 'Events at this venue' (source at 1280) */
-main > .section.venue-view {
+main > .section:is(.venue-view, .organizer-view) {
   padding-top: 35px;
 }
 
-main > .section.venue-view > .default-content-wrapper:first-child h1 {
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child h1 {
   margin: 0 0 16px;
   font-size: 42px;
   line-height: 58px;
 }
 
-main > .section.venue-view > .default-content-wrapper:first-child p {
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child p {
   margin: 0 0 12px;
 }
 
-main > .section.venue-view > .default-content-wrapper:first-child p a:any-link {
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child p a:any-link {
   color: #141827;
   text-decoration: none;
 }
 
-main > .section.venue-view > .default-content-wrapper:first-child p a:hover {
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child p a:hover {
   text-decoration: underline;
 }
 
 @media (width < 900px) {
-  main > .section.venue-view > .default-content-wrapper:first-child h1 {
+  main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child h1 {
     font-size: 28px;
     line-height: 1.3;
   }

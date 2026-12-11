@@ -10,7 +10,7 @@
  * duplicate prev/next bar (#tribe-events-header, display:none on the live site).
  *
  * afterMetadata: rebuilds the metadata block with the event-list query-index fields:
- * Title, Description, Image, Start Date, End Date, All Day, Venue, City, Category, Template.
+ * Title, Description, Image, Start Date, End Date, All Day, Venue, Organizer, City, Category, Template.
  */
 
 function clean(t) {
@@ -82,6 +82,9 @@ function collect(document) {
     endDate,
     allDay,
     venue: decodeEntities(document, location.name),
+    // organizer name(s) for the organizer views' event-list pre-filter (index column 'organizer')
+    organizers: (Array.isArray(node.organizer) ? node.organizer : [node.organizer])
+      .map((o) => decodeEntities(document, (o && o.name) || '')).map(clean).filter(Boolean),
     city: clean(address.addressLocality),
     categories: [...new Set(categories)],
   };
@@ -112,6 +115,7 @@ function afterMetadata(main, document, ev, templateName) {
   if (ev.endDate) out['End Date'] = ev.endDate;
   if (ev.allDay) out['All Day'] = 'true';
   if (ev.venue) out.Venue = ev.venue;
+  if (ev.organizers && ev.organizers.length) out.Organizer = ev.organizers.join(', ');
   if (ev.city) out.City = ev.city;
   if (ev.categories.length) out.Category = ev.categories.join(', ');
   if (templateName) out.Template = templateName;

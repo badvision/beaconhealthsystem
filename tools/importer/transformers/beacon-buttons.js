@@ -1,0 +1,26 @@
+/* eslint-disable */
+/* global WebImporter */
+
+/**
+ * Beacon button links: the boilerplate's decorateButtons only buttonizes links authored with
+ * formatting, so wrap the source's button-styled links in <strong> (primary) or <em> (secondary).
+ * Runs in beforeTransform, before parsers, so block cells carry the formatting. Wrapping an <a>
+ * in <strong> keeps element sibling counts, so catalog :nth-child selectors are unaffected.
+ */
+const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.cta-footer';
+const SECONDARY_CLASSES = ['button-white'];
+
+// eslint-disable-next-line no-unused-vars
+export default function transform(hookName, element, payload) {
+  if (hookName !== 'beforeTransform') return;
+  const doc = element.ownerDocument || element;
+  const root = doc.body || element;
+  root.querySelectorAll(PRIMARY).forEach((a) => {
+    if (a.closest('strong, em, header, footer, nav')) return;
+    if (a.querySelector('img') || !a.textContent.trim()) return;
+    const secondary = SECONDARY_CLASSES.some((c) => a.classList.contains(c));
+    const wrap = doc.createElement(secondary ? 'em' : 'strong');
+    a.replaceWith(wrap);
+    wrap.append(a);
+  });
+}

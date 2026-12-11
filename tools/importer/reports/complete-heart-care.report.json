@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/complete-heart-care/",
+  "path": "complete-heart-care",
+  "timestamp": "2026-12-11T04:23:50.395Z",
+  "title": "Complete heart care > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-provider"
+  ],
+  "importScript": "c3ebbab3ca05"
+}

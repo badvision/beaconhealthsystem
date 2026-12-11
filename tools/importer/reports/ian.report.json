@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/ian/",
+  "path": "ian",
+  "timestamp": "2026-12-11T04:24:47.119Z",
+  "title": "Ian > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "columns-callout",
+    "embed-form"
+  ],
+  "importScript": "c3ebbab3ca05"
+}

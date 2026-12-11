@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/heart-vascular-stroke-care/",
+  "path": "heart-vascular-stroke-care",
+  "timestamp": "2026-12-11T04:27:02.265Z",
+  "title": "Heart, Vascular and Stroke Care | Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-provider",
+    "cards-provider",
+    "location-cards"
+  ],
+  "importScript": "c3ebbab3ca05"
+}

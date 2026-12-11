@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/library/",
+  "path": "library",
+  "timestamp": "2026-12-11T04:25:58.670Z",
+  "title": "Library > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "library-index"
+  ],
+  "importScript": "c3ebbab3ca05"
+}

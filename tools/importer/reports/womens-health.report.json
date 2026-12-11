@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/womens-health/",
+  "path": "womens-health",
+  "timestamp": "2026-12-11T04:25:00.168Z",
+  "title": "Women's health > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-provider",
+    "cards-provider",
+    "accordion-faq",
+    "accordion-faq",
+    "accordion-faq"
+  ],
+  "importScript": "c3ebbab3ca05"
+}

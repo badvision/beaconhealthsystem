@@ -16,6 +16,7 @@ import columnsCalloutParser from './parsers/columns-callout.js';
 import embedFormParser from './parsers/embed-form.js';
 import libraryIndexParser from './parsers/library-index.js';
 import eventDetailsParser from './parsers/event-details.js';
+import beaconButtonsTransformer from './transformers/beacon-buttons.js';
 import beaconCleanupTransformer from './transformers/beacon-cleanup.js';
 import beaconSectionsTransformer from './transformers/beacon-sections.js';
 
@@ -1776,7 +1777,7 @@ const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
 const correctionTransformers = [];
-const transformers = [beaconCleanupTransformer, ...lateTransformers, ...correctionTransformers];
+const transformers = [beaconButtonsTransformer, beaconCleanupTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.

@@ -1,0 +1,27 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/transforming-community-health/",
+  "path": "transforming-community-health",
+  "timestamp": "2026-12-11T04:26:07.896Z",
+  "title": "transforming-community-health > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "article-list",
+    "hero-banner",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "c3ebbab3ca05"
+}

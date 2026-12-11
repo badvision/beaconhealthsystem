@@ -168,6 +168,9 @@ export default function parse(el, { document }) {
   const cells = [];
   cells.push([background || '']);
   if (content.length) cells.push([content]);
-  const block = WebImporter.Blocks.createBlock(document, { name: 'hero-banner', cells });
+  // landing-page "Inspire" story headers (div.inspire-hdr: black 80px name over a light photo,
+  // blue "Play Full Video" button) -> light option (no panel, dark text)
+  const light = element.matches('.inspire-hdr') || !!element.querySelector('.inspire-hdr') || !!element.closest('.inspire-hdr');
+  const block = WebImporter.Blocks.createBlock(document, { name: light ? 'hero-banner (light)' : 'hero-banner', cells });
   element.replaceWith(block);
 }

@@ -13,7 +13,7 @@ Single block table. Content: Row 1: background image (or a link to an .mp4 video
 | Variation | Option class |
 | --- | --- |
 | Panel | `panel` |
-| Light | `light` |
+| Light (dark text over a light photo, square blue button; landing-page story headers) | `light` |
 | Panel 2 | `panel-2` |
 
 ## Universal Editor fields

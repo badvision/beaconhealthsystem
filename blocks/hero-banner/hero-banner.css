@@ -171,3 +171,28 @@ main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-pane
     line-height: 72px;
   }
 }
+
+/* light: landing-page story header (source .inspire-hdr) — black name over a light photo and a
+   square blue "Play Full Video" button (source: 80px/700 h1, 24px button, 10px 25px padding) */
+main .hero-banner.light .hero-banner-panel :is(h1, h2, h3, h4, p) {
+  color: var(--text-color);
+}
+
+main .hero-banner.light .hero-banner-panel a:any-link {
+  display: inline-block;
+  padding: 10px 25px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--beacon-blue);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+@media (width >= 900px) {
+  main .hero-banner.light .hero-banner-panel h1 {
+    font-size: 80px;
+    line-height: 1.2;
+  }
+}

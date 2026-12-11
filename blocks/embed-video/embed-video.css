@@ -1,3 +1,5 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
 /* embed-video: structural styles only */
 .embed-video {
   display: flex;
@@ -107,4 +109,15 @@
 .embed-video.background .embed-video-media {
   max-width: 1064px;
   margin: 0 auto;
+}
+
+/* ---- Beacon design pass (source: full-width YouTube/Google embeds, 600px tall on desktop) ---- */
+main .embed-video .embed-video-frame iframe {
+  border: 0;
+}
+
+@media (width >= 900px) {
+  main .embed-video .embed-video-google {
+    min-height: 600px;
+  }
 }

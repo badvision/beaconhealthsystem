@@ -175,6 +175,9 @@ function afterCleanup(document) {
     '[class*="cookie-consent"]',
     '[class*="cookie-banner"]',
     '#CybotCookiebotDialog',
+    // slider controls (slick)
+    'ul.slick-dots',
+    '.slick-arrow',
     // tracking / SDK capsules
     '#be_sdkms_capsule',
     '[id="be:sdk_is"]',
@@ -192,6 +195,31 @@ function afterCleanup(document) {
     'iframe[width="0"]',
     'iframe[height="0"]',
   ]);
+
+  // Script-injected consent banner ("We Value Your Privacy") has no stable id: find its heading,
+  // then remove the outermost ancestor that still only holds the banner (it has Accept/Reject text).
+  document.querySelectorAll('h1, h2, h3, h4, p, div, span').forEach((el) => {
+    if (!el.isConnected || !/^\s*We Value Your Privacy\s*$/i.test(el.textContent)) return;
+    let box = el;
+    while (box.parentElement && box.parentElement !== document.body
+      && box.parentElement.textContent.length < 1500
+      && /accept/i.test(box.parentElement.textContent)) {
+      box = box.parentElement;
+    }
+    if (/accept|reject/i.test(box.textContent) || box === el) {
+      // when the banner was flattened, also drop its following siblings up to the privacy link
+      if (box === el) {
+        let next = el.nextElementSibling;
+        while (next && /cookies|accept|reject|preferences|privacy policy/i.test(next.textContent)
+          && next.textContent.length < 600) {
+          const after = next.nextElementSibling;
+          next.remove();
+          next = after;
+        }
+      }
+      box.remove();
+    }
+  });
 
   // strip tracking attributes
   document.querySelectorAll('*').forEach((el) => {

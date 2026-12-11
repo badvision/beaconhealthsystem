@@ -1,3 +1,5 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
 /* embed-form: structural styles only */
 .embed-form {
   display: grid;
@@ -36,4 +38,13 @@
 /* alt: form only, constrained width */
 .embed-form.alt {
   max-width: 720px;
+}
+
+/* ---- Beacon design pass ---- */
+main .embed-form #bbox-root {
+  min-height: 400px;
+}
+
+main .embed-form .embed-form-image img {
+  border-radius: 15px;
 }

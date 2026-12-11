@@ -1,3 +1,5 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
 /* columns-callout: structural layout only; brand styling comes from the design pass */
 .columns-callout .columns-callout-list {
   display: grid;
@@ -69,5 +71,42 @@
   .columns-callout.columns-callout-4-cols .columns-callout-list,
   .columns-callout.red .columns-callout-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Beacon design pass (source: #inspire-row-4col patient-story columns) ---- */
+main .columns-callout {
+  padding: 0;
+}
+
+main .columns-callout img {
+  max-width: 100%;
+}
+
+main .columns-callout .columns-callout-media img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+}
+
+main .columns-callout .columns-callout-body h4,
+main .columns-callout .columns-callout-body h4 a:any-link {
+  margin: 22px 0 0;
+  color: var(--beacon-blue);
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+  text-decoration: underline;
+}
+
+main .columns-callout .columns-callout-quote blockquote,
+main .columns-callout .columns-callout-body strong {
+  font-size: var(--heading-font-size-m);
+  font-weight: 900;
+  line-height: var(--heading-line-height-m);
+}
+
+@media (width >= 600px) {
+  main .columns-callout {
+    padding: 0 48px;
   }
 }

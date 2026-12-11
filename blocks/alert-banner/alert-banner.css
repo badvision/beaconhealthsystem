@@ -1,12 +1,13 @@
-/* structural only: colour hooks are custom properties for the design pass */
+/* default: the source site notice (section.header-notice) — plain white strip, blue link */
 .alert-banner {
-  --alert-banner-bg: var(--light-color, #eee);
+  --alert-banner-bg: transparent;
   --alert-banner-fg: var(--text-color, inherit);
   --alert-banner-link: var(--link-color, inherit);
 
   background-color: var(--alert-banner-bg);
   color: var(--alert-banner-fg);
-  padding: 0.75rem 1rem;
+  font-size: 16px;
+  line-height: 26px;
 }
 
 .alert-banner .alert-banner-content {
@@ -14,16 +15,22 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 1rem;
-  max-width: var(--max-content-width, 1200px);
-  margin: 0 auto;
+  margin: 0;
+  padding: 10px 40px;
 }
 
 .alert-banner .alert-banner-content > * {
   margin: 0;
 }
 
-.alert-banner .alert-banner-content a {
+.alert-banner .alert-banner-content a:any-link {
   color: var(--alert-banner-link);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.alert-banner .alert-banner-content a:hover {
+  color: var(--link-hover-color);
 }
 
 .alert-banner.alt .alert-banner-content,

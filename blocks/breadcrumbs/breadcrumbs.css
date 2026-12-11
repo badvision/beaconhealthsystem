@@ -1,21 +1,53 @@
+/* breadcrumbs: grey full-bleed bar (source #breadcrumbs) */
+.breadcrumbs {
+  background-color: rgb(207 207 205);
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 26px;
+}
+
 .breadcrumbs ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   margin: 0;
-  padding: 12px 0;
+  padding: 4px 26px;
   list-style: none;
+}
+
+.breadcrumbs li {
+  font-size: 16px;
+  line-height: 26px;
 }
 
 .breadcrumbs li + li::before {
   content: '>';
-  margin: 0 6px;
+  margin: 0 4px;
+  color: var(--text-color);
+}
+
+.breadcrumbs a:any-link {
+  color: var(--link-color);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--link-hover-color);
 }
 
 .breadcrumbs [aria-current='page'] {
-  font-weight: bold;
+  font-weight: 700;
 }
 
 .breadcrumbs.yellow {
   padding: 0 16px;
+}
+
+@media (width >= 900px) {
+  .breadcrumbs ol {
+    max-width: 1238px;
+    margin: 0 auto;
+    padding: 14.5px 0;
+  }
 }

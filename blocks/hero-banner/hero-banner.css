@@ -1,3 +1,5 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
 /* hero-banner: structural layout only; brand colour and type come from the design pass */
 .hero-banner-container .hero-banner-wrapper {
   max-width: unset;
@@ -7,7 +9,7 @@
 .hero-banner {
   position: relative;
   display: grid;
-  min-height: 360px;
+  min-height: 0;
   overflow: hidden;
 }
 
@@ -34,15 +36,22 @@
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 40px 30px;
   box-sizing: border-box;
 }
 
 .hero-banner .hero-banner-panel {
+  max-width: none;
+  padding: 0;
+  color: var(--background-color);
+}
+
+/* panel options keep a boxed content panel */
+.hero-banner.panel .hero-banner-panel,
+.hero-banner.panel-2 .hero-banner-panel {
   max-width: 640px;
   padding: 32px;
   border-radius: 12px;
-  color: var(--background-color);
   background-color: rgb(0 0 0 / 60%);
 }
 
@@ -80,37 +89,38 @@
   background-color: transparent;
 }
 
-@media (width < 900px) {
+@media (width >= 900px) {
   .hero-banner {
-    min-height: 0;
-  }
-
-  .hero-banner .hero-banner-media {
-    position: relative;
-    aspect-ratio: 16 / 9;
+    min-height: 356px;
   }
 
   .hero-banner .hero-banner-content {
-    padding: 0;
-  }
-
-  .hero-banner .hero-banner-panel {
-    max-width: none;
-    width: 100%;
-    border-radius: 0;
-  }
-
-  .hero-banner.light .hero-banner-panel {
-    color: inherit;
+    padding: 40px 85px;
   }
 }
 
-@media (width >= 900px) {
-  .hero-banner {
-    min-height: 520px;
-  }
+/* ---- Beacon design pass (source: blue band with background photo, e.g. Wellness newsletter) ---- */
+main .hero-banner .hero-banner-panel {
+  color: #fff;
+}
 
-  .hero-banner .hero-banner-content {
-    padding: 48px 56px;
+main .hero-banner .hero-banner-panel :is(h1, h2, h3, h4, p) {
+  color: #fff;
+}
+
+main .hero-banner .hero-banner-panel h4 {
+  margin: 10px 0;
+  padding-bottom: 40px;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+main .hero-banner .hero-banner-panel .button-wrapper {
+  margin-top: 20px;
+}
+
+@media (width >= 900px) {
+  main .hero-banner .hero-banner-panel h4 {
+    line-height: 40px;
   }
 }

@@ -1,13 +1,20 @@
-/* accordion-faq: structural styles only; brand styling comes from the design pass */
+/* accordion-faq — Beacon design (source: Yext FAQ cards; WPBakery faq-item panels) */
+/* stylelint-disable no-descending-specificity -- variant rules target different option classes */
+
+/* default: Yext FAQ question cards */
 .accordion-faq .accordion-faq-item {
-  border-bottom: 1px solid #dadada;
+  margin: 10px 0;
+  border: 1px solid rgb(222 222 222);
+  border-radius: 15px;
+  padding: 7px 18px;
+  background-color: #fff;
 }
 
 .accordion-faq .accordion-faq-item-label {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 12px 0;
+  padding: 6px 0;
   cursor: pointer;
   list-style: none;
 }
@@ -16,21 +23,31 @@
   display: none;
 }
 
+.accordion-faq .accordion-faq-item-label:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
 .accordion-faq .accordion-faq-item-title {
   flex: 1 1 auto;
 }
 
+.accordion-faq .accordion-faq-item-title,
 .accordion-faq .accordion-faq-item-title > * {
   margin: 0;
+  color: var(--text-color);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: var(--heading-line-height-m);
 }
 
 .accordion-faq .accordion-faq-item-icon {
   flex: 0 0 auto;
   position: relative;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #dadada;
-  order: 0;
+  order: 2;
+  width: 24px;
+  height: 24px;
+  color: var(--link-color);
 }
 
 .accordion-faq .accordion-faq-item-icon::before,
@@ -47,10 +64,29 @@
 
 .accordion-faq .accordion-faq-item-icon::after {
   transform: translate(-50%, -50%) rotate(90deg);
-  transition: transform 0.2s;
 }
 
-/* divided: chevron indicator instead of plus/minus */
+.accordion-faq .accordion-faq-item-body {
+  padding: 0 0 12px;
+}
+
+.accordion-faq .accordion-faq-item-body p {
+  margin: 12px 0 15px;
+}
+
+/* divided: rule between items, chevron indicator on the right */
+.accordion-faq.divided .accordion-faq-item {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #dadada;
+  border-radius: 0;
+  padding: 0;
+}
+
+.accordion-faq.divided .accordion-faq-item:first-child {
+  border-top: 1px solid #dadada;
+}
+
 .accordion-faq.divided .accordion-faq-item-icon::before {
   display: none;
 }
@@ -72,45 +108,71 @@
   transform: translate(-50%, -25%) rotate(-135deg);
 }
 
-.accordion-faq .accordion-faq-item-body {
-  padding: 0 0 16px 60px;
-}
-
-/* alt: compact icon box with large uppercase label */
+/* alt: borderless items */
 .accordion-faq.alt .accordion-faq-item {
-  border-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
 }
 
-.accordion-faq.alt .accordion-faq-item-label {
-  padding: 6px 0;
-}
-
-/* boxed + boxed-2: each item is a panel, icon on the right */
-.accordion-faq.boxed .accordion-faq-item,
-.accordion-faq.boxed-2 .accordion-faq-item {
+/* boxed: square-cornered panels */
+.accordion-faq.boxed .accordion-faq-item {
+  margin: 0 0 8px;
   border: 1px solid #dadada;
-  margin-bottom: 8px;
+  border-radius: 0;
   padding: 0 20px;
 }
 
-.accordion-faq.boxed .accordion-faq-item-icon,
-.accordion-faq.boxed-2 .accordion-faq-item-icon,
-.accordion-faq.divided .accordion-faq-item-icon {
-  order: 2;
-  border: 0;
-}
-
-.accordion-faq.boxed .accordion-faq-item-body,
-.accordion-faq.boxed-2 .accordion-faq-item-body,
-.accordion-faq.divided .accordion-faq-item-body {
-  padding-left: 0;
+/* boxed-2: summary panels with hover lift (source #faq-section .faq-item) */
+.accordion-faq.boxed-2 {
+  font-family: 'Segoe UI', roboto, helvetica, arial, sans-serif;
 }
 
 .accordion-faq.boxed-2 .accordion-faq-item {
+  max-width: 1200px;
+  margin: 0 auto 15px;
+  border: 1px solid rgb(224 230 237);
   border-radius: 8px;
+  padding: 0;
 }
 
-/* divided: rule between items, chevron indicator on the right */
-.accordion-faq.divided .accordion-faq-item:first-child {
-  border-top: 1px solid #dadada;
+.accordion-faq.boxed-2 .accordion-faq-item:hover,
+.accordion-faq.boxed-2 .accordion-faq-item:focus-within {
+  border-color: rgb(0 74 153);
+  box-shadow: 0 4px 12px 0 rgb(0 0 0 / 5%);
+}
+
+.accordion-faq.boxed-2 .accordion-faq-item-label {
+  justify-content: space-between;
+  border-radius: 8px;
+  padding: 20px 25px;
+  background-color: #fff;
+}
+
+.accordion-faq.boxed-2 .accordion-faq-item-title,
+.accordion-faq.boxed-2 .accordion-faq-item-title > * {
+  font-family: inherit;
+  color: rgb(51 51 51);
+  font-size: 17.6px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.accordion-faq.boxed-2 .accordion-faq-item-label:focus-visible {
+  outline-color: rgb(0 74 153);
+  outline-offset: -2px;
+}
+
+.accordion-faq.boxed-2 .accordion-faq-item-body {
+  padding: 0 25px 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion-faq .accordion-faq-item-icon::after {
+    transition: transform 0.2s;
+  }
+
+  .accordion-faq.boxed-2 .accordion-faq-item {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
 }

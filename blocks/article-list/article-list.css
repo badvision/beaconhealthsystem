@@ -1,3 +1,4 @@
+/* stylelint-disable no-descending-specificity -- design-pass and option rules layer on the structural rules */
 .article-list .article-list-layout {
   display: grid;
   gap: 32px;
@@ -165,4 +166,41 @@
 .article-list .article-list-sidebar img {
   max-width: 100%;
   height: auto;
+}
+
+/* ---- Beacon design pass (source: "Recent news and inspiring stories" strip) ---- */
+main .article-list .article-list-intro h3 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+main .article-list .article-list-item-image img {
+  width: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+}
+
+main .article-list .article-list-item-title,
+main .article-list .article-list-item-title a:any-link {
+  margin: 12px 0 0;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+main .article-list .article-list-item-title a:hover {
+  color: var(--link-color);
+}
+
+main .article-list .article-list-item-meta {
+  margin-top: 20px;
+  color: rgb(88 97 101);
+  font-size: 14.4px;
+  line-height: 26px;
+}
+
+main .article-list .article-list-empty {
+  color: rgb(88 97 101);
+  text-align: center;
 }

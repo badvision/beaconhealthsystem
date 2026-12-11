@@ -1,4 +1,4 @@
-import { createOptimizedPicture } from '../../scripts/aem.js';
+import { createOptimizedPicture, loadScript } from '../../scripts/aem.js';
 
 /*
  * Embed Form
@@ -31,6 +31,33 @@ function findFormLink(block) {
   if (bare) return bare;
   const external = links.find((a) => toUrl(a.href).origin !== window.location.origin);
   return external || links[links.length - 1];
+}
+
+/**
+ * Blackbaud (Online Express) donation forms can't be iframed: the source embeds them with
+ * bbox-min.js plus a #bbox-root container. The authored link is the script URL with the form
+ * id in its hash: https://bbox.blackbaudhosting.com/webforms/bbox-min.js#form=<id>
+ * @param {URL} url Form link URL
+ * @returns {{script: string, formId: string}|null}
+ */
+function blackbaudForm(url) {
+  if (!/(^|\.)blackbaudhosting\.com$/i.test(url.hostname) || !/bbox-min\.js$/i.test(url.pathname)) return null;
+  const formId = new URLSearchParams(url.hash.replace(/^#/, '')).get('form');
+  if (!formId || !/^[0-9a-f-]{8,}$/i.test(formId)) return null;
+  return { script: `${url.origin}${url.pathname}`, formId };
+}
+
+function renderBlackbaud(frame, { script, formId }) {
+  if (document.getElementById('bbox-root')) return; // one Blackbaud form per page
+  const root = document.createElement('div');
+  root.id = 'bbox-root';
+  frame.prepend(root);
+  window.bboxInit = () => {
+    if (window.bbox && typeof window.bbox.showForm === 'function') window.bbox.showForm(formId);
+  };
+  loadScript(script, { async: '' }).catch(() => {
+    root.remove();
+  });
 }
 
 function optimizePictures(container) {
@@ -81,9 +108,14 @@ export default function decorate(block) {
     frame.append(fallback);
     content.append(frame);
 
+    const blackbaud = blackbaudForm(url);
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       observer.disconnect();
+      if (blackbaud) {
+        renderBlackbaud(frame, blackbaud);
+        return;
+      }
       const iframe = document.createElement('iframe');
       iframe.src = url.href;
       iframe.title = title || `Form from ${url.hostname.replace(/^www\./, '')}`;

@@ -1,3 +1,5 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
 .event-details {
   display: flex;
   flex-direction: column;
@@ -110,4 +112,21 @@
     padding-top: 1.5rem;
     border-top: 1px solid var(--event-details-rule, #ddd);
   }
+}
+
+/* ---- Beacon design pass (source: The Events Calendar prev/next nav) ---- */
+main .event-details .event-details-nav {
+  border-top: 1px solid rgb(213 213 213);
+  padding-top: 32px;
+  font-size: 16px;
+  line-height: 25.92px;
+}
+
+main .event-details .event-details-nav a:any-link {
+  color: rgb(93 93 93);
+  font-weight: 400;
+}
+
+main .event-details .event-details-nav a:hover {
+  color: rgb(51 74 255);
 }

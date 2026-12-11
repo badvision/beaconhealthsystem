@@ -153,6 +153,10 @@ export default function transform(hookName, element, payload) {
   const document = (payload && payload.document) || (element && element.ownerDocument) || element;
   const template = (payload && payload.template) || {};
   if (hookName === 'beforeTransform') {
+    // Late beforeTransform runs after block discovery and before parsers: drop the source's
+    // hidden SEO keyword lists (`.keywords`, display:none on the live site) and slider clones,
+    // so parsers never copy them into cards. Doing this here keeps catalog selectors intact.
+    document.querySelectorAll('.keywords, .slick-cloned').forEach((el) => el.remove());
     before(document, template);
   }
   if (hookName === 'afterTransform') {

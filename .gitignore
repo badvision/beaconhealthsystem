@@ -17,3 +17,5 @@ catalog/
 migration-work/
 migration-work/navigation-validation/
 migration-work/footer-validation/
+tools/importer/reports/
+tools/importer/*.bundle.js

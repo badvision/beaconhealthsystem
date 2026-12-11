@@ -20,9 +20,20 @@ export default function parse(element, { document }) {
     p.append(link);
   });
   const current = element.querySelector('.breadcrumb_last, [aria-current="page"]');
-  if (current && current.textContent.trim()) {
+  // current page as plain text: Yoast .breadcrumb_last, else the text after the last link of a
+  // raw-HTML trail ('Home > Services > Doctors serving patients in Plymouth, Indiana')
+  let currentText = current ? current.textContent.replace(/\s+/g, ' ').trim() : '';
+  if (!currentText && links.length) {
+    let tail = '';
+    for (let n = links[links.length - 1].nextSibling; n; n = n.nextSibling) {
+      // text and inline elements only (an HTML comment there reads 'Breadcrumbs library pulls from here')
+      if (n.nodeType === 3 || (n.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(n.tagName))) tail += n.textContent || '';
+    }
+    currentText = tail.replace(/\s+/g, ' ').replace(/^[\s>»›|/]+/, '').trim();
+  }
+  if (currentText) {
     if (links.length) p.append(document.createTextNode(' > '));
-    p.append(document.createTextNode(current.textContent.replace(/\s+/g, ' ').trim()));
+    p.append(document.createTextNode(currentText));
   }
 
   const cells = [];

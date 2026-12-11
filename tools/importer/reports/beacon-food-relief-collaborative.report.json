@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/beacon-food-relief-collaborative/",
   "path": "beacon-food-relief-collaborative",
-  "timestamp": "2026-12-11T04:25:37.938Z",
+  "timestamp": "2026-12-11T06:22:38.638Z",
   "title": "Beacon Food Relief Collaborative > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -13,5 +13,5 @@
     "cards-teaser",
     "embed-video"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

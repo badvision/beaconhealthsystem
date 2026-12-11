@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/services/family-medicine/",
+  "path": "services/family-medicine",
+  "timestamp": "2026-12-11T06:27:59.523Z",
+  "title": "Family doctors and medicine at Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-provider",
+    "cards-provider",
+    "location-cards"
+  ],
+  "importScript": "5503c06c8731"
+}

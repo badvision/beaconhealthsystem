@@ -45,6 +45,8 @@ function yextRow(document, q) {
 
 // blocks created from a Yext question container (per document run)
 const YEXT_BLOCKS = new WeakSet();
+// last block created from raw-code .accordion-item questions
+const ITEM_BLOCKS = { last: null };
 
 export default function parse(element, { document }) {
   if (!element.parentElement) return;
@@ -67,6 +69,29 @@ export default function parse(element, { document }) {
     }
     const block = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
     YEXT_BLOCKS.add(block);
+    element.replaceWith(block);
+    return;
+  }
+  // Raw-code accordion items (div.accordion-item > .heading-section .section-title + .body-section),
+  // one catalog instance per question: group consecutive questions in the same WPBakery row.
+  const item = element.matches('.accordion-item') ? element : element.querySelector('.accordion-item');
+  if (item && !element.querySelector('.q_accordion_holder, .yext-question-container')) {
+    const rows = [...(element.matches('.accordion-item') ? [element] : element.querySelectorAll('.accordion-item'))]
+      .map((it) => {
+        const t = it.querySelector('.section-title') || it.querySelector('.heading-section');
+        return [t ? textHeading(document, t.textContent) : '', contentOf(it.querySelector('.body-section'))];
+      });
+    const scope = element.closest('.vc_row') || element.parentElement;
+    const last = ITEM_BLOCKS.last;
+    if (last && last.isConnected && scope && scope.contains(last)) {
+      const tmp = WebImporter.Blocks.createBlock(document, { name, cells: rows });
+      const body = last.querySelector('tbody') || last;
+      [...tmp.querySelectorAll('tr')].slice(1).forEach((tr) => body.append(tr));
+      element.remove();
+      return;
+    }
+    const block = WebImporter.Blocks.createBlock(document, { name, cells: rows });
+    ITEM_BLOCKS.last = block;
     element.replaceWith(block);
     return;
   }

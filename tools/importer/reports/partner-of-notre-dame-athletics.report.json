@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/partner-of-notre-dame-athletics/",
   "path": "partner-of-notre-dame-athletics",
-  "timestamp": "2026-12-11T04:22:45.840Z",
+  "timestamp": "2026-12-11T06:27:04.297Z",
   "title": "Partner of Notre Dame Athletics > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -21,5 +21,5 @@
     "event-list",
     "event-details"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

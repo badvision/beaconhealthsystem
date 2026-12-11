@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/mammography/",
+  "path": "mammography",
+  "timestamp": "2026-12-11T06:25:46.098Z",
+  "title": "Mammography: Detecting Early Breast Cancer with Beacon Health",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "article-list",
+    "columns-media",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "location-cards",
+    "accordion-faq"
+  ],
+  "importScript": "5503c06c8731"
+}

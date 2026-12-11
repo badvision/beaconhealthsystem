@@ -799,16 +799,7 @@
               "#breadcrumbs"
             ],
             "https://www.beaconhealthsystem.org/transforming-community-health/": [
-              "#breadcrumbs",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(1)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(2)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(3)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(4)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(5)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(6)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(7)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(8)",
-              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(9)"
+              "#breadcrumbs"
             ],
             "https://www.beaconhealthsystem.org/tree-of-love-mammogram-financial-assistance-program/": [
               "#breadcrumbs"
@@ -1146,6 +1137,17 @@
               "#yext-faq > div > div.yext-question-container.FAQ-410",
               "#yext-faq > div > div.yext-question-container.FAQ-411",
               "#yext-faq > div > div.yext-question-container.FAQ-392"
+            ],
+            "https://www.beaconhealthsystem.org/transforming-community-health/": [
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(1)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(2)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(3)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(4)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(5)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(6)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(7)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(8)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(9)"
             ],
             "https://www.beaconhealthsystem.org/tree-of-love-mammogram-financial-assistance-program/": [
               "#yext-faq > div > div.yext-question-container.\\35 597487495698484853",

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/2018-annual-report/",
   "path": "2018-annual-report",
-  "timestamp": "2026-12-11T04:25:09.178Z",
+  "timestamp": "2026-12-11T06:22:19.775Z",
   "title": "2018 Annual Report > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -16,5 +16,5 @@
     "columns-media",
     "columns-media"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

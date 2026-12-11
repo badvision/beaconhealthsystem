@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/neurology/",
+  "path": "neurology",
+  "timestamp": "2026-12-11T06:26:31.621Z",
+  "title": "Neurology > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "article-list",
+    "article-list",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-provider"
+  ],
+  "importScript": "5503c06c8731"
+}

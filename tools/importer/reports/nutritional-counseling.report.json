@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/nutritional-counseling/",
   "path": "nutritional-counseling",
-  "timestamp": "2026-12-11T04:23:38.374Z",
+  "timestamp": "2026-12-11T06:26:52.096Z",
   "title": "Nutritional counseling > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -30,5 +30,5 @@
     "accordion-faq",
     "accordion-faq"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/vascular-care/",
   "path": "vascular-care",
-  "timestamp": "2026-12-11T04:27:14.138Z",
+  "timestamp": "2026-12-11T06:29:00.350Z",
   "title": "Vascular care > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -16,5 +16,5 @@
     "cards-provider",
     "cards-provider"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/rehabilitation-services/",
+  "path": "rehabilitation-services",
+  "timestamp": "2026-12-11T06:27:38.036Z",
+  "title": "Rehabilitation Services at Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "location-cards"
+  ],
+  "importScript": "5503c06c8731"
+}

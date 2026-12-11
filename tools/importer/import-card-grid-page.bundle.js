@@ -821,6 +821,7 @@ var CustomImportScript = (() => {
     return [title, answer];
   }
   var YEXT_BLOCKS = /* @__PURE__ */ new WeakSet();
+  var ITEM_BLOCKS = { last: null };
   function parse10(element, { document }) {
     if (!element.parentElement) return;
     const cells = [];
@@ -838,6 +839,26 @@ var CustomImportScript = (() => {
       }
       const block2 = WebImporter.Blocks.createBlock(document, { name, cells: [row2] });
       YEXT_BLOCKS.add(block2);
+      element.replaceWith(block2);
+      return;
+    }
+    const item = element.matches(".accordion-item") ? element : element.querySelector(".accordion-item");
+    if (item && !element.querySelector(".q_accordion_holder, .yext-question-container")) {
+      const rows = [...element.matches(".accordion-item") ? [element] : element.querySelectorAll(".accordion-item")].map((it) => {
+        const t = it.querySelector(".section-title") || it.querySelector(".heading-section");
+        return [t ? textHeading(document, t.textContent) : "", contentOf(it.querySelector(".body-section"))];
+      });
+      const scope = element.closest(".vc_row") || element.parentElement;
+      const last = ITEM_BLOCKS.last;
+      if (last && last.isConnected && scope && scope.contains(last)) {
+        const tmp = WebImporter.Blocks.createBlock(document, { name, cells: rows });
+        const body = last.querySelector("tbody") || last;
+        [...tmp.querySelectorAll("tr")].slice(1).forEach((tr) => body.append(tr));
+        element.remove();
+        return;
+      }
+      const block2 = WebImporter.Blocks.createBlock(document, { name, cells: rows });
+      ITEM_BLOCKS.last = block2;
       element.replaceWith(block2);
       return;
     }
@@ -1372,6 +1393,9 @@ var CustomImportScript = (() => {
       '[class*="cookie-consent"]',
       '[class*="cookie-banner"]',
       "#CybotCookiebotDialog",
+      // slider controls (slick)
+      "ul.slick-dots",
+      ".slick-arrow",
       // tracking / SDK capsules
       "#be_sdkms_capsule",
       '[id="be:sdk_is"]',
@@ -1389,6 +1413,24 @@ var CustomImportScript = (() => {
       'iframe[width="0"]',
       'iframe[height="0"]'
     ]);
+    document.querySelectorAll("h1, h2, h3, h4, p, div, span").forEach((el) => {
+      if (!el.isConnected || !/^\s*We Value Your Privacy\s*$/i.test(el.textContent)) return;
+      let box = el;
+      while (box.parentElement && box.parentElement !== document.body && box.parentElement.textContent.length < 1500 && /accept/i.test(box.parentElement.textContent)) {
+        box = box.parentElement;
+      }
+      if (/accept|reject/i.test(box.textContent) || box === el) {
+        if (box === el) {
+          let next = el.nextElementSibling;
+          while (next && /cookies|accept|reject|preferences|privacy policy/i.test(next.textContent) && next.textContent.length < 600) {
+            const after2 = next.nextElementSibling;
+            next.remove();
+            next = after2;
+          }
+        }
+        box.remove();
+      }
+    });
     document.querySelectorAll("*").forEach((el) => {
       Array.from(el.attributes).forEach((attr) => {
         if (/^data-(gtm|wpr|rocket|ga|track)/i.test(attr.name)) el.removeAttribute(attr.name);
@@ -1525,6 +1567,7 @@ var CustomImportScript = (() => {
     const document = payload && payload.document || element && element.ownerDocument || element;
     const template = payload && payload.template || {};
     if (hookName === "beforeTransform") {
+      document.querySelectorAll(".keywords, .slick-cloned").forEach((el) => el.remove());
       before(document, template);
     }
     if (hookName === "afterTransform") {
@@ -2048,16 +2091,7 @@ var CustomImportScript = (() => {
             "#breadcrumbs"
           ],
           "https://www.beaconhealthsystem.org/transforming-community-health/": [
-            "#breadcrumbs",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(1)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(2)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(3)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(4)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(5)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(6)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(7)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(8)",
-            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(9)"
+            "#breadcrumbs"
           ],
           "https://www.beaconhealthsystem.org/tree-of-love-mammogram-financial-assistance-program/": [
             "#breadcrumbs"
@@ -2395,6 +2429,17 @@ var CustomImportScript = (() => {
             "#yext-faq > div > div.yext-question-container.FAQ-410",
             "#yext-faq > div > div.yext-question-container.FAQ-411",
             "#yext-faq > div > div.yext-question-container.FAQ-392"
+          ],
+          "https://www.beaconhealthsystem.org/transforming-community-health/": [
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(1)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(2)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(3)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(4)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(5)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(6)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(7)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(8)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element > div > div > div:nth-child(9)"
           ],
           "https://www.beaconhealthsystem.org/tree-of-love-mammogram-financial-assistance-program/": [
             "#yext-faq > div > div.yext-question-container.\\35 597487495698484853",

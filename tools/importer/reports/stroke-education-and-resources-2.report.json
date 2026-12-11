@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/stroke-education-and-resources-2/",
   "path": "stroke-education-and-resources-2",
-  "timestamp": "2026-12-11T04:27:35.224Z",
+  "timestamp": "2026-12-11T06:28:30.896Z",
   "title": "Stroke education and resources > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -12,5 +12,5 @@
     "breadcrumbs",
     "cards-teaser"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

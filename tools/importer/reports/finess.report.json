@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/finess/",
   "path": "finess",
-  "timestamp": "2026-12-11T04:25:27.695Z",
+  "timestamp": "2026-12-11T06:23:35.962Z",
   "title": "Finess > Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -15,5 +15,5 @@
     "columns-callout",
     "embed-form"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

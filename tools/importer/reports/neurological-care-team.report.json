@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/neurological-care-team/",
+  "path": "neurological-care-team",
+  "timestamp": "2026-12-11T06:26:08.749Z",
+  "title": "Neurological Care Team > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "article-list",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-provider"
+  ],
+  "importScript": "5503c06c8731"
+}

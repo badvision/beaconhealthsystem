@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/safety-quality/",
+  "path": "safety-quality",
+  "timestamp": "2026-12-11T06:27:47.147Z",
+  "title": "Clinical Excellence | Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "article-list",
+    "article-list",
+    "columns-media",
+    "columns-media",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser"
+  ],
+  "importScript": "5503c06c8731"
+}

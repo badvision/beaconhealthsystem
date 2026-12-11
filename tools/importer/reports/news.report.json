@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/",
   "path": "news",
-  "timestamp": "2026-12-11T04:25:48.873Z",
+  "timestamp": "2026-12-11T06:26:41.096Z",
   "title": "Latest News and Updates | Beacon Health System",
   "template": "card-grid-page",
   "blocks": [
@@ -13,5 +13,5 @@
     "breadcrumbs",
     "cards-teaser"
   ],
-  "importScript": "c3ebbab3ca05"
+  "importScript": "5503c06c8731"
 }

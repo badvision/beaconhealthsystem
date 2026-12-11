@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/spine-back-pain-treatments/",
+  "path": "spine-back-pain-treatments",
+  "timestamp": "2026-12-11T06:28:21.770Z",
+  "title": "Spine back pain treatments > Beacon Health System",
+  "template": "card-grid-page",
+  "blocks": [
+    "article-list",
+    "article-list",
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "5503c06c8731"
+}

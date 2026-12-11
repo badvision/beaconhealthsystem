@@ -269,6 +269,46 @@ main > .section:first-of-type {
   margin-top: 0;
 }
 
+/* news posts: the post column (header, body, author box) is 1300px on the source */
+main > .section.article-header-container > div {
+  max-width: calc(1300px + (2 * var(--content-gutter)));
+}
+
+/* news posts: WordPress left/right aligned images float beside the paragraph text */
+.news-article main .default-content-wrapper {
+  display: flow-root;
+}
+
+.news-article main .default-content-wrapper .inline-image {
+  display: block;
+  max-width: 300px;
+  margin: 0 0 15px;
+}
+
+.news-article main .default-content-wrapper .inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 600px) {
+  .news-article main .default-content-wrapper .inline-image {
+    max-width: min(300px, 40%);
+  }
+
+  .news-article main .default-content-wrapper .inline-image-left {
+    float: left;
+    clear: left;
+    margin: 5px 25px 15px 0;
+  }
+
+  .news-article main .default-content-wrapper .inline-image-right {
+    float: right;
+    clear: right;
+    margin: 5px 0 15px 25px;
+  }
+}
+
 /* section metadata styles (Beacon coloured bands) */
 main > .section.blue,
 main > .section.purple,

@@ -37,6 +37,31 @@
   margin-top: 0;
 }
 
+/* default: WordPress [gallery] shortcode, 2 columns of 300px bordered thumbnails, centred captions */
+.photo-gallery:not(.alt) .photo-gallery-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+}
+
+.photo-gallery:not(.alt) .photo-gallery-item {
+  margin-top: 10px;
+}
+
+.photo-gallery:not(.alt) .photo-gallery-item img {
+  box-sizing: content-box;
+  width: 300px;
+  border: 2px solid #cfcfcf;
+}
+
+.photo-gallery:not(.alt) .photo-gallery-caption {
+  margin-top: 7px;
+  font-size: 14.4px;
+  font-weight: 700;
+  line-height: 26px;
+  color: var(--text-color);
+}
+
 /* alt: image-only masonry of uncropped photos (source: qode masonry, 2 columns, 30px gutter) */
 .photo-gallery.alt .photo-gallery-grid {
   grid-template-columns: minmax(0, 1fr);

@@ -48,3 +48,13 @@ main .embed-form #bbox-root {
 main .embed-form .embed-form-image img {
   border-radius: 15px;
 }
+
+/* alt look (form-only Blackbaud embed on news posts): once the widget has rendered, the block is
+   as tall as the widget (no 400px load reservation) and the script-URL fallback link is hidden */
+main .embed-form.alt #bbox-root:has(form) {
+  min-height: 0;
+}
+
+main .embed-form.alt .embed-form-frame:has(#bbox-root form) .embed-form-fallback {
+  display: none;
+}

@@ -1,6 +1,7 @@
-/* carousel-photo: structural layout only; brand styling comes from the design pass */
+/* carousel-photo: one natural-ratio photo per slide, caption bar over the photo, angle arrows */
 .carousel-photo {
   position: relative;
+  color: var(--text-color);
 }
 
 .carousel-photo .carousel-photo-viewport {
@@ -12,21 +13,27 @@
   margin: 0;
   padding: 0;
   display: flex;
+  align-items: flex-start;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-photo .carousel-photo-slides {
+    scroll-behavior: smooth;
+  }
 }
 
 .carousel-photo .carousel-photo-slides::-webkit-scrollbar {
   display: none;
 }
 
+/* the track takes the tallest slide's height; each slide keeps its own photo height */
 .carousel-photo .carousel-photo-slide {
+  position: relative;
   flex: 0 0 100%;
   scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
 }
 
 .carousel-photo .carousel-photo-slide-media {
@@ -34,26 +41,29 @@
 }
 
 .carousel-photo .carousel-photo-slide-media img {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
 }
 
+/* caption bar: hidden visually on small screens (source), kept for assistive tech */
 .carousel-photo .carousel-photo-slide-caption {
-  padding: 12px 16px;
-  text-align: center;
-  color: var(--background-color);
-  background-color: rgb(0 0 0 / 90%);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.carousel-photo .carousel-photo-slide-caption > * {
+.carousel-photo .carousel-photo-slide-caption p {
   margin: 0;
 }
 
 .carousel-photo .carousel-photo-prev,
 .carousel-photo .carousel-photo-next {
   position: absolute;
-  top: 40%;
+  top: 50%;
   transform: translateY(-50%);
   width: 44px;
   height: 44px;
@@ -66,41 +76,44 @@
 }
 
 .carousel-photo .carousel-photo-prev {
-  left: 8px;
+  left: 14px;
 }
 
 .carousel-photo .carousel-photo-next {
-  right: 8px;
+  right: 14px;
 }
 
+/* angle glyph: about 9px wide by 16px tall, 3px stroke */
 .carousel-photo .carousel-photo-prev::after,
 .carousel-photo .carousel-photo-next::after {
   content: '';
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--background-color);
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--on-color-text);
   border-bottom: 0;
   border-left: 0;
-  transform: translate(-30%, -50%) rotate(-135deg);
+  transform: translate(-25%, -50%) rotate(-135deg);
 }
 
 .carousel-photo .carousel-photo-next::after {
-  transform: translate(-70%, -50%) rotate(45deg);
+  transform: translate(-75%, -50%) rotate(45deg);
 }
 
 .carousel-photo .carousel-photo-prev:focus-visible,
 .carousel-photo .carousel-photo-next:focus-visible {
-  outline: 2px solid currentcolor;
+  outline: 2px solid var(--on-color-text);
+  outline-offset: -2px;
 }
 
+/* default look navigates by arrows only (source has no dot nav) */
 .carousel-photo .carousel-photo-dots {
+  display: none;
   list-style: none;
   margin: 0;
   padding: 12px;
-  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px 14px;
@@ -122,8 +135,51 @@
   background-color: rgb(0 0 0 / 80%);
 }
 
-/* alt: dots only; dots sit under the slides */
+@media (width >= 900px) {
+  .carousel-photo .carousel-photo-slide-caption {
+    inset: auto 0 0;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding: 25px 0;
+    font-size: var(--body-font-size-m);
+    line-height: var(--body-line-height);
+    text-align: center;
+    color: var(--on-color-text);
+    background-color: rgb(24 24 24);
+  }
+}
+
+/* alt: dots only; 16:9 slides with the caption under the photo */
+.carousel-photo.alt .carousel-photo-slides {
+  align-items: stretch;
+}
+
+.carousel-photo.alt .carousel-photo-slide {
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel-photo.alt .carousel-photo-slide-media img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .carousel-photo.alt .carousel-photo-slide-caption {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  padding: 12px 16px;
+  text-align: center;
   color: inherit;
   background-color: transparent;
+}
+
+.carousel-photo.alt .carousel-photo-dots {
+  display: flex;
 }

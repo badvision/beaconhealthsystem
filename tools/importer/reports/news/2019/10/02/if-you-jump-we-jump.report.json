@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2019/10/02/if-you-jump-we-jump/",
   "path": "news/2019/10/02/if-you-jump-we-jump",
-  "timestamp": "2026-12-11T11:43:24.605Z",
+  "timestamp": "2026-12-11T12:40:29.981Z",
   "title": "\"If you jump, we jump\": Memorial Hospital associates save man from jumping off South Bend bridge > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -13,5 +13,5 @@
     "columns-media",
     "article-header"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

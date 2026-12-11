@@ -169,7 +169,9 @@ export default function parse(element, { document }) {
   else {
     const options = [];
     if (/^rgba?\(\s*141\s*,\s*198\s*,\s*64\b/.test(rowBackground(document, element))) options.push('yellow');
-    const sidebar = sidebarOption(cols);
+    // news story with a bordered crisis-resources aside (vc_col-sm-9 | sm-3.mental-health-links)
+    const sidebar = cols.length === 2 && cols[1].matches('.mental-health-links, :has(.mental-health-links)')
+      ? 'sidebar-cyan' : sidebarOption(cols);
     if (sidebar) options.push(sidebar);
     if (options.length) name = `columns-media (${options.join(', ')})`;
   }

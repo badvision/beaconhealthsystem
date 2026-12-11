@@ -68,6 +68,8 @@ export default function parse(element, { document }) {
     text.push(n);
   });
 
+  // news posts: a bare form widget (no picture, no heading/intro around it) is the `alt` look
+  const bare = !picture && !text.length && !!element.closest('article.post');
   let url = formUrl(element, document);
   // keep the Blackbaud form part id (bbox.showForm('<id>')) with the URL so it is not lost
   const inlineCode = [...element.querySelectorAll('script:not([src])')].map((s) => s.textContent || '').join('\n');
@@ -85,6 +87,6 @@ export default function parse(element, { document }) {
 
   if (!picture && !text.length) return;
   const cells = [[picture, text]];
-  const block = WebImporter.Blocks.createBlock(document, { name: 'embed-form', cells });
+  const block = WebImporter.Blocks.createBlock(document, { name: bare ? 'embed-form (alt)' : 'embed-form', cells });
   element.replaceWith(block);
 }

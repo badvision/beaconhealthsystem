@@ -205,6 +205,31 @@ function decorateSidebarLayout(main) {
 }
 
 /**
+ * News posts: a picture that starts a text paragraph floats left beside the text, one that ends
+ * a text paragraph floats right (WordPress alignleft / alignright images; the importer places
+ * them at the start or end of the paragraph they wrap).
+ * @param {Element} main The main element
+ */
+function decorateInlineImages(main) {
+  if (!document.body.classList.contains('news-article')) return;
+  const isPicture = (n) => n.nodeType === Node.ELEMENT_NODE && !n.textContent.trim()
+    && (n.tagName === 'PICTURE' || (n.tagName === 'A' && n.children.length === 1 && n.firstElementChild.tagName === 'PICTURE'));
+  main.querySelectorAll('.default-content-wrapper > p').forEach((p) => {
+    const nodes = [...p.childNodes]
+      .filter((n) => !(n.nodeType === Node.TEXT_NODE && !n.textContent.trim()));
+    if (nodes.length < 2 || !p.textContent.trim()) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (isPicture(first) && !isPicture(last)) {
+      first.classList.add('inline-image', 'inline-image-left');
+    } else if (isPicture(last) && !isPicture(first)) {
+      last.classList.add('inline-image', 'inline-image-right');
+      p.prepend(last); // a float must come before the text it wraps
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -214,6 +239,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateSidebarLayout(main);
+  decorateInlineImages(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

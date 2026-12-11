@@ -1,9 +1,14 @@
-/* video-native: structural styles only */
+/* video-native: WordPress video shortcode player (1060 x 596, left-aligned in the post column) */
+.video-native {
+  width: 1060px;
+  max-width: 100%;
+}
+
 .video-native .video-native-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: #000;
+  aspect-ratio: 1060 / 596;
+  background-color: transparent;
 }
 
 .video-native .video-native-media video,

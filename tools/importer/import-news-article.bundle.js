@@ -810,7 +810,7 @@ var CustomImportScript = (() => {
     else {
       const options = [];
       if (/^rgba?\(\s*141\s*,\s*198\s*,\s*64\b/.test(rowBackground(document, element))) options.push("yellow");
-      const sidebar = sidebarOption(cols);
+      const sidebar = cols.length === 2 && cols[1].matches(".mental-health-links, :has(.mental-health-links)") ? "sidebar-cyan" : sidebarOption(cols);
       if (sidebar) options.push(sidebar);
       if (options.length) name = `columns-media (${options.join(", ")})`;
     }
@@ -922,6 +922,7 @@ var CustomImportScript = (() => {
       if (!clean8(n.textContent)) return;
       text.push(n);
     });
+    const bare = !picture && !text.length && !!element.closest("article.post");
     let url = formUrl(element, document);
     const inlineCode = [...element.querySelectorAll("script:not([src])")].map((s) => s.textContent || "").join("\n");
     const bboxId = (inlineCode.match(/showForm\(\s*['"]([0-9a-f-]{20,})['"]/i) || [])[1] || element.querySelector("#partId") && element.querySelector("#partId").getAttribute("value");
@@ -936,7 +937,7 @@ var CustomImportScript = (() => {
     }
     if (!picture && !text.length) return;
     const cells = [[picture, text]];
-    const block = WebImporter.Blocks.createBlock(document, { name: "embed-form", cells });
+    const block = WebImporter.Blocks.createBlock(document, { name: bare ? "embed-form (alt)" : "embed-form", cells });
     element.replaceWith(block);
   }
 
@@ -1434,6 +1435,24 @@ var CustomImportScript = (() => {
         p.append(link);
       });
       bq.replaceWith(p);
+    });
+    main.querySelectorAll("img.alignleft, img.alignright").forEach((img) => {
+      if (img.closest('.wp-caption, figure, table, li, .block, [class*="-block"]')) return;
+      const link = img.parentElement && img.parentElement.tagName === "A" && !clean10(img.parentElement.textContent) ? img.parentElement : null;
+      const node = link || img;
+      const right = img.classList.contains("alignright");
+      const p = node.parentElement && node.parentElement.tagName === "P" ? node.parentElement : null;
+      if (!p) return;
+      const place = (target) => right ? target.append(node) : target.prepend(node);
+      if (clean10(p.textContent)) {
+        place(p);
+        return;
+      }
+      const next = p.nextElementSibling;
+      if (next && next.tagName === "P" && clean10(next.textContent) && !next.querySelector("img, iframe, video") && p.querySelectorAll("img").length === 1) {
+        place(next);
+        if (!clean10(p.textContent) && !p.querySelector("img, iframe, video")) p.remove();
+      }
     });
     main.querySelectorAll(".vc_text_separator").forEach((sep) => {
       const text = clean10(sep.textContent);

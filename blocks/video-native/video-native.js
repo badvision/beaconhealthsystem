@@ -84,8 +84,9 @@ export default function decorate(block) {
 
   const poster = block.querySelector('picture img');
   const posterSrc = poster ? poster.currentSrc || poster.src : '';
-  const linkText = link && link.textContent.trim() !== link.href ? link.textContent.trim() : '';
-  const label = poster?.alt || link?.title || linkText || 'Video';
+  // decorateButtons copies a bare URL into the link title; never use a URL as the accessible name
+  const notUrl = (text) => (text && !/^(https?:)?\/\//i.test(text.trim()) ? text.trim() : '');
+  const label = poster?.alt || notUrl(link?.title) || notUrl(link?.textContent) || 'Video';
 
   // gather caption copy: everything that is not the video link, poster or an old video element
   if (link) {

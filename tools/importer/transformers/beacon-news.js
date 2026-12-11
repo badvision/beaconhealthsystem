@@ -167,6 +167,30 @@ function afterTransform(main, document) {
     bq.replaceWith(p);
   });
 
+  // WordPress alignleft / alignright images: the image goes to the start (left) or end (right) of
+  // the text paragraph it wraps, which the site's news-post styles float. An aligned image alone
+  // in its paragraph joins the next text paragraph. Captioned images (.wp-caption) stay as they are.
+  main.querySelectorAll('img.alignleft, img.alignright').forEach((img) => {
+    if (img.closest('.wp-caption, figure, table, li, .block, [class*="-block"]')) return;
+    const link = img.parentElement && img.parentElement.tagName === 'A' && !clean(img.parentElement.textContent)
+      ? img.parentElement : null;
+    const node = link || img;
+    const right = img.classList.contains('alignright');
+    const p = node.parentElement && node.parentElement.tagName === 'P' ? node.parentElement : null;
+    if (!p) return;
+    const place = (target) => (right ? target.append(node) : target.prepend(node));
+    if (clean(p.textContent)) {
+      place(p);
+      return;
+    }
+    const next = p.nextElementSibling;
+    if (next && next.tagName === 'P' && clean(next.textContent) && !next.querySelector('img, iframe, video')
+      && p.querySelectorAll('img').length === 1) {
+      place(next);
+      if (!clean(p.textContent) && !p.querySelector('img, iframe, video')) p.remove();
+    }
+  });
+
   // WPBakery text separator (coloured bar with a label) -> heading
   main.querySelectorAll('.vc_text_separator').forEach((sep) => {
     const text = clean(sep.textContent);

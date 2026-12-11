@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2025/01/24/defying-the-odds-patient-triumphs-over-recurring-brain-tumors-supported-by-beacons-care/",
   "path": "news/2025/01/24/defying-the-odds-patient-triumphs-over-recurring-brain-tumors-supported-by-beacons-care",
-  "timestamp": "2026-12-11T11:44:30.323Z",
+  "timestamp": "2026-12-11T12:41:36.415Z",
   "title": "Defying the odds: Patient triumphs over recurring brain tumors, supported by Beacon's care > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -13,5 +13,5 @@
     "video-native",
     "article-header"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

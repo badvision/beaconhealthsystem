@@ -310,3 +310,190 @@ main .columns-media.yellow a.button:focus-visible {
   width: auto;
   max-width: 100%;
 }
+
+/* a text cell holding several inline pictures stays a text column, not a collage grid */
+.columns-media .columns-media-text-col.columns-media-collage-col {
+  display: block;
+}
+
+/* ---- news-article story body: the whole WP post (#wpb-content-root) is one columns-media ---- */
+.news-article .columns-media .columns-media-text-col p {
+  margin: 12px 0 22px;
+}
+
+.news-article .columns-media .columns-media-text-col > p:last-child,
+.news-article .columns-media .columns-media-text-col > .prosemirror-editor:last-child p {
+  margin-bottom: 0;
+}
+
+.news-article .columns-media .columns-media-text-col a:any-link:not(.button) {
+  text-decoration: underline;
+}
+
+.news-article .columns-media .columns-media-text-col a:any-link:not(.button):hover {
+  color: var(--beacon-orange);
+}
+
+.news-article .columns-media .columns-media-img-col img {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* WPBakery single images are inset 20px on phones; embedded video is not */
+.news-article .columns-media > .columns-media-row > .columns-media-img-col {
+  box-sizing: border-box;
+  padding: 20px 20px 0;
+}
+
+.news-article .columns-media > .columns-media-row > .columns-media-img-col:has(.columns-media-video) {
+  padding: 0;
+}
+
+/* sidebar-4: story text beside an embedded video (vc_col-sm-8 | vc_col-sm-4) */
+.news-article .columns-media:is(.sidebar, .sidebar-4) > .columns-media-row {
+  gap: 0;
+}
+
+/* sidebar-3: banner image row, then story text beside a stack of photos (img | text | imgs cells) */
+.news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) {
+  gap: 0;
+}
+
+.news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-img-col:first-child {
+  margin-bottom: 32px;
+}
+
+.news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-collage-col {
+  display: block;
+}
+
+/* stacked photos: 32px apart, plus the 20px phone inset above each */
+.news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-collage-col picture {
+  display: block;
+}
+
+.news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-collage-col picture + picture {
+  margin-top: 52px;
+}
+
+/* sidebar-cyan: story text with inline photos beside a blue-outlined aside (vc_col-sm-9 | vc_col-sm-3) */
+.columns-media.sidebar-cyan > .columns-media-row {
+  gap: 0;
+}
+
+.columns-media.sidebar-cyan .columns-media-text-col p > picture {
+  float: left;
+  margin: 0 20px 0 0;
+}
+
+.columns-media.sidebar-cyan .columns-media-text-col p > picture img {
+  width: auto;
+  max-width: min(300px, 100vw - 2 * var(--content-gutter));
+  max-height: 300px;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) {
+  box-sizing: border-box;
+  border: 1px solid var(--beacon-blue);
+  padding: 6px 3px;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) > p:first-child,
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) > .prosemirror-editor:first-child p {
+  margin: 0;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) h2 {
+  font-size: 30px;
+  line-height: 40px;
+  text-align: center;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) h2 strong {
+  font-weight: 900;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) p:has(> picture:only-child) {
+  margin: 5px 0 0;
+  padding-inline: 20px;
+  text-align: center;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) p > picture:only-child {
+  float: none;
+  margin: 0;
+}
+
+.columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) p > picture:only-child img {
+  max-width: 100%;
+  max-height: none;
+  margin: 0 auto;
+}
+
+@media (width >= 900px) {
+  /* WPBakery gutter: row -15px, each column padded 15px, widths from the 12-column grid */
+  .news-article .columns-media:is(.sidebar, .sidebar-4) > .columns-media-row,
+  .news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child),
+  .columns-media.sidebar-cyan > .columns-media-row {
+    margin-inline: -15px;
+  }
+
+  .news-article .columns-media.columns-media.columns-media > .columns-media-row > .columns-media-img-col {
+    padding: 0 15px;
+  }
+
+  .news-article .columns-media:is(.sidebar, .sidebar-4) > .columns-media-row > .columns-media-text-col:first-child {
+    flex: 0 0 66.6667%;
+  }
+
+  .news-article .columns-media:is(.sidebar, .sidebar-4) > .columns-media-row > div:last-child:not(:first-child) {
+    flex: 0 0 33.3333%;
+    max-width: none;
+    padding-inline: 15px;
+  }
+
+  .news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) {
+    flex-wrap: wrap;
+    row-gap: 32px;
+  }
+
+  .news-article .columns-media.columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > div {
+    box-sizing: border-box;
+    order: 0;
+    max-width: none;
+    padding-inline: 15px;
+  }
+
+  .news-article .columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-collage-col picture + picture {
+    margin-top: 32px;
+  }
+
+  .news-article .columns-media.columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-img-col:first-child {
+    flex: 0 0 100%;
+    margin-bottom: 0;
+  }
+
+  .news-article .columns-media.columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-text-col {
+    flex: 0 0 66.6667%;
+  }
+
+  .news-article .columns-media.columns-media > .columns-media-row:has(> .columns-media-img-col:first-child + .columns-media-text-col + .columns-media-img-col:last-child) > .columns-media-img-col:last-child {
+    flex: 0 0 33.3333%;
+  }
+
+  .columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:first-child {
+    box-sizing: border-box;
+    flex: 0 0 75%;
+    padding-inline: 15px;
+  }
+
+  .columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) {
+    flex: 0 0 25%;
+    max-width: none;
+    padding: 27px 28.5px;
+  }
+
+  .columns-media.sidebar-cyan > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) p:has(> picture:only-child) {
+    padding-inline: 0;
+  }
+}

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2016/12/05/november-associates-of-the-month/",
   "path": "news/2016/12/05/november-associates-of-the-month",
-  "timestamp": "2026-12-11T11:43:15.809Z",
+  "timestamp": "2026-12-11T12:40:19.299Z",
   "title": "November Associates of the Month > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -13,5 +13,5 @@
     "article-header",
     "table"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

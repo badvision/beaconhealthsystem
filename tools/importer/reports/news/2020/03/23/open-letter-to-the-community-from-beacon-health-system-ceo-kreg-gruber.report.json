@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2020/03/23/open-letter-to-the-community-from-beacon-health-system-ceo-kreg-gruber/",
   "path": "news/2020/03/23/open-letter-to-the-community-from-beacon-health-system-ceo-kreg-gruber",
-  "timestamp": "2026-12-11T11:43:45.225Z",
+  "timestamp": "2026-12-11T12:40:47.562Z",
   "title": "Open Letter to the Community from Beacon Health System CEO Kreg Gruber > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -13,5 +13,5 @@
     "columns-media",
     "article-header"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2016/05/12/stroke-awareness-tinas-story-and-warning-signs/",
   "path": "news/2016/05/12/stroke-awareness-tinas-story-and-warning-signs",
-  "timestamp": "2026-12-11T11:42:37.731Z",
+  "timestamp": "2026-12-11T12:39:38.333Z",
   "title": "Stroke Awareness - Tina's Story and Warning Signs > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -15,5 +15,5 @@
     "embed-video",
     "article-header"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

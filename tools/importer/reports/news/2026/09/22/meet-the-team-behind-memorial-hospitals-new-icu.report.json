@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2026/09/22/meet-the-team-behind-memorial-hospitals-new-icu/",
   "path": "news/2026/09/22/meet-the-team-behind-memorial-hospitals-new-icu",
-  "timestamp": "2026-12-11T11:42:28.807Z",
+  "timestamp": "2026-12-11T12:39:29.232Z",
   "title": "Meet the team behind Memorial Hospital’s new ICU > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -15,5 +15,5 @@
     "photo-gallery",
     "article-header"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

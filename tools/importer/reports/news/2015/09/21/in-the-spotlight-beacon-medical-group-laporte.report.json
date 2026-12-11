@@ -2,7 +2,7 @@
   "status": "success",
   "url": "https://www.beaconhealthsystem.org/news/2015/09/21/in-the-spotlight-beacon-medical-group-laporte/",
   "path": "news/2015/09/21/in-the-spotlight-beacon-medical-group-laporte",
-  "timestamp": "2026-12-11T11:44:48.896Z",
+  "timestamp": "2026-12-11T12:41:55.324Z",
   "title": "In the Spotlight: Beacon Medical Group LaPorte > Beacon Health System",
   "template": "news-article",
   "blocks": [
@@ -12,5 +12,5 @@
     "cards-teaser",
     "article-header"
   ],
-  "importScript": "33e97562aeeb"
+  "importScript": "0a15ee10a7b9"
 }

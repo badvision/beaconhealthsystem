@@ -62900,7 +62900,262 @@
         "https://www.beaconhealthsystem.org/"
       ],
       "description": "Site homepage: text-on-photo hero, location personalisation, feature sections, card rows and news teasers",
-      "blocks": []
+      "blocks": [
+        {
+          "name": "alert-banner",
+          "instances": [
+            "section.header-notice"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "body > div.wrapper > div > section"
+            ]
+          }
+        },
+        {
+          "name": "hero-banner",
+          "instances": [
+            "#wpb-content-root div.hero-section"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div:nth-child(1)"
+            ]
+          }
+        },
+        {
+          "name": "location-personalize",
+          "instances": [
+            "div.location-overwrite-section div.location-overwrite"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.location-overwrite-section > div > div > div > div > div:nth-child(1)"
+            ]
+          }
+        },
+        {
+          "name": "cards-icon",
+          "instances": [
+            "div.location-overwrite-section div.common-action-items",
+            "#wpb-content-root div.condition-tiles"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.location-overwrite-section > div > div > div > div > div:nth-child(2)",
+              "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element"
+            ]
+          }
+        },
+        {
+          "name": "cards-teaser",
+          "instances": [
+            "#wpb-content-root div.service-action-box-section",
+            "div.be-related-link-container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon.section-beacon-light-gray.home > div > div > div > div > div > div > div > div > div > div:nth-child(1) > div > div",
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ]
+          }
+        },
+        {
+          "name": "urgent-care-queue",
+          "instances": [
+            "#wpb-content-root div.medpoint-locations"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-blue.home > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element"
+            ]
+          }
+        },
+        {
+          "name": "location-cards",
+          "instances": [
+            "#yext-location-cards > div.scroller"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#yext-location-cards > div.scroller.slick-initialized.slick-slider"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "#wpb-content-root > div.section-beacon-berry div.vc_row.vc_inner"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-berry"
+            ]
+          }
+        },
+        {
+          "name": "article-list",
+          "instances": [
+            "div.inspiring-stories-container > div",
+            "div.latest_post_holder",
+            "div.qode-blog-carousel-titled > div.qode-bct-posts-holder"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/": [
+              "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon.spotlight-row > div > div > div > div > div > div > div > div > div > div > div > div > div"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "notice",
+          "name": "notice",
+          "selector": [
+            "section.header-notice"
+          ],
+          "style": null,
+          "blocks": [
+            "alert-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-1",
+          "name": "home hero (eyebrow, hidden h1, intro, Schedule Today)",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(1)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-2",
+          "name": "Set My Location panel + quick action links",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(2)"
+          ],
+          "style": null,
+          "blocks": [
+            "location-personalize",
+            "cards-icon"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-3",
+          "name": "blue promo bar (Transforming community health)",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(3)"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            "#wpb-content-root > div:nth-child(3)",
+            "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon.section-beacon-light-gray.home > div > div > div > div > div > div > div > div > div > div:nth-child(1) > div > h3",
+            "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon.section-beacon-light-gray.home > div > div > div > div > div > div > div > div > div > div:nth-child(2)",
+            "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_text_column.wpb_content_element",
+            "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-blue.home > div > div > div > div > div.wpb_text_column.wpb_content_element",
+            "#wpb-content-root > div:nth-child(7) > div > div > div > div > div > div > div > div > div > div.wpb_text_column.wpb_content_element",
+            "#yext-location-cards > div.location-title",
+            "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon.spotlight-row > div > div > div > div > div > div > div > div > div > div > div > div > h3",
+            "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon.spotlight-row > div > div > div > div > div > div > div > div > div > div > div > p",
+            "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-block-header"
+          ]
+        },
+        {
+          "id": "row-4",
+          "name": "Be in control of your wellness service cards",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(4)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-5",
+          "name": "providers intro + condition tiles",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(5)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-icon"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-6",
+          "name": "urgent care queue (MedPoint)",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(6)"
+          ],
+          "style": null,
+          "blocks": [
+            "urgent-care-queue"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-7",
+          "name": "emergency intro + Yext location cards",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(7)"
+          ],
+          "style": null,
+          "blocks": [
+            "location-cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-8",
+          "name": "career row (berry)",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(8)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-9",
+          "name": "recent news and inspiring stories",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(9)"
+          ],
+          "style": null,
+          "blocks": [
+            "article-list"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "related-links",
+          "name": "related information",
+          "selector": [
+            "div.be-ix-link-block"
+          ],
+          "style": "pale-blue",
+          "blocks": [
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.beaconhealthsystem.org/": [
+          "div.geo-modal"
+        ]
+      }
     },
     {
       "name": "venue-detail",

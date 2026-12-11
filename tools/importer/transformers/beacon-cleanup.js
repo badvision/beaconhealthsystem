@@ -164,8 +164,8 @@ function beforeCleanup(document, payload) {
 }
 
 /**
- * Yext Pages location pages (www URLs that redirect to locations.beaconhealthsystem.org, e.g.
- * /elkhart-general-emergency-department/): normalise the hero heading and status line before
+ * Yext Pages pages (www URLs that redirect to locations./providers.beaconhealthsystem.org, e.g.
+ * /elkhart-general-emergency-department/, /provider-results/): normalise the hero heading and status line before
  * parsing. h1.Hero-title holds brand + geo spans -> <h1>brand</h1><p>geo</p>; the live
  * "Open 24 Hours" + timezone status -> one paragraph; bare banner links get a paragraph.
  * No-op on WordPress pages.
@@ -218,6 +218,15 @@ function yextPagesLocation(document) {
     p.append(a);
   });
   document.querySelectorAll('svg.Icon, .Button-icon').forEach((i) => i.remove());
+  // provider directory (providers.beaconhealthsystem.org): screen-reader letter index, the
+  // decorative 10%-opacity star image, and the per-state counts that the page shows from
+  // data-count via CSS (::after) -> visible text after the link
+  document.querySelectorAll('.Main-content > .sr-only, img.Hero-featureImage, .Hero-featureImageContainer')
+    .forEach((n) => n.remove());
+  document.querySelectorAll('a.Directory-listLink[data-count]').forEach((a) => {
+    const count = (a.getAttribute('data-count') || '').trim();
+    if (count) a.after(document.createTextNode(` ${count}`));
+  });
 }
 
 function afterCleanup(document) {

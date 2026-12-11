@@ -72,20 +72,39 @@ function normalise(row) {
   };
 }
 
-const fmtDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-const fmtDayMonth = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' });
-const fmtTime = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
-const fmtMonth = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' });
-const fmtWeekday = new Intl.DateTimeFormat('en-US', { weekday: 'long' });
-const fmtBadgeMonth = new Intl.DateTimeFormat('en-US', { month: 'short' });
+// Events are shown in the site's local time (Beacon: northern Indiana / southwest Michigan,
+// US Eastern), like the source calendar, whatever the visitor's own time zone.
+const TIME_ZONE = 'America/Indiana/Indianapolis';
+const fmt = (opts) => new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, ...opts });
+const fmtDate = fmt({ month: 'long', day: 'numeric', year: 'numeric' });
+const fmtDayMonth = fmt({ month: 'long', day: 'numeric' });
+const fmtTime = fmt({ hour: 'numeric', minute: '2-digit' });
+const fmtMonth = fmt({ month: 'long', year: 'numeric' });
+const fmtWeekday = fmt({ weekday: 'long' });
+const fmtBadgeMonth = fmt({ month: 'short' });
+const fmtParts = fmt({
+  year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23',
+});
+
+/** Calendar fields of a date in the site time zone. */
+function zoned(d) {
+  const parts = Object.fromEntries(fmtParts.formatToParts(d).map((x) => [x.type, x.value]));
+  return {
+    year: Number(parts.year),
+    month: Number(parts.month),
+    day: Number(parts.day),
+    hour: Number(parts.hour) % 24,
+  };
+}
 
 function sameDay(a, b) {
-  return a.getFullYear() === b.getFullYear()
-    && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const x = zoned(a);
+  const y = zoned(b);
+  return x.year === y.year && x.month === y.month && x.day === y.day;
 }
 
 function formatDay(d) {
-  return d.getFullYear() === new Date().getFullYear() ? fmtDayMonth.format(d) : fmtDate.format(d);
+  return zoned(d).year === zoned(new Date()).year ? fmtDayMonth.format(d) : fmtDate.format(d);
 }
 
 /** "December 7 @ 6:30 pm - 9:00 pm" style range */
@@ -104,7 +123,7 @@ function formatRange(ev) {
 }
 
 function timeOfDay(d) {
-  const h = d.getHours();
+  const h = zoned(d).hour;
   if (h < 12) return 'Morning';
   if (h < 17) return 'Afternoon';
   return 'Evening';
@@ -226,7 +245,7 @@ function buildCard(ev, { cards }) {
     badge.setAttribute('aria-hidden', 'true');
     badge.append(
       el('span', 'event-list-item-badge-weekday', fmtWeekday.format(ev.start).slice(0, 3)),
-      el('span', 'event-list-item-badge-day', `${ev.start.getDate()}`),
+      el('span', 'event-list-item-badge-day', `${zoned(ev.start).day}`),
       el('span', 'event-list-item-badge-month', fmtBadgeMonth.format(ev.start)),
     );
     li.append(badge);

@@ -139,6 +139,17 @@ export default function transform(hookName, element, payload) {
     }
     return;
   }
+  // events archive (/events/ list view): the <title> carries the live date range
+  // ('Events from December 16 – March 8, 2027 – ...'), which goes stale; use a stable title
+  if (hookName === 'afterMetadata' && !params.beaconEvent && element
+    && /^\/events\/?$/.test(new URL(params.originalURL || 'https://x/', 'https://x/').pathname)) {
+    const table = findMetadataTable(element);
+    const cell = table && [...table.querySelectorAll('tr')]
+      .find((tr) => clean(tr.firstElementChild && tr.firstElementChild.textContent) === 'Title');
+    const value = cell && cell.children[1];
+    if (value && /^Events from /i.test(clean(value.textContent))) value.textContent = 'Events – Beacon Health System';
+    return;
+  }
   const ev = params.beaconEvent;
   if (!ev) return;
   if (hookName === 'afterMetadata') {

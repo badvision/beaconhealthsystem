@@ -106,7 +106,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "div.NotificationBanner"
       ],
-      "style": "blue",
+      "style": "blue, slim",
       "blocks": [],
       "defaultContent": [
         "div.NotificationBanner"
@@ -153,7 +153,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "div.About"
       ],
-      "style": "blue",
+      "style": "blue, location-about",
       "blocks": [
         "columns-media"
       ],
@@ -165,7 +165,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#faqSection"
       ],
-      "style": null,
+      "style": "location-faq",
       "blocks": [
         "accordion-faq"
       ],
@@ -179,7 +179,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "div.Answers"
       ],
-      "style": "blue",
+      "style": "blue, location-search",
       "blocks": [
         "site-search"
       ],
@@ -193,7 +193,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "div.Nearby"
       ],
-      "style": null,
+      "style": "location-nearby",
       "blocks": [
         "location-cards"
       ],

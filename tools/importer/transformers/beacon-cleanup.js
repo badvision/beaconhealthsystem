@@ -173,6 +173,23 @@ function beforeCleanup(document, payload) {
 function yextPagesLocation(document) {
   const hero = document.querySelector('.Main-content > .Hero');
   if (!hero) return;
+  // Yext Pages markup uses relative hrefs (../../state); resolve them against the canonical
+  // locations.beaconhealthsystem.org URL so they do not become broken relative EDS links
+  const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href')
+    || document.querySelector('meta[property="og:url"]')?.getAttribute('content') || '';
+  if (/^https?:\/\//.test(canonical)) {
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const href = a.getAttribute('href');
+      if (!href || /^(https?:|mailto:|tel:|#|javascript:)/i.test(href)) return;
+      try { a.setAttribute('href', new URL(href, canonical).href); } catch (e) { /* keep */ }
+    });
+  }
+  // the live open-status line and its timezone are separate inline elements without a space
+  document.querySelectorAll('.Hero-timezone, .Teaser-timezone').forEach((tz) => {
+    tz.before(document.createTextNode(' '));
+  });
+  // Yext analytics pixel
+  document.querySelectorAll('img[src*="realtimeanalytics.yext.com"]').forEach((i) => i.remove());
   const h1 = hero.querySelector('h1.Hero-title');
   const brand = h1 && h1.querySelector('.LocationName-brand');
   const geo = h1 && h1.querySelector('.LocationName-geo');

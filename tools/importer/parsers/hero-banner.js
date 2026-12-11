@@ -40,6 +40,18 @@ export default function parse(element, { document }) {
   }
   let background = bgSrc ? makeImg(document, bgSrc, '') : null;
   let bgImgEl = null;
+  // same asset as CSS background and as <img> (object-fit fallback, e.g. Yext Pages #storephoto:
+  // .../p/<id>/1900x1069.jpg twice): keep the <img> once, with its alt text
+  if (background) {
+    const asset = (u) => (u || '').replace(/^(https?:)?\/\/[^/]+/, '').replace(/[?#].*$/, '').replace(/\/[^/]*$/, '');
+    // only CDN assets addressed as /p/<id>/<size> (Yext); WordPress upload folders hold many images
+    const twin = /\/p\/[^/]+$/.test(asset(bgSrc))
+      && [...element.querySelectorAll('img[src]')].find((i) => asset(i.getAttribute('src')) === asset(bgSrc));
+    if (twin) {
+      bgImgEl = twin;
+      background = makeImg(document, twin.getAttribute('src'), twin.getAttribute('alt'));
+    }
+  }
   if (!background) {
     bgImgEl = element.querySelector('img[src]');
     if (bgImgEl) background = makeImg(document, bgImgEl.getAttribute('src'), bgImgEl.getAttribute('alt'));
@@ -54,13 +66,25 @@ export default function parse(element, { document }) {
     }
   }
 
+  // the same asset can appear twice (CSS background converted to an <img> plus the <img>
+  // object-fit fallback, e.g. Yext Pages #storephoto .../p/<id>/1900x1069.jpg + 1920x1080.jpg):
+  // keep it once as the background, taking the alt text from the twin
+  const asset = (u) => (u || '').replace(/^(https?:)?\/\/[^/]+/, '').replace(/[?#].*$/, '').replace(/\/[^/]*$/, '');
+  const bgAsset = background && background.tagName === 'IMG' ? asset(background.getAttribute('src')) : '';
+  const twins = bgAsset ? [...element.querySelectorAll('img[src]')]
+    .filter((i) => i !== bgImgEl && /\/p\/[^/]+$/.test(bgAsset) && asset(i.getAttribute('src')) === bgAsset) : [];
+  twins.forEach((t) => {
+    if (!background.getAttribute('alt') && t.getAttribute('alt')) background.setAttribute('alt', t.getAttribute('alt'));
+  });
+  const isTwin = (el) => twins.includes(el);
+
   // 2. content in document order
   const content = [];
   const walk = (node) => {
     [...node.children].forEach((el) => {
       if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'VIDEO'].includes(el.tagName)) return;
       if (el.matches('img')) {
-        if (el !== bgImgEl && el.getAttribute('src')) content.push(makeImg(document, el.getAttribute('src'), el.getAttribute('alt')));
+        if (el !== bgImgEl && !isTwin(el) && el.getAttribute('src')) content.push(makeImg(document, el.getAttribute('src'), el.getAttribute('alt')));
         return;
       }
       if (el.matches(TEXT_SEL)) {
@@ -111,7 +135,7 @@ export default function parse(element, { document }) {
   if (!background && !content.length) return;
   const cells = [];
   cells.push([background || '']);
-  cells.push([content.length ? content : '']);
+  if (content.length) cells.push([content]);
   const block = WebImporter.Blocks.createBlock(document, { name: 'hero-banner', cells });
   element.replaceWith(block);
 }

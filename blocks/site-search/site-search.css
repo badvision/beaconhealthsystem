@@ -70,3 +70,28 @@
 .site-search .site-search-result-snippet {
   margin: 0 0 8px;
 }
+
+/* ---- Beacon design pass (source: Yext Answers search bar, 'Have other questions?' band) ---- */
+main .site-search .site-search-form {
+  max-width: 468px;
+  margin: 0 auto;
+  border: 1px solid #dcdcdc;
+  border-radius: 6.4px;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+main .site-search .site-search-form input {
+  height: 40px;
+  padding: 8px 48px 8px 16px;
+  border: 0;
+  background: transparent;
+  color: #212121;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main .site-search .site-search-submit {
+  color: #757575;
+}

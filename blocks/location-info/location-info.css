@@ -38,3 +38,43 @@
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   }
 }
+
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
+/* ---- Beacon design pass (source: Yext Pages location hero, Location Information | Hours) ---- */
+main .location-info .location-info-columns {
+  padding-top: 32px;
+  border-top: 1px solid #cfcfcd;
+}
+
+main .location-info :is(.location-info-details, .location-info-hours) h3 {
+  margin: 0 0 20px;
+  color: var(--beacon-blue);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+main .location-info p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main .location-info .location-info-phone a:any-link {
+  color: var(--beacon-orange);
+}
+
+main .location-info .location-info-hours th,
+main .location-info .location-info-hours td {
+  padding: 0 40px 2px 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+@media (width >= 900px) {
+  main .location-info .location-info-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}

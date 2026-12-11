@@ -778,3 +778,270 @@ main > .section.sidebar-right .default-content-wrapper h3 + p {
   line-height: 20px;
 }
 /* stylelint-enable no-descending-specificity */
+
+/* ---- facility-page (Yext Pages location page, e.g. /elkhart-general-emergency-department/) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+
+/* slim coloured strip (location notification banner) */
+main > .section.slim,
+main > .section.breadcrumbs-container + .section.slim {
+  padding: 16px 0;
+}
+
+main > .section.slim .default-content-wrapper p {
+  margin: 0;
+}
+
+/* location hero: name, geo line, status badge and location-info left; store photo right */
+main > .section.location-hero {
+  margin: 0;
+}
+
+main > .section.location-hero > .default-content-wrapper,
+main > .section.location-hero > .location-info-wrapper {
+  max-width: none;
+  padding: 0 24px;
+}
+
+main > .section.location-hero > .default-content-wrapper {
+  padding-top: 40px;
+}
+
+main > .section.location-hero > .default-content-wrapper h1 {
+  margin: 0;
+  color: var(--beacon-blue);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+main > .section.location-hero > .default-content-wrapper h1 + p {
+  margin: 4px 0 0;
+  color: var(--beacon-blue);
+  font-size: 36px;
+  line-height: 44px;
+}
+
+main > .section.location-hero > .default-content-wrapper h1 + p + p {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: #f3f3f3;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main > .section.location-hero > .location-info-wrapper {
+  margin-top: 32px;
+}
+
+main > .section.location-hero > .hero-banner-wrapper {
+  max-width: none;
+  margin-top: 32px;
+  padding: 0;
+}
+
+main > .section.location-hero .hero-banner {
+  min-height: 240px;
+}
+
+@media (width >= 900px) {
+  main > .section.location-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    min-height: 570px;
+  }
+
+  main > .section.location-hero > .default-content-wrapper,
+  main > .section.location-hero > .location-info-wrapper {
+    grid-column: 1;
+    width: 100%;
+    max-width: 652px;
+    margin-left: auto;
+  }
+
+  main > .section.location-hero > .default-content-wrapper {
+    padding-top: 64px;
+  }
+
+  main > .section.location-hero > .default-content-wrapper h1 + p {
+    font-size: 50px;
+    line-height: 72px;
+  }
+
+  main > .section.location-hero > .location-info-wrapper {
+    padding-bottom: 64px;
+  }
+
+  main > .section.location-hero > .hero-banner-wrapper {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  main > .section.location-hero .hero-banner {
+    height: 100%;
+  }
+}
+
+/* location bands: 944px column, 36px headings */
+main > .section:is(.location-about, .location-faq, .location-search, .location-nearby) {
+  margin: 0;
+  padding: 64px 0;
+}
+
+main > .section:is(.location-about, .location-nearby) > div {
+  max-width: calc(944px + (2 * var(--content-gutter)));
+}
+
+main > .section.location-faq > div {
+  max-width: calc(980px + (2 * var(--content-gutter)));
+}
+
+main > .section:is(.location-about, .location-faq, .location-search, .location-nearby) h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+main > .section:is(.location-faq, .location-nearby) h2 {
+  color: var(--beacon-blue);
+}
+
+main > .section:is(.location-faq, .location-search) .default-content-wrapper h2 {
+  text-align: center;
+}
+
+main > .section.location-faq .default-content-wrapper {
+  margin-bottom: 47px;
+}
+
+main > .section.location-search {
+  padding: 60px 0 64px;
+}
+
+main > .section.location-search .default-content-wrapper h2 {
+  margin-bottom: 24px;
+}
+
+/* nearby locations: grey band, white teaser cards, 'Find a Provider' button top right */
+main > .section.location-nearby {
+  position: relative;
+  background-color: #f3f3f3;
+}
+
+main > .section.location-nearby .location-cards-wrapper {
+  margin-top: 32px;
+}
+
+main > .section.location-nearby .default-content-wrapper:last-child {
+  margin-top: 24px;
+}
+
+@media (width >= 900px) {
+  main > .section.location-nearby .default-content-wrapper:last-child {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    width: min(100%, calc(944px + (2 * var(--content-gutter))));
+    margin: 0;
+    transform: translateX(-50%);
+    text-align: right;
+    pointer-events: none;
+  }
+
+  main > .section.location-nearby .default-content-wrapper:last-child p {
+    margin: 0;
+  }
+
+  main > .section.location-nearby .default-content-wrapper:last-child a {
+    pointer-events: auto;
+  }
+}
+
+/* FAQ: 980px list, ruled items, 18px bold questions */
+main > .section.location-faq .accordion-faq.divided .accordion-faq-item {
+  border-color: #cfcfcd;
+}
+
+main > .section.location-faq .accordion-faq-item-title,
+main > .section.location-faq .accordion-faq-item-label :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+main > .section.location-faq .accordion-faq-item-label {
+  padding: 16px 0;
+}
+
+main > .section.location-faq .accordion-faq-item-icon {
+  color: var(--beacon-blue);
+}
+
+/* about band: text | map, two 460px columns */
+main > .section.location-about .columns-media .columns-media-text-col h2 {
+  margin-bottom: 24px;
+}
+
+main > .section.location-about .columns-media .columns-media-text-col p {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main > .section.location-about .columns-media .columns-media-map {
+  aspect-ratio: 460 / 420;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* nearby teaser cards: three 299px cards fill the 944px column (no carousel needed) */
+main > .section.location-nearby .location-cards .location-cards-card {
+  flex-basis: min(100%, 299px);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+main > .section.location-nearby .location-cards .location-cards-card-body {
+  gap: 0;
+  padding: 24px;
+}
+
+/* nearby teaser cards */
+main > .section.location-nearby .location-cards-card-body h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+main > .section.location-nearby .location-cards-card-body h3 a:any-link {
+  color: #000;
+  text-decoration: none;
+}
+
+main > .section.location-nearby .location-cards-card-body h4 {
+  margin: 0 0 16px;
+  color: var(--beacon-orange);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+main > .section.location-nearby .location-cards-card-body p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main > .section.location-nearby .location-cards-card-body p:last-child a:any-link {
+  color: var(--beacon-orange);
+  font-size: 18px;
+}
+/* stylelint-enable no-descending-specificity */

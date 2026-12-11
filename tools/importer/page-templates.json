@@ -62294,7 +62294,7 @@
           "selector": [
             "div.NotificationBanner"
           ],
-          "style": "blue",
+          "style": "blue, slim",
           "blocks": [],
           "defaultContent": [
             "div.NotificationBanner"
@@ -62341,7 +62341,7 @@
           "selector": [
             "div.About"
           ],
-          "style": "blue",
+          "style": "blue, location-about",
           "blocks": [
             "columns-media"
           ],
@@ -62353,7 +62353,7 @@
           "selector": [
             "#faqSection"
           ],
-          "style": null,
+          "style": "location-faq",
           "blocks": [
             "accordion-faq"
           ],
@@ -62367,7 +62367,7 @@
           "selector": [
             "div.Answers"
           ],
-          "style": "blue",
+          "style": "blue, location-search",
           "blocks": [
             "site-search"
           ],
@@ -62381,7 +62381,7 @@
           "selector": [
             "div.Nearby"
           ],
-          "style": null,
+          "style": "location-nearby",
           "blocks": [
             "location-cards"
           ],

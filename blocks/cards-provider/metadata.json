@@ -32,7 +32,8 @@
     "v_7a097f9c4b2e-1",
     "v_d151350142d0",
     "v_13545bb6f925-3",
-    "v_7a097f9c4b2e-2"
+    "v_7a097f9c4b2e-2",
+    "v_5cccdf42dd99"
   ],
   "usage": "Provider listings on service-line and location pages (3-up default, 2-up alt, small compact tiles).",
   "reuseGuidance": "Use for people/provider listings with appointment CTA. Not for generic teaser cards."

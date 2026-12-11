@@ -71,8 +71,9 @@ function decorateCard(slide) {
     const href = a.getAttribute('href') || '';
     const text = a.textContent.toLowerCase();
     let action = '';
-    if (/save|spot|clockwise/.test(text + href)) action = 'save';
-    else if (/video|virtual/.test(text)) action = 'video';
+    // video first: Video Visit links also point at clockwisemd.com
+    if (/video|virtual/.test(text)) action = 'video';
+    else if (/save|spot|clockwise/.test(text + href)) action = 'save';
     else if (href.startsWith('tel:') || /call/.test(text)) action = 'call';
     else if (/direction|maps/.test(text + href)) action = 'directions';
     if (action) a.classList.add('urgent-care-queue-action', `urgent-care-queue-action-${action}`);

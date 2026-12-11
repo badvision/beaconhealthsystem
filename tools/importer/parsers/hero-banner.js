@@ -116,7 +116,9 @@ export default function parse(element, { document }) {
       }
       if (el.tagName === 'DIV' && !el.querySelector(`${TEXT_SEL}, img, a, div`) && clean(el.textContent)) {
         const p = document.createElement('p');
-        p.textContent = clean(el.textContent);
+        // keep authored line breaks (homepage eyebrow 'Care for every age, <br>every stage')
+        if (el.querySelector('br')) [...el.childNodes].forEach((n) => p.append(n));
+        else p.textContent = clean(el.textContent);
         content.push(p);
         return;
       }

@@ -209,6 +209,17 @@ export default function parse(element, { document }) {
       card.querySelectorAll(':scope > p').forEach((p) => { if (clean(p.textContent)) body.push(makePara(document, p.textContent)); });
       return ['', body];
     });
+  } else if (element.querySelector(':scope > div.service-action-box')) {
+    // homepage 'Be in control of your wellness' boxes (div.service-action-box: .img-section a > img |
+    // .content-section a.heading > h4 + p): one 2-column card each, image | heading linked to the box target + text
+    cells = [...element.querySelectorAll(':scope > div.service-action-box')].map((box) => {
+      const t = box.querySelector('.content-section h1, .content-section h2, .content-section h3, .content-section h4, .content-section h5, .content-section h6');
+      const a = box.querySelector('.content-section a.heading[href]') || (t && t.closest('a[href]')) || box.querySelector('a[href]');
+      const body = [];
+      if (t && clean(t.textContent)) body.push(makeHeading(document, t.tagName.toLowerCase(), t.textContent, usableHref(a)));
+      box.querySelectorAll('.content-section p').forEach((p) => { if (clean(p.textContent)) body.push(makePara(document, p.textContent)); });
+      return [imageOf(document, box.querySelector('.img-section') || box), body];
+    });
   } else if (element.querySelector('.telehealth-option')) {
     cells = telehealthRows(document, element);
     name = 'cards-teaser (image-red-light)';

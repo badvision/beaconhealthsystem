@@ -17,6 +17,8 @@ const CONFIG_KEYS = {
   categories: 'category',
   venue: 'venue',
   location: 'venue',
+  organizer: 'organizer',
+  organiser: 'organizer',
   city: 'city',
   subscribe: 'subscribe',
   'add-to-calendar': 'subscribe',
@@ -37,6 +39,7 @@ const FIELDS = {
   end: ['endDate', 'end', 'eventEnd'],
   allDay: ['allDay', 'all-day'],
   venue: ['venue', 'location', 'eventVenue'],
+  organizer: ['organizer', 'eventOrganizer'],
   city: ['city', 'venueCity'],
   category: ['category', 'categories', 'eventCategory', 'tags'],
   image: ['image', 'thumbnail'],
@@ -65,6 +68,7 @@ function normalise(row) {
     end,
     allDay: allDayRaw === 'true' || allDayRaw === 'yes' || allDayRaw === '1',
     venue: `${pick(row, FIELDS.venue)}`.trim(),
+    organizer: `${pick(row, FIELDS.organizer)}`.trim(),
     city: `${pick(row, FIELDS.city)}`.trim(),
     categories: splitList(pick(row, FIELDS.category)),
     image: `${pick(row, FIELDS.image)}`.trim(),
@@ -362,6 +366,8 @@ function renderList(block, events, config, intro, subscribe) {
     q: params.get('q') || '',
     category: params.get('category') || config.category || '',
     venue: params.get('venue') || config.venue || '',
+    // organizer views (/organizer/*) pre-filter on the organizer name (index column 'organizer')
+    organizer: config.organizer || '',
     city: params.get('city') || config.city || '',
     day: '',
     time: '',
@@ -452,6 +458,8 @@ function renderList(block, events, config, intro, subscribe) {
     const cat = state.category.toLowerCase();
     if (cat && !ev.categories.some((c) => c.toLowerCase() === cat)) return false;
     if (state.venue && ev.venue.toLowerCase() !== state.venue.toLowerCase()) return false;
+    const org = state.organizer.toLowerCase();
+    if (org && !splitList(ev.organizer).some((o) => o.toLowerCase() === org)) return false;
     if (state.city && ev.city.toLowerCase() !== state.city.toLowerCase()) return false;
     if (state.day && (!ev.start || fmtWeekday.format(ev.start) !== state.day)) return false;
     if (state.time && (!ev.start || ev.allDay || timeOfDay(ev.start) !== state.time)) return false;

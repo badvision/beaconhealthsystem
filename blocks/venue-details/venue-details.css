@@ -1,5 +1,6 @@
 .venue-details {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.5rem;
   border: 1px solid var(--venue-details-border, #ddd);
@@ -11,6 +12,11 @@
 
 .venue-details address {
   font-style: normal;
+}
+
+/* long URLs and e-mail addresses must wrap inside the 390px column */
+.venue-details .venue-details-info {
+  overflow-wrap: anywhere;
 }
 
 /* address pin: simple original map-pin shape (the U+2316 glyph is missing from Lato) */

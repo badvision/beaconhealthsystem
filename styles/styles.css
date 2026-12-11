@@ -70,6 +70,7 @@ h6 {
   font-family: var(--heading-font-family);
   font-weight: 700;
   scroll-margin: 40px;
+  overflow-wrap: break-word;
 }
 
 h1 {

@@ -51,6 +51,7 @@
 .photo-gallery:not(.alt) .photo-gallery-item img {
   box-sizing: content-box;
   width: 300px;
+  max-width: calc(100% - 4px);
   border: 2px solid #cfcfcf;
 }
 

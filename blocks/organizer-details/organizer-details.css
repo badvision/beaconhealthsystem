@@ -1,5 +1,6 @@
 .organizer-details {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   padding: 1.5rem;
   border: 1px solid var(--organizer-details-border, #ddd);
@@ -37,6 +38,11 @@
 
 .organizer-details .organizer-details-label {
   font-weight: 700;
+}
+
+.organizer-details .organizer-details-value {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .organizer-details .organizer-details-contacts li::before {

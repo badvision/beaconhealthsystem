@@ -101,15 +101,27 @@ export default function parse(element, { document }) {
   if (!cells.length) cells.push(['Limit', '10']);
 
   const block = WebImporter.Blocks.createBlock(document, { name: 'event-list', cells });
-  // the /events/ archive view carries the page's only h1 (visually hidden 'Events' title):
-  // keep it as default content above the block when nothing else on the page is an h1
-  const title = view.querySelector('.tribe-events-header__content-title h1');
-  const otherH1 = [...document.querySelectorAll('h1')].some((h) => !view.contains(h));
-  if (title && clean(title.textContent) && !otherH1) {
-    const h1 = document.createElement('h1');
-    h1.textContent = clean(title.textContent);
-    view.replaceWith(h1, block);
-    return;
+  // Content of the view's header that is not part of the listing stays above the block:
+  // blocks already parsed inside it (venue/organizer meta of /venue/ and /organizer/ views),
+  // the view title (the /events/ archive's visually hidden 'Events', or 'Events at this venue')
+  // as h1 when the page has no other h1 (else h2), and the '« All Events' back link.
+  const keep = [...view.querySelectorAll('table')].filter((t) => !t.parentElement.closest('table'));
+  const title = view.querySelector('.tribe-events-header__content-title h1, .tribe-events-header__content-title-text');
+  if (title && clean(title.textContent)) {
+    const otherH1 = [...document.querySelectorAll('h1')].some((h) => !view.contains(h));
+    const h = document.createElement(otherH1 ? 'h2' : 'h1');
+    h.textContent = clean(title.textContent);
+    keep.push(h);
   }
-  view.replaceWith(block);
+  const back = view.querySelector('nav.tribe-events-back a[href]');
+  if (back && clean(back.textContent)) {
+    keep.push(makeP(document, link(document, back.getAttribute('href'), back.textContent)));
+  }
+  view.replaceWith(...keep, block);
+}
+
+function makeP(document, child) {
+  const p = document.createElement('p');
+  p.append(child);
+  return p;
 }

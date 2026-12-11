@@ -210,6 +210,32 @@ function yextAbout(element, document) {
 }
 
 export default function parse(element, { document }) {
+  // services-page header (div.services-page-patient-header: .left-column h1 + excerpt |
+  // .right-column linked ad image) -> intro: text | media
+  if (element.matches('.services-page-patient-header') || element.querySelector(':scope > .container > .left-column')) {
+    const left = element.querySelector('.left-column');
+    const right = element.querySelector('.right-column');
+    const text = left ? columnContent(document, left) : [];
+    const media = [];
+    if (right) {
+      right.querySelectorAll('img[src]').forEach((i) => {
+        const img = image(document, i);
+        const a = i.closest('a[href]');
+        if (a) {
+          const link = document.createElement('a');
+          link.href = a.getAttribute('href');
+          link.append(img);
+          media.push(link);
+        } else media.push(img);
+      });
+      if (!media.length) media.push(...columnContent(document, right));
+    }
+    const row = [text, media].filter((c) => c.length);
+    if (row.length) {
+      element.replaceWith(WebImporter.Blocks.createBlock(document, { name: 'columns-media (intro)', cells: [row] }));
+      return;
+    }
+  }
   if (element.querySelector('.About-info')) {
     const row = yextAbout(element, document);
     const block = WebImporter.Blocks.createBlock(document, { name: 'columns-media (image)', cells: [row] });

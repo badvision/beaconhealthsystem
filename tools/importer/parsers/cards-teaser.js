@@ -198,6 +198,17 @@ export default function parse(element, { document }) {
       return a ? ['', [makePara(document, '')].map((p) => { p.append(a.cloneNode(true)); return p; })] : null;
     }).filter(Boolean);
     name = 'cards-teaser (grey)';
+  } else if (element.querySelector(':scope > .service-card')) {
+    // Yext associate/service cards (div.service-card > h3.yext-service-title > a + p): one card each;
+    // the hidden .keywords tag lists are not content
+    cells = [...element.querySelectorAll(':scope > .service-card')].map((card) => {
+      const t = card.querySelector('.yext-service-title, h3, h4');
+      const a = t && t.querySelector('a[href]');
+      const body = [];
+      if (t && clean(t.textContent)) body.push(makeHeading(document, 'h3', t.textContent, usableHref(a)));
+      card.querySelectorAll(':scope > p').forEach((p) => { if (clean(p.textContent)) body.push(makePara(document, p.textContent)); });
+      return ['', body];
+    });
   } else if (element.querySelector('.telehealth-option')) {
     cells = telehealthRows(document, element);
     name = 'cards-teaser (image-red-light)';

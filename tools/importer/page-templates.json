@@ -62208,7 +62208,194 @@
         "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/"
       ],
       "description": "Facility page opening with a button row, then a hero panel, location details, FAQ accordion and forms",
-      "blocks": []
+      "blocks": [
+        {
+          "name": "breadcrumbs",
+          "instances": [
+            "div.Main-breadcrumbs.l-hidden-xs"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#yext > div.Main-breadcrumbs.l-hidden-xs"
+            ]
+          }
+        },
+        {
+          "name": "location-info",
+          "instances": [
+            "div.Hero div.Hero-row"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#main > div > div.Hero > div.Hero-container.l-container > div > div.Hero-row"
+            ]
+          }
+        },
+        {
+          "name": "hero-banner",
+          "instances": [
+            "#storephoto"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#storephoto"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "div.About > div.About-container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#main > div > div.About"
+            ]
+          }
+        },
+        {
+          "name": "accordion-faq",
+          "instances": [
+            "#faqSection ul.FAQ-list"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#faqSection > div > ul"
+            ]
+          }
+        },
+        {
+          "name": "site-search",
+          "instances": [
+            "div.Answers div.Answers-searchBar"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#main > div > div.Answers > div > div"
+            ]
+          }
+        },
+        {
+          "name": "location-cards",
+          "instances": [
+            "div.Nearby ul.Nearby-locs"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+              "#main > div > div.Nearby.Nearby--ace > div > ul"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "notice",
+          "name": "notification banner",
+          "selector": [
+            "div.NotificationBanner"
+          ],
+          "style": "blue",
+          "blocks": [],
+          "defaultContent": [
+            "div.NotificationBanner"
+          ]
+        },
+        {
+          "id": "breadcrumbs",
+          "name": "breadcrumbs",
+          "selector": [
+            "div.Main-breadcrumbs.l-hidden-xs"
+          ],
+          "style": null,
+          "blocks": [
+            "breadcrumbs"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "hero",
+          "name": "location hero (name, status, location info, photo)",
+          "selector": [
+            "div.Hero"
+          ],
+          "style": "location-hero",
+          "blocks": [
+            "location-info",
+            "hero-banner"
+          ],
+          "defaultContent": [
+            "#yext > div.Banner.Banner--yellow",
+            "#main > div > div.NotificationBanner.NotificationBanner--ace",
+            "#location-name > span.LocationName-brand",
+            "#location-name > span.LocationName-geo",
+            "#faqSection > div > h2",
+            "#main > div > div.Answers > div > h2",
+            "#main > div > div.Nearby.Nearby--ace > div > h2",
+            "#main > div > div.Hero > div.Hero-container.l-container > div > div.Hero-open",
+            "#main > div > div.Nearby.Nearby--ace > div > div"
+          ]
+        },
+        {
+          "id": "about",
+          "name": "about (text + map)",
+          "selector": [
+            "div.About"
+          ],
+          "style": "blue",
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "faq",
+          "name": "frequently asked questions",
+          "selector": [
+            "#faqSection"
+          ],
+          "style": null,
+          "blocks": [
+            "accordion-faq"
+          ],
+          "defaultContent": [
+            "#faqSection > div > h2"
+          ]
+        },
+        {
+          "id": "search",
+          "name": "have other questions (search)",
+          "selector": [
+            "div.Answers"
+          ],
+          "style": "blue",
+          "blocks": [
+            "site-search"
+          ],
+          "defaultContent": [
+            "div.Answers > div > h2"
+          ]
+        },
+        {
+          "id": "nearby",
+          "name": "nearby locations",
+          "selector": [
+            "div.Nearby"
+          ],
+          "style": null,
+          "blocks": [
+            "location-cards"
+          ],
+          "defaultContent": [
+            "div.Nearby > div > h2",
+            "div.Nearby > div > div.Nearby-linkWrapper"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.beaconhealthsystem.org/elkhart-general-emergency-department/": [
+          "#Header-overlay"
+        ]
+      }
     },
     {
       "name": "event-calendar",

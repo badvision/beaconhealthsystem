@@ -1145,3 +1145,97 @@ main > .section.orange.slim .default-content-wrapper h3:only-child {
   line-height: 34px;
 }
 /* stylelint-enable no-descending-specificity */
+
+/* ---- search-results-embed (/provider-results/ = Yext provider directory root) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+main > .section.provider-hero {
+  position: relative;
+  margin: 0;
+  padding: 32px 0;
+  background-color: #fafafa;
+}
+
+main > .section.provider-hero h1 {
+  margin: 0 0 24px;
+  color: var(--beacon-blue);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+main > .section.provider-hero p {
+  max-width: 660px;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width >= 992px) {
+  /* the source's 300px blue side panel (decorative star image dropped) */
+  main > .section.provider-hero {
+    min-height: 350px;
+    padding: 88px 0 32px 340px;
+    box-sizing: border-box;
+  }
+
+  main > .section.provider-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 350px;
+    background-color: var(--beacon-blue);
+  }
+
+  main > .section.provider-hero > .default-content-wrapper {
+    max-width: 680px;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.provider-hero h1 {
+    font-size: 36px;
+    line-height: 36px;
+  }
+}
+
+/* state directory: links with provider counts in four columns */
+main > .section.state-directory {
+  margin: 56px 0;
+}
+
+main > .section.state-directory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+}
+
+main > .section.state-directory li {
+  margin: 0 0 22px;
+  break-inside: avoid;
+}
+
+main > .section.state-directory li a:any-link {
+  margin-right: 6px;
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  main > .section.state-directory ul {
+    columns: 2;
+  }
+}
+
+@media (width >= 992px) {
+  main > .section.state-directory > div {
+    max-width: calc(1304px + (2 * var(--content-gutter)));
+  }
+
+  main > .section.state-directory ul {
+    columns: 4;
+    column-gap: 30px;
+  }
+}
+/* stylelint-enable no-descending-specificity */

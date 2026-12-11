@@ -223,6 +223,17 @@ function yextPagesLocation(document) {
   // data-count via CSS (::after) -> visible text after the link
   document.querySelectorAll('.Main-content > .sr-only, img.Hero-featureImage, .Hero-featureImageContainer')
     .forEach((n) => n.remove());
+  // plain-text descriptions with blank-line paragraph breaks (white-space: pre-line on the source)
+  document.querySelectorAll('.Hero-providersDescription').forEach((d) => {
+    if (d.children.length) return;
+    const parts = d.textContent.split(/\n\s*\n/).map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (parts.length < 2) return;
+    d.replaceChildren(...parts.map((t) => {
+      const p = document.createElement('p');
+      p.textContent = t;
+      return p;
+    }));
+  });
   document.querySelectorAll('a.Directory-listLink[data-count]').forEach((a) => {
     const count = (a.getAttribute('data-count') || '').trim();
     if (count) a.after(document.createTextNode(` ${count}`));

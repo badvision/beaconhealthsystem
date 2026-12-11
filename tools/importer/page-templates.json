@@ -62716,7 +62716,183 @@
         "https://www.beaconhealthsystem.org/see-a-doctor-online/"
       ],
       "description": "Page opening with a centered heading and intro, followed by feature columns and teasers",
-      "blocks": []
+      "blocks": [
+        {
+          "name": "alert-banner",
+          "instances": [
+            "section.header-notice"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+              "body > div.wrapper > div > section"
+            ]
+          }
+        },
+        {
+          "name": "breadcrumbs",
+          "instances": [
+            "#breadcrumbs",
+            "div.beacon_breadcrumbs"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+              "#breadcrumbs"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "#wpb-content-root div.vc_row.vc_inner"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+              "#wpb-content-root > div > div > div > div > div > div.vc_row.wpb_row.section.vc_row-fluid.vc_inner.vc_custom_1527532766596"
+            ]
+          }
+        },
+        {
+          "name": "table",
+          "instances": [
+            "#wpb-content-root div.wpb_raw_code table"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+              "#wpb-content-root > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element"
+            ]
+          }
+        },
+        {
+          "name": "article-list",
+          "instances": [
+            "div.inspiring-stories-container > div",
+            "div.latest_post_holder",
+            "div.qode-blog-carousel-titled > div.qode-bct-posts-holder"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+              "body > div.wrapper > div > div > div > div.inspiring-stories-container > div"
+            ]
+          }
+        },
+        {
+          "name": "cards-teaser",
+          "instances": [
+            "div.be-related-link-container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "notice",
+          "name": "notice",
+          "selector": [
+            "section.header-notice"
+          ],
+          "style": null,
+          "blocks": [
+            "alert-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "breadcrumbs",
+          "name": "breadcrumbs",
+          "selector": [
+            "#breadcrumbs",
+            "div.beacon_breadcrumbs"
+          ],
+          "style": null,
+          "blocks": [
+            "breadcrumbs"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-1",
+          "name": "centered intro row (centered h1/h2, image | text columns, Get Started CTA, app badges table)",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(1)"
+          ],
+          "style": "centered-intro",
+          "blocks": [
+            "columns-media",
+            "table",
+            "article-list",
+            "cards-teaser"
+          ],
+          "defaultContent": [
+            "#wpb-content-root > div > div > div > div > div > div.wpb_text_column.wpb_content_element.vc_custom_1538405968721",
+            "body > div.wrapper > div > div > div > div.inspiring-stories-container > h3",
+            "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-block-header",
+            "#wpb-content-root > div > div > div > div > div > div.call_to_action.simple"
+          ]
+        },
+        {
+          "id": "row-2",
+          "name": "content row 2",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(2)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media",
+            "table",
+            "article-list",
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "row-3",
+          "name": "content row 3",
+          "selector": [
+            "#wpb-content-root > div.vc_row:nth-of-type(3)"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media",
+            "table",
+            "article-list",
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "recent-news",
+          "name": "recent news and stories",
+          "selector": [
+            "div.inspiring-stories-container"
+          ],
+          "style": "light-gray",
+          "blocks": [
+            "article-list"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "related-links",
+          "name": "related information",
+          "selector": [
+            "div.be-ix-link-block"
+          ],
+          "style": "pale-blue",
+          "blocks": [
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.beaconhealthsystem.org/see-a-doctor-online/": [
+          "div.geo-modal"
+        ]
+      }
     },
     {
       "name": "homepage",

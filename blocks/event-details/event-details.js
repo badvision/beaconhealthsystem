@@ -6,6 +6,7 @@ const GROUPS = {
   organizer: ['organizer', 'organizer-phone', 'organizer-email', 'organizer-website', 'contact'],
   map: ['map', 'map-link', 'map-image'],
   register: ['register', 'registration', 'tickets', 'rsvp', 'sign-up'],
+  calendar: ['add-to-calendar', 'calendar', 'export'],
   prev: ['previous', 'prev', 'previous-event'],
   next: ['next', 'next-event'],
 };
@@ -74,7 +75,14 @@ function arrowNav(row) {
  */
 export default function decorate(block) {
   const groups = {
-    details: [], venue: [], organizer: [], map: [], register: [], prev: null, next: null,
+    details: [],
+    venue: [],
+    organizer: [],
+    map: [],
+    register: [],
+    calendar: [],
+    prev: null,
+    next: null,
   };
   const intro = document.createElement('div');
   intro.className = 'event-details-intro';
@@ -179,8 +187,28 @@ export default function decorate(block) {
     });
   });
 
+  // 'Add to calendar' links (Google Calendar, iCalendar, Outlook ...) as one labelled link row
+  const calendar = document.createElement('div');
+  calendar.className = 'event-details-calendar';
+  const calLinks = groups.calendar.flatMap(({ value }) => value.flatMap((v) => [...v.querySelectorAll('a[href]')]));
+  if (calLinks.length) {
+    const label = document.createElement('p');
+    label.className = 'event-details-calendar-label';
+    label.textContent = groups.calendar[0].label;
+    const list = document.createElement('ul');
+    calLinks.forEach((a) => {
+      const li = document.createElement('li');
+      a.target = '_blank';
+      a.rel = 'noopener';
+      li.append(a);
+      list.append(li);
+    });
+    calendar.append(label, list);
+  }
+
   const children = [];
   if (intro.childNodes.length) children.push(intro);
+  if (calendar.children.length) children.push(calendar);
   if (panels.children.length) children.push(panels);
   if (register.children.length) children.push(register);
 

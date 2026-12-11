@@ -25,8 +25,31 @@ function link(document, href, text) {
   return a;
 }
 
+/**
+ * Single event page 'Related Events' (ul.tribe-related-events): a related-cards event-list
+ * pre-filtered on the event's first category, as many cards as the source shows.
+ */
+function relatedEvents(document, list) {
+  const single = list.closest('#tribe-events-content') || document;
+  const cat = single.querySelector('.tribe-events-event-categories a, .tribe-events-event-meta a[rel="tag"]');
+  const cells = [];
+  if (cat && clean(cat.textContent)) cells.push(['Category', clean(cat.textContent)]);
+  const count = list.querySelectorAll(':scope > li').length;
+  cells.push(['Limit', String(count || 3)]);
+  return WebImporter.Blocks.createBlock(document, { name: 'event-list (related-cards)', cells });
+}
+
 export default function parse(element, { document }) {
   if (!element.isConnected && !element.parentElement) return;
+
+  const related = element.matches('ul.tribe-related-events') ? element : null;
+  if (related) {
+    related.replaceWith(relatedEvents(document, related));
+    return;
+  }
+  // a single event's own 'Add to calendar' dropdown belongs to event-details, not to a listing
+  if (element.closest('#tribe-events-content.tribe-events-single')
+    && !element.querySelector('.tribe-events-calendar-list__event, .tribe-events-pro-photo__event')) return;
 
   let view = element.closest(VIEW_SEL);
   // outermost tribe view wrapper

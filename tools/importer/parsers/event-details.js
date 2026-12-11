@@ -66,12 +66,51 @@ function normalizeLabel(raw, groupType, dd) {
   return label;
 }
 
+/**
+ * Current tribe single-event meta: ul.tribe-events-meta-list > li with a label span and a value
+ * span; the venue group has a name item (link to /venue/...), an address item (with the
+ * '+ Google Map' link) and a 'View Venue Website' item; organizers are the same shape.
+ */
+function listRows(document, list, type, existing) {
+  const rows = [];
+  const has = (label) => existing.some((r) => r[0] === label) || rows.some((r) => r[0] === label);
+  [...list.children].forEach((li) => {
+    const labelEl = li.querySelector('.tribe-events-meta-label');
+    let label = labelEl ? clean(labelEl.textContent).replace(/:$/, '') : '';
+    const valueEl = li.querySelector('.tribe-events-meta-value') || li;
+    if (li.matches('.tribe-venue, .tribe-organizer') || (!label && (type === 'venue' || type === 'organizer') && !li.querySelector('address, .tribe-venue-url, .tribe-organizer-url') && !has(type === 'venue' ? 'Venue' : 'Organizer'))) {
+      label = type === 'organizer' ? 'Organizer' : 'Venue';
+    } else if (li.matches('.tribe-venue-location') || li.querySelector('address')) {
+      const parts = [...li.querySelectorAll('.tribe-street-address, .tribe-locality, .tribe-region, .tribe-postal-code, .tribe-country-name')]
+        .map((x) => clean(x.textContent)).filter(Boolean);
+      const street = parts.length ? parts : [clean(li.textContent.replace(/\+\s*Google Map/i, ''))];
+      if (street.join('')) rows.push(['Address', street.join(', ')]);
+      return;
+    } else if (!label && li.querySelector('.tribe-venue-url a[href], .tribe-organizer-url a[href]')) {
+      label = type === 'organizer' ? 'Organizer Website' : 'Venue Website';
+    }
+    if (!label) return;
+    label = normalizeLabel(label, type, null);
+    if (/^event categor/i.test(label)) label = 'Event Categories';
+    const value = valueOf(document, valueEl);
+    if (typeof value !== 'string' || value) rows.push([label, value]);
+  });
+  return rows;
+}
+
 function metaRows(document, element) {
   const rows = [];
   const groups = element.querySelectorAll('.tribe-events-meta-group');
   const scopes = groups.length ? [...groups] : [...element.querySelectorAll('dl')];
   scopes.forEach((g) => {
     const type = groupLabel(g);
+    const list = g.querySelector('ul.tribe-events-meta-list');
+    if (list) {
+      rows.push(...listRows(document, list, type, rows));
+      const gmap = g.querySelector('a.tribe-events-gmap[href]');
+      if (gmap && !rows.some((r) => r[0] === 'Map')) rows.push(['Map', linkEl(document, gmap.getAttribute('href'), 'Google Map')]);
+      return;
+    }
     const dl = g.matches('dl') ? g : g.querySelector('dl');
     if (!dl) return;
     let pendingLabel = '';
@@ -105,8 +144,32 @@ function navRows(document, element) {
   return rows;
 }
 
+/** 'Add to calendar' links of a single event (tribe subscribe dropdown). */
+function calendarRow(document, root) {
+  const links = [...root.querySelectorAll('.tribe-events-c-subscribe-dropdown__list-item-link[href]')];
+  if (!links.length) return null;
+  const p = document.createElement('p');
+  links.forEach((a, i) => {
+    if (i > 0) p.append(document.createElement('br'));
+    p.append(linkEl(document, a.getAttribute('href'), a.textContent));
+  });
+  return ['Add to Calendar', p];
+}
+
 export default function parse(element, { document }) {
   const cells = [];
+
+  // Single event page: one event-details block from the meta section, plus the 'Add to calendar'
+  // links and the previous/next bar (#tribe-events-footer). The catalog's other event-details
+  // pieces on these pages (schedule line, footer bar) are left to this call: the schedule line
+  // stays default content under the title, the footer bar is folded in here.
+  const single = element.closest('#tribe-events-content.tribe-events-single');
+  if (single) {
+    if (!element.matches('.tribe-events-event-meta')) {
+      if (element.matches('#tribe-events-footer, #tribe-events-header') && single.querySelector('.tribe-events-event-meta')) return;
+      if (!element.matches('#tribe-events-footer, #tribe-events-header')) return;
+    }
+  }
 
   // free rows: title / featured image when the element is a whole single-event wrapper
   const title = element.querySelector('.tribe-events-single-event-title');
@@ -137,7 +200,18 @@ export default function parse(element, { document }) {
     && !a.closest('.tribe-events-c-nav, .tribe-events-nav-pagination'));
   if (reg && !cells.some((r) => r[0] === 'Register')) cells.push(['Register', linkEl(document, reg.getAttribute('href'), reg.textContent)]);
 
-  cells.push(...navRows(document, element));
+  let navRoot = element;
+  if (single && element.matches('.tribe-events-event-meta')) {
+    const post = element.parentElement || single;
+    const sub = post.querySelector('.tribe-events-c-subscribe-dropdown__container, .tribe-events-c-subscribe-dropdown');
+    const cal = calendarRow(document, post);
+    if (cal) cells.push(cal);
+    const wrapper = sub && (sub.closest('.tribe-events.tribe-common') || sub);
+    if (wrapper && !wrapper.contains(element)) wrapper.remove();
+    navRoot = single.querySelector('#tribe-events-footer') || element;
+  }
+  cells.push(...navRows(document, navRoot));
+  if (navRoot !== element) navRoot.remove();
 
   if (!cells.length) return;
   const block = WebImporter.Blocks.createBlock(document, { name: 'event-details', cells });

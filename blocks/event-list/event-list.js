@@ -309,8 +309,10 @@ function renderCards(block, events, config, intro) {
   const limit = parseInt(config.limit, 10) || 3;
   const here = window.location.pathname.replace(/\/$/, '');
   const now = new Date();
+  const cat = (config.category || '').toLowerCase();
   const list = events
     .filter((e) => e.end && e.end >= now && e.path.replace(/\/$/, '') !== here)
+    .filter((e) => !cat || e.categories.some((c) => c.toLowerCase() === cat))
     .sort((a, b) => a.start - b.start)
     .slice(0, limit);
 

@@ -1,0 +1,129 @@
+/* carousel-photo: structural layout only; brand styling comes from the design pass */
+.carousel-photo {
+  position: relative;
+}
+
+.carousel-photo .carousel-photo-viewport {
+  position: relative;
+}
+
+.carousel-photo .carousel-photo-slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-photo .carousel-photo-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-photo .carousel-photo-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.carousel-photo .carousel-photo-slide-media {
+  line-height: 0;
+}
+
+.carousel-photo .carousel-photo-slide-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.carousel-photo .carousel-photo-slide-caption {
+  padding: 12px 16px;
+  text-align: center;
+  color: var(--background-color);
+  background-color: rgb(0 0 0 / 90%);
+}
+
+.carousel-photo .carousel-photo-slide-caption > * {
+  margin: 0;
+}
+
+.carousel-photo .carousel-photo-prev,
+.carousel-photo .carousel-photo-next {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-photo .carousel-photo-prev {
+  left: 8px;
+}
+
+.carousel-photo .carousel-photo-next {
+  right: 8px;
+}
+
+.carousel-photo .carousel-photo-prev::after,
+.carousel-photo .carousel-photo-next::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--background-color);
+  border-bottom: 0;
+  border-left: 0;
+  transform: translate(-30%, -50%) rotate(-135deg);
+}
+
+.carousel-photo .carousel-photo-next::after {
+  transform: translate(-70%, -50%) rotate(45deg);
+}
+
+.carousel-photo .carousel-photo-prev:focus-visible,
+.carousel-photo .carousel-photo-next:focus-visible {
+  outline: 2px solid currentcolor;
+}
+
+.carousel-photo .carousel-photo-dots {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  line-height: 0;
+}
+
+.carousel-photo .carousel-photo-dots button {
+  width: 10px;
+  height: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgb(0 0 0 / 25%);
+  cursor: pointer;
+}
+
+.carousel-photo .carousel-photo-dots button[aria-current='true'] {
+  background-color: rgb(0 0 0 / 80%);
+}
+
+/* alt: dots only; dots sit under the slides */
+.carousel-photo.alt .carousel-photo-slide-caption {
+  color: inherit;
+  background-color: transparent;
+}

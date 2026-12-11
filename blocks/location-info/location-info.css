@@ -1,0 +1,40 @@
+.location-info .location-info-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.location-info .location-info-details > *,
+.location-info .location-info-hours > * {
+  margin-top: 0;
+}
+
+.location-info .location-info-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.location-info .location-info-hours table {
+  border-collapse: collapse;
+  width: auto;
+}
+
+.location-info .location-info-hours th,
+.location-info .location-info-hours td {
+  padding: 2px 24px 2px 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: normal;
+  border: 0;
+}
+
+.location-info .location-info-hours tr.location-info-today th,
+.location-info .location-info-hours tr.location-info-today td {
+  font-weight: bold;
+}
+
+@media (width >= 900px) {
+  .location-info .location-info-columns {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}

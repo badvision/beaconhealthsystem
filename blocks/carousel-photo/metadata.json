@@ -1,0 +1,28 @@
+{
+  "variantName": "carousel-photo",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "list + image + text",
+    "purpose": "Photo carousel showing one full-width image per slide with a caption bar, previous/next arrows and slide dots; alt shows dot navigation only"
+  },
+  "contentPattern": {
+    "structure": "One row per slide. Cell 1: image. Cell 2: caption text (optional)"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_924d2b4e91d8",
+    "v_93f966f32f79"
+  ],
+  "usage": "Staff recognition and event photo galleries inside news posts.",
+  "reuseGuidance": "Use for sequential photo slides. For a static image grid use photo-gallery."
+}

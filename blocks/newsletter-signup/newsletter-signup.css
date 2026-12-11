@@ -1,0 +1,49 @@
+.newsletter-signup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.newsletter-signup .newsletter-signup-intro > :first-child {
+  margin-top: 0;
+}
+
+.newsletter-signup .newsletter-signup-intro > :last-child {
+  margin-bottom: 0;
+}
+
+.newsletter-signup .newsletter-signup-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.newsletter-signup .newsletter-signup-field {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.newsletter-signup .newsletter-signup-field input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.newsletter-signup .newsletter-signup-form button {
+  margin: 0;
+}
+
+.newsletter-signup .newsletter-signup-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.newsletter-signup .newsletter-signup-error:empty {
+  display: none;
+}
+
+.newsletter-signup .newsletter-signup-fallback {
+  margin: 0;
+}

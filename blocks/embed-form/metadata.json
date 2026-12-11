@@ -1,0 +1,28 @@
+{
+  "variantName": "embed-form",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + text",
+    "purpose": "Embeds a third-party hosted form (donation, registration) in an iframe, optionally beside an image and heading"
+  },
+  "contentPattern": {
+    "structure": "Rows/cells in any order: optional picture, optional heading and intro text, and a link to the hosted form URL (a bare URL link is preferred). The form link is replaced by the lazy-loaded iframe plus an \"Open the form\" fallback link"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_7a550a367cad",
+    "v_62a90e1ec48a"
+  ],
+  "usage": "Foundation donation and sign-up pages that embed an externally hosted form.",
+  "reuseGuidance": "Use when the form lives on another service. Default = image left, heading + form right; alt = form only. For simple native email signup use newsletter-signup."
+}

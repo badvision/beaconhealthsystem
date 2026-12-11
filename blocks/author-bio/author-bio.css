@@ -1,0 +1,25 @@
+.author-bio {
+  display: flow-root;
+  padding: 20px;
+  border: 1px solid currentcolor;
+}
+
+.author-bio .author-bio-photo {
+  float: left;
+  width: 76px;
+  margin: 0 20px 8px 0;
+}
+
+.author-bio .author-bio-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.author-bio .author-bio-name {
+  margin: 0 0 12px;
+}
+
+.author-bio .author-bio-text > :last-child {
+  margin-bottom: 0;
+}

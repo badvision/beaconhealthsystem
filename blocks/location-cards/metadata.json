@@ -1,0 +1,24 @@
+{
+  "variantName": "location-cards",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + list",
+    "purpose": "Lists Beacon locations as cards (photo, name, street, open status, phone, address, Learn More / Get Directions) in a horizontally scrolling carousel, filled live from the Yext Answers API with authored cards as fallback."
+  },
+  "contentPattern": {
+    "structure": "Optional config rows (two cells: key | value): API Key, Experience Key, Vertical Key (default locations), Locale, Version, Endpoint, Limit, Query, Filters (Yext filter JSON), Learn More Label, Empty Message. Then zero or more static card rows: cell 1 image (optional), cell 2 location name (link), street heading, hours text, phone link, address, CTA link."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_4bf80eb4b6c8",
+    "v_f9871602eae3",
+    "v_e7e938133809"
+  ],
+  "usage": "Location listings on service and facility pages (e.g. cancer center locations, Elkhart General departments).",
+  "reuseGuidance": "Use for any list of physical locations. Leave API Key empty to author static cards; do not hardcode keys in code."
+}

@@ -1,0 +1,28 @@
+{
+  "variantName": "photo-gallery",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + image + text",
+    "purpose": "Responsive grid of photos with optional captions and links"
+  },
+  "contentPattern": {
+    "structure": "One row per photo: picture (any cell), optional caption text cell, optional link (wrapping the image or alone in a cell). Rows without a picture become an intro above the grid"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    }
+  ],
+  "memberVariantIds": [
+    "v_940cd30b1eb9",
+    "v_bdd2521d05d9"
+  ],
+  "usage": "Staff photo pairs with captions in news posts; facility/room photo grids on service pages.",
+  "reuseGuidance": "Default = captioned auto-fill grid; alt = image-only two-column grid (captions visually hidden). Use carousel-photo for a sliding gallery."
+}

@@ -1,0 +1,76 @@
+/* cards-icon: structural layout only; brand styling comes from the design pass */
+.cards-icon > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 32px;
+}
+
+.cards-icon .cards-icon-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: start;
+}
+
+.cards-icon .cards-icon-card-linked {
+  cursor: pointer;
+}
+
+.cards-icon .cards-icon-card-icon {
+  line-height: 0;
+}
+
+.cards-icon .cards-icon-card-icon img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.cards-icon .cards-icon-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-icon .cards-icon-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* boxed: icon stacked above heading inside a raised box */
+.cards-icon.boxed .cards-icon-card {
+  grid-template-columns: 1fr;
+  row-gap: 16px;
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+/* boxed-2: compact horizontal tiles (icon + link label) */
+.cards-icon.boxed-2 > ul {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.cards-icon.boxed-2 .cards-icon-card {
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+
+.cards-icon.boxed-2 .cards-icon-card-body p {
+  margin: 0;
+}
+
+.cards-icon.boxed-2 .cards-icon-card-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+@media (width >= 900px) {
+  .cards-icon.boxed > ul,
+  .cards-icon.boxed-2 > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

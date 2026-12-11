@@ -1,0 +1,137 @@
+/* columns-media: structural layout only; brand styling comes from the design pass */
+.columns-media > .columns-media-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.columns-media > .columns-media-row + .columns-media-row {
+  margin-top: 24px;
+}
+
+.columns-media > .columns-media-row > div {
+  min-width: 0;
+  order: 1;
+}
+
+.columns-media > .columns-media-row > .columns-media-img-col {
+  order: 0;
+}
+
+.columns-media > .columns-media-row > .columns-media-empty {
+  display: none;
+}
+
+.columns-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.columns-media .columns-media-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.columns-media .columns-media-video iframe,
+.columns-media .columns-media-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.columns-media.shadow .columns-media-img-col img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* collage: several images in one cell form a grid */
+.columns-media .columns-media-collage-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.columns-media .columns-media-collage-col > * {
+  margin: 0;
+}
+
+.columns-media.collage .columns-media-collage-col > :first-child,
+.columns-media.collage-red .columns-media-collage-col > :first-child {
+  grid-row: span 2;
+}
+
+.columns-media.collage .columns-media-collage-col > :first-child img,
+.columns-media.collage-red .columns-media-collage-col > :first-child img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* boxed variants: outlined, shadow, background get padding so a design colour can sit behind */
+.columns-media.outlined > .columns-media-row > div,
+.columns-media.shadow > .columns-media-row > div {
+  box-sizing: border-box;
+}
+
+.columns-media.background,
+.columns-media.light,
+.columns-media.dark,
+.columns-media.red,
+.columns-media.intro {
+  box-sizing: border-box;
+  padding: 32px 24px;
+}
+
+.columns-media.shadow > .columns-media-row {
+  align-items: center;
+  flex-direction: row;
+}
+
+.columns-media.shadow .columns-media-img-col {
+  flex: 0 0 96px;
+}
+
+.columns-media .columns-media-quote-col blockquote {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .columns-media > .columns-media-row {
+    align-items: flex-start;
+    flex-direction: row;
+    gap: 32px;
+  }
+
+  .columns-media > .columns-media-row > div {
+    flex: 1 1 0;
+    order: unset;
+  }
+
+  .columns-media.intro > .columns-media-row,
+  .columns-media.image > .columns-media-row,
+  .columns-media.light > .columns-media-row {
+    align-items: center;
+  }
+
+  /* sidebar variants: wide main column + narrow aside */
+  .columns-media.columns-media-has-sidebar > .columns-media-row > :first-child {
+    flex: 2 1 0;
+  }
+
+  .columns-media.columns-media-has-sidebar > .columns-media-row > :last-child:not(:first-child) {
+    flex: 1 1 0;
+    max-width: 33%;
+  }
+
+  .columns-media.light > .columns-media-row > .columns-media-img-col {
+    flex: 0 0 30%;
+  }
+
+  .columns-media.shadow > .columns-media-row > .columns-media-img-col {
+    flex: 0 0 96px;
+  }
+}

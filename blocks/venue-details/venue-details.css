@@ -1,0 +1,59 @@
+.venue-details {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--venue-details-border, #ddd);
+}
+
+.venue-details .venue-details-info > :first-child {
+  margin-top: 0;
+}
+
+.venue-details address {
+  font-style: normal;
+}
+
+.venue-details .venue-details-info address::before {
+  content: '\2316';
+  margin-right: 0.5rem;
+}
+
+.venue-details .venue-details-links {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.venue-details .venue-details-media {
+  display: grid;
+  gap: 1rem;
+}
+
+.venue-details .venue-details-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.venue-details .venue-details-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.venue-details .venue-details-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (width >= 900px) {
+  .venue-details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

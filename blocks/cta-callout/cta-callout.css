@@ -1,0 +1,36 @@
+/* cta-callout: bordered box with heading, text and one or more call buttons (structural only) */
+.cta-callout {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid currentcolor;
+}
+
+.cta-callout .cta-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.cta-callout .cta-callout-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.cta-callout .cta-callout-actions .button-container {
+  margin: 0;
+}
+
+.cta-callout .cta-callout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (width >= 900px) {
+  .cta-callout {
+    padding: 32px 48px;
+  }
+}

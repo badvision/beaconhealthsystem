@@ -1,0 +1,184 @@
+/* cards-teaser: structural layout only; brand colour and type come from the design pass */
+.cards-teaser > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.cards-teaser .cards-teaser-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--background-color);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.cards-teaser .cards-teaser-card-linked {
+  cursor: pointer;
+}
+
+.cards-teaser .cards-teaser-card-image {
+  line-height: 0;
+}
+
+.cards-teaser .cards-teaser-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cards-teaser .cards-teaser-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.cards-teaser .cards-teaser-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-teaser .cards-teaser-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cards-teaser .cards-teaser-card-icon {
+  line-height: 0;
+}
+
+.cards-teaser .cards-teaser-card-icon img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.cards-teaser .cards-teaser-card-cta {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* light / light-2 / blue: text cards without images */
+.cards-teaser.light .cards-teaser-card,
+.cards-teaser.light-2 .cards-teaser-card {
+  border-radius: 8px;
+}
+
+.cards-teaser.light-2 .cards-teaser-card {
+  border-radius: 2px;
+  border-top: 4px solid currentcolor;
+  box-shadow: none;
+  outline: 1px solid rgb(0 0 0 / 12%);
+}
+
+/* blue: icon sits inline before the heading */
+.cards-teaser.blue .cards-teaser-card-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-content: start;
+}
+
+.cards-teaser.blue .cards-teaser-card-body > :not(.cards-teaser-card-icon) {
+  grid-column: 1 / -1;
+}
+
+.cards-teaser.blue .cards-teaser-card-body > .cards-teaser-card-icon + * {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+/* grey: pill links */
+.cards-teaser.grey > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.cards-teaser.grey .cards-teaser-pill {
+  border-radius: 12px;
+  box-shadow: none;
+  border: 1px solid rgb(0 0 0 / 30%);
+  overflow: visible;
+}
+
+.cards-teaser.grey .cards-teaser-pill a {
+  display: block;
+  padding: 6px 12px;
+}
+
+/* grey-2: image-only document cover tiles */
+.cards-teaser.grey-2 .cards-teaser-card {
+  border-radius: 0;
+  box-shadow: none;
+  outline: 1px solid rgb(0 0 0 / 30%);
+}
+
+.cards-teaser.grey-2 .cards-teaser-card-image img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* image-red-light: image, heading, bullet list, full-width CTA footer */
+.cards-teaser.image-red-light .cards-teaser-card {
+  border-radius: 4px;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-image img {
+  aspect-ratio: 3 / 1;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-body {
+  padding-bottom: 0;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-cta {
+  margin: auto -20px 0;
+  padding: 0;
+  text-align: center;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-cta a {
+  display: block;
+  margin: 0;
+  padding: 12px;
+  border-radius: 0;
+}
+
+/* cyan / yellow / magenta: featured single-column callout cards */
+.cards-teaser.cyan > ul,
+.cards-teaser.yellow > ul,
+.cards-teaser.magenta > ul {
+  grid-template-columns: 1fr;
+}
+
+@media (width >= 900px) {
+  .cards-teaser.light > ul,
+  .cards-teaser.light-2 > ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards-teaser.blue > ul,
+  .cards-teaser.image-red-light > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-teaser.grey-2 > ul {
+    grid-template-columns: repeat(2, minmax(0, 420px));
+  }
+
+  .cards-teaser.cyan > ul,
+  .cards-teaser.yellow > ul,
+  .cards-teaser.magenta > ul {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+/* alt: location-style cards with taller body and contact list */
+.cards-teaser.alt .cards-teaser-card-body ul {
+  list-style: none;
+  padding: 0;
+}

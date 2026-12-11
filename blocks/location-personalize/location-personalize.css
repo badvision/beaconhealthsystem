@@ -1,0 +1,74 @@
+.location-personalize {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.location-personalize .location-personalize-intro > :first-child {
+  margin-top: 0;
+}
+
+.location-personalize .location-personalize-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-personalize .location-personalize-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.location-personalize .location-personalize-form input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.location-personalize .location-personalize-form button {
+  margin: 0;
+}
+
+.location-personalize .location-personalize-message {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.location-personalize .location-personalize-message:empty {
+  display: none;
+}
+
+.location-personalize .location-personalize-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.location-personalize .location-personalize-current p {
+  margin: 0;
+}
+
+.location-personalize [hidden] {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .location-personalize {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .location-personalize .location-personalize-intro {
+    flex: 1 1 50%;
+  }
+
+  .location-personalize .location-personalize-controls {
+    flex: 0 1 auto;
+  }
+}

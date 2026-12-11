@@ -1,0 +1,22 @@
+{
+  "variantName": "cta-callout",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Bordered \"Schedule an appointment\" box with a heading, short text and one or more call/link buttons."
+  },
+  "contentPattern": {
+    "structure": "One or more rows of any cells, read in order: heading and text paragraphs, then each button as a paragraph holding only one link (tel: links become call buttons). A bulleted list of links also becomes buttons."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_6b078d0acedb"
+  ],
+  "usage": "Schedule an appointment / find a provider boxes on service pages (cancer care, orthopedics, rehabilitation).",
+  "reuseGuidance": "Use for any short call-to-action box with buttons; not for author bios (author-bio) or full-width banners (alert-banner)."
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "library-index",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Phase 2 placeholder for the Health Library landing: renders first-party intro text and authored links as a simple link list, never embedding or copying licensed third-party (Mayo Clinic) content."
+  },
+  "contentPattern": {
+    "structure": "Rows of cells: text/heading cells become the intro; cells made of links (optionally with a short description) become the link list. Iframes, scripts and embeds are dropped."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_bd084301064d"
+  ],
+  "usage": "/library/ landing only.",
+  "reuseGuidance": "Phase 2 will replace this with the licensed library integration; do not paste library articles into it."
+}

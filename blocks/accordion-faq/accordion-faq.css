@@ -1,0 +1,116 @@
+/* accordion-faq: structural styles only; brand styling comes from the design pass */
+.accordion-faq .accordion-faq-item {
+  border-bottom: 1px solid #dadada;
+}
+
+.accordion-faq .accordion-faq-item-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-faq .accordion-faq-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-faq .accordion-faq-item-title {
+  flex: 1 1 auto;
+}
+
+.accordion-faq .accordion-faq-item-title > * {
+  margin: 0;
+}
+
+.accordion-faq .accordion-faq-item-icon {
+  flex: 0 0 auto;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dadada;
+  order: 0;
+}
+
+.accordion-faq .accordion-faq-item-icon::before,
+.accordion-faq .accordion-faq-item-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: currentcolor;
+  transform: translate(-50%, -50%);
+}
+
+.accordion-faq .accordion-faq-item-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: transform 0.2s;
+}
+
+/* divided: chevron indicator instead of plus/minus */
+.accordion-faq.divided .accordion-faq-item-icon::before {
+  display: none;
+}
+
+.accordion-faq.divided .accordion-faq-item-icon::after {
+  width: 10px;
+  height: 10px;
+  background: none;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -75%) rotate(45deg);
+}
+
+.accordion-faq .accordion-faq-item[open] .accordion-faq-item-icon::after {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.accordion-faq.divided .accordion-faq-item[open] .accordion-faq-item-icon::after {
+  transform: translate(-50%, -25%) rotate(-135deg);
+}
+
+.accordion-faq .accordion-faq-item-body {
+  padding: 0 0 16px 60px;
+}
+
+/* alt: compact icon box with large uppercase label */
+.accordion-faq.alt .accordion-faq-item {
+  border-bottom: 0;
+}
+
+.accordion-faq.alt .accordion-faq-item-label {
+  padding: 6px 0;
+}
+
+/* boxed + boxed-2: each item is a panel, icon on the right */
+.accordion-faq.boxed .accordion-faq-item,
+.accordion-faq.boxed-2 .accordion-faq-item {
+  border: 1px solid #dadada;
+  margin-bottom: 8px;
+  padding: 0 20px;
+}
+
+.accordion-faq.boxed .accordion-faq-item-icon,
+.accordion-faq.boxed-2 .accordion-faq-item-icon,
+.accordion-faq.divided .accordion-faq-item-icon {
+  order: 2;
+  border: 0;
+}
+
+.accordion-faq.boxed .accordion-faq-item-body,
+.accordion-faq.boxed-2 .accordion-faq-item-body,
+.accordion-faq.divided .accordion-faq-item-body {
+  padding-left: 0;
+}
+
+.accordion-faq.boxed-2 .accordion-faq-item {
+  border-radius: 8px;
+}
+
+/* divided: rule between items, chevron indicator on the right */
+.accordion-faq.divided .accordion-faq-item:first-child {
+  border-top: 1px solid #dadada;
+}

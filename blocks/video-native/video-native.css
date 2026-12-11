@@ -1,0 +1,25 @@
+/* video-native: structural styles only */
+.video-native .video-native-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.video-native .video-native-media video,
+.video-native .video-native-media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+}
+
+.video-native .video-native-caption {
+  margin-top: 12px;
+}
+
+.video-native .video-native-caption > :first-child {
+  margin-top: 0;
+}

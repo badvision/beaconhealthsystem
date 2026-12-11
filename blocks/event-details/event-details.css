@@ -1,0 +1,113 @@
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.event-details .event-details-intro > :first-child {
+  margin-top: 0;
+}
+
+.event-details .event-details-panels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.event-details .event-details-title {
+  margin: 0 0 1rem;
+  font-size: var(--body-font-size-xs, 0.875rem);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.event-details dl {
+  margin: 0;
+}
+
+.event-details dt {
+  font-weight: 700;
+}
+
+.event-details dd {
+  margin: 0 0 0.5rem;
+}
+
+.event-details dd > p {
+  margin: 0;
+}
+
+.event-details .event-details-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.event-details .event-details-register {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.event-details .event-details-register p {
+  margin: 0;
+}
+
+.event-details .event-details-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--event-details-rule, #ddd);
+}
+
+.event-details .event-details-prev::before {
+  content: '\2039';
+  margin-right: 0.5rem;
+}
+
+.event-details .event-details-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.event-details .event-details-next::after {
+  content: '\203A';
+  margin-left: 0.5rem;
+}
+
+/* default (no panel option): compact inline facts, e.g. "October 13 @ 6:00 pm" */
+.event-details:not(.panel-venue-map) .event-details-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.event-details:not(.panel-venue-map) .event-details-panels dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+
+.event-details:not(.panel-venue-map) dt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.event-details:not(.panel-venue-map) dd {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .event-details.panel-venue-map .event-details-panels {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--event-details-rule, #ddd);
+  }
+}

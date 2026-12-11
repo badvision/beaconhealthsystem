@@ -1,0 +1,60 @@
+.organizer-details {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--organizer-details-border, #ddd);
+}
+
+.organizer-details .organizer-details-header > :first-child {
+  margin-top: 0;
+}
+
+.organizer-details .organizer-details-header > :last-child {
+  margin-bottom: 0;
+}
+
+.organizer-details .organizer-details-header img {
+  max-width: 200px;
+  height: auto;
+}
+
+.organizer-details .organizer-details-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.organizer-details .organizer-details-contacts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.organizer-details .organizer-details-label {
+  font-weight: 700;
+}
+
+.organizer-details .organizer-details-contacts li::before {
+  flex: 0 0 1.25em;
+  text-align: center;
+}
+
+.organizer-details .organizer-details-email::before { content: '\2709'; }
+.organizer-details .organizer-details-phone::before { content: '\260E'; }
+.organizer-details .organizer-details-website::before { content: '\2197'; }
+
+@media (width >= 900px) {
+  .organizer-details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .organizer-details .organizer-details-contacts:only-child {
+    grid-column: 2;
+  }
+}

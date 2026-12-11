@@ -1,0 +1,96 @@
+/* columns-feature: structural layout only; brand styling comes from the design pass */
+.columns-feature .columns-feature-row {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.columns-feature .columns-feature-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.columns-feature .columns-feature-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.columns-feature .columns-feature-box,
+.columns-feature .columns-feature-panel {
+  box-sizing: border-box;
+  padding: 24px 16px;
+}
+
+.columns-feature .columns-feature-item > :first-child {
+  margin-top: 0;
+}
+
+.columns-feature .columns-feature-item > :last-child {
+  margin-bottom: 0;
+}
+
+.columns-feature .columns-feature-panel hr {
+  margin: 16px 0;
+}
+
+.columns-feature .columns-feature-link-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.columns-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* alt-3: people grid (portrait + name + title) */
+.columns-feature .columns-feature-people {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.columns-feature .columns-feature-person {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.columns-feature .columns-feature-person-image {
+  flex: 0 0 96px;
+}
+
+.columns-feature .columns-feature-person-image p {
+  margin: 0;
+}
+
+.columns-feature .columns-feature-person-body > * {
+  margin: 0;
+}
+
+@media (width >= 600px) {
+  .columns-feature .columns-feature-people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .columns-feature .columns-feature-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .columns-feature .columns-feature-col {
+    flex: 1 1 0;
+  }
+
+  .columns-feature.alt-4 .columns-feature-row {
+    align-items: center;
+  }
+}

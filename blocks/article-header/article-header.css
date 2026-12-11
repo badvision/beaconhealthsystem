@@ -1,0 +1,16 @@
+.article-header .article-header-title {
+  margin: 0 0 12px;
+}
+
+.article-header .article-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0 0 24px;
+  font-size: var(--body-font-size-xs, 14px);
+}
+
+.article-header .article-header-body img {
+  max-width: 100%;
+  height: auto;
+}

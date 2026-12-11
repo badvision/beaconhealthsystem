@@ -1,0 +1,114 @@
+.location-cards {
+  position: relative;
+}
+
+.location-cards .location-cards-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.location-cards .location-cards-list::-webkit-scrollbar {
+  display: none;
+}
+
+.location-cards .location-cards-card {
+  flex: 0 0 min(100%, 320px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.location-cards .location-cards-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.location-cards .location-cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.location-cards .location-cards-card-body > * {
+  margin: 0;
+}
+
+.location-cards .location-cards-details {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.location-cards .location-cards-prev,
+.location-cards .location-cards-next {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.location-cards .location-cards-prev {
+  left: -48px;
+}
+
+.location-cards .location-cards-next {
+  right: -48px;
+}
+
+.location-cards .location-cards-prev::after,
+.location-cards .location-cards-next::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  border: 2px solid currentcolor;
+  border-bottom: 0;
+  border-left: 0;
+  transform: rotate(-135deg);
+}
+
+.location-cards .location-cards-next::after {
+  transform: rotate(45deg);
+}
+
+.location-cards .location-cards-prev:disabled,
+.location-cards .location-cards-next:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.location-cards.location-cards-overflow .location-cards-prev,
+.location-cards.location-cards-overflow .location-cards-next {
+  display: block;
+}
+
+@media (width < 900px) {
+  .location-cards .location-cards-prev {
+    left: 0;
+  }
+
+  .location-cards .location-cards-next {
+    right: 0;
+  }
+}

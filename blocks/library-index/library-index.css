@@ -1,0 +1,17 @@
+.library-index .library-index-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-index .library-index-links li {
+  padding: 16px;
+  border: 1px solid currentcolor;
+}
+
+.library-index .library-index-links p {
+  margin: 8px 0 0;
+}

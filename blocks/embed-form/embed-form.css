@@ -1,0 +1,39 @@
+/* embed-form: structural styles only */
+.embed-form {
+  display: grid;
+  gap: 32px;
+}
+
+.embed-form .embed-form-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.embed-form .embed-form-content > :first-child {
+  margin-top: 0;
+}
+
+.embed-form .embed-form-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 600px;
+  border: 0;
+}
+
+.embed-form .embed-form-fallback {
+  margin: 8px 0 0;
+  font-size: 0.875em;
+}
+
+@media (width >= 900px) {
+  .embed-form.embed-form-has-image:not(.alt) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+/* alt: form only, constrained width */
+.embed-form.alt {
+  max-width: 720px;
+}

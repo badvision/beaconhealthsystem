@@ -1,0 +1,29 @@
+{
+  "variantName": "breadcrumbs",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link",
+    "purpose": "Breadcrumb trail for the current page rendered as an accessible nav."
+  },
+  "contentPattern": {
+    "structure": "Optional single cell with the trail as links (Home > Services > Page) or plain text separated by >. Empty block: the trail is built from the URL path, humanizing parent segments and using the page title (breadcrumb-title metadata, h1 or og:title) for the current page; no parent pages are fetched."
+  },
+  "options": [
+    {
+      "class": "yellow",
+      "label": "Yellow"
+    }
+  ],
+  "memberVariantIds": [
+    "v_f2814ac538ce",
+    "v_29172117bd07",
+    "v_f4a2639eb24d"
+  ],
+  "usage": "Top of interior service, community and story pages.",
+  "reuseGuidance": "Leave the block empty unless parent titles must differ from the humanized URL segments."
+}

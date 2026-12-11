@@ -1,0 +1,115 @@
+.urgent-care-queue .urgent-care-queue-slides-container {
+  position: relative;
+}
+
+.urgent-care-queue .urgent-care-queue-slides {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.urgent-care-queue .urgent-care-queue-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.urgent-care-queue .urgent-care-queue-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.urgent-care-queue .urgent-care-queue-card-body > * {
+  margin: 0 0 8px;
+}
+
+.urgent-care-queue .urgent-care-queue-card-body ul {
+  list-style: none;
+  padding: 0;
+}
+
+.urgent-care-queue .urgent-care-queue-wait[hidden] {
+  display: none;
+}
+
+.urgent-care-queue .urgent-care-queue-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.urgent-care-queue .urgent-care-queue-actions p {
+  margin: 0;
+}
+
+.urgent-care-queue .urgent-care-queue-actions a {
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+
+.urgent-care-queue .urgent-care-queue-navigation-buttons {
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  right: -12px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.urgent-care-queue .urgent-care-queue-navigation-buttons[hidden] {
+  display: none;
+}
+
+.urgent-care-queue .urgent-care-queue-navigation-buttons button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.urgent-care-queue .urgent-care-queue-navigation-buttons button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentcolor;
+  border-bottom: 0;
+  border-left: 0;
+  transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.urgent-care-queue .urgent-care-queue-navigation-buttons button.slide-next::after {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+@media (width >= 600px) {
+  .urgent-care-queue .urgent-care-queue-slide {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (width >= 900px) {
+  .urgent-care-queue .urgent-care-queue-slide {
+    flex-basis: calc((100% - 40px) / 3);
+  }
+}

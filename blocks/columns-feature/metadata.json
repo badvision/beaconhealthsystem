@@ -1,0 +1,43 @@
+{
+  "variantName": "columns-feature",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link + text",
+    "purpose": "Two-column stack of headed features (linked heading, text, buttons) where some features render as coloured callout panels or grey boxes; alt-3 renders a leadership/people grid."
+  },
+  "contentPattern": {
+    "structure": "One or more rows of N cells; cell N of every row stacks into column N. Inside a cell each heading starts a new feature. A horizontal rule (---) after a feature heading turns that feature into a callout panel; a rule as the very first element of the cell turns the whole cell into a boxed group. alt-3: optional heading, then repeated picture + name + title paragraphs (one person per picture)."
+  },
+  "options": [
+    {
+      "class": "alt-3",
+      "label": "Alt 3"
+    },
+    {
+      "class": "alt-4",
+      "label": "Alt 4"
+    },
+    {
+      "class": "red",
+      "label": "Red"
+    },
+    {
+      "class": "callout-right",
+      "label": "Callout Right"
+    }
+  ],
+  "memberVariantIds": [
+    "v_7a8e0bc55387",
+    "v_0790175e4e39",
+    "v_4c95ca72cc16",
+    "v_6633fdad436b",
+    "v_921b76499849"
+  ],
+  "usage": "Service/program overview pages listing several linked programs per column (education, community, occupational health) and the executive/leadership team page (alt-3).",
+  "reuseGuidance": "Use when columns hold several stacked features of uneven height. For a single image/text split use columns-media."
+}

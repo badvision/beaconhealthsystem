@@ -1,0 +1,46 @@
+.az-index {
+  padding: 24px 0;
+}
+
+.az-index .az-index-heading {
+  margin: 0 0 16px;
+}
+
+.az-index .az-index-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.az-index .az-index-letters button {
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.az-index .az-index-letters button[aria-pressed='true'] {
+  font-weight: bold;
+}
+
+.az-index .az-index-letters button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.az-index .az-index-status:empty {
+  display: none;
+}
+
+.az-index .az-index-list {
+  columns: 3 220px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.az-index .az-index-list li {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}

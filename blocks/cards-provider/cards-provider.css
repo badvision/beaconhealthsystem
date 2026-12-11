@@ -1,0 +1,121 @@
+/* cards-provider: structural layout only; brand styling comes from the design pass */
+.cards-provider > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.cards-provider .cards-provider-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  background-color: var(--background-color);
+}
+
+.cards-provider .cards-provider-card-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.cards-provider .cards-provider-card-image {
+  line-height: 0;
+}
+
+.cards-provider .cards-provider-card-image img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cards-provider .cards-provider-card-body {
+  min-width: 0;
+}
+
+.cards-provider .cards-provider-card-body > * {
+  margin: 0 0 8px;
+}
+
+.cards-provider .cards-provider-name {
+  margin-top: 0;
+}
+
+.cards-provider .cards-provider-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cards-provider .cards-provider-stars {
+  --rating: 1;
+
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1;
+  background: linear-gradient(90deg, currentcolor calc(var(--rating) * 100%), rgb(0 0 0 / 20%) 0);
+  background-clip: text;
+  color: transparent;
+}
+
+.cards-provider .cards-provider-stars::before {
+  content: '★★★★★';
+}
+
+.cards-provider .cards-provider-status {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(0 0 0 / 15%);
+}
+
+.cards-provider .cards-provider-address {
+  white-space: pre-line;
+}
+
+.cards-provider .cards-provider-card-cta {
+  text-align: center;
+}
+
+.cards-provider .cards-provider-card-cta p {
+  margin: 0;
+}
+
+.cards-provider .cards-provider-card-cta a {
+  display: block;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 0;
+}
+
+/* alt: two cards per row on wide screens */
+@media (width >= 900px) {
+  .cards-provider.alt > ul {
+    grid-template-columns: repeat(2, minmax(0, 440px));
+  }
+}
+
+/* compact: photo + name/specialty/rating only, small tile */
+.cards-provider.compact > ul {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.cards-provider.compact .cards-provider-card {
+  border-radius: 4px;
+}
+
+.cards-provider.compact .cards-provider-card-main {
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.cards-provider.compact .cards-provider-card-image img {
+  width: 72px;
+  height: 72px;
+}

@@ -1,0 +1,21 @@
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 12px 0;
+  list-style: none;
+}
+
+.breadcrumbs li + li::before {
+  content: '>';
+  margin: 0 6px;
+}
+
+.breadcrumbs [aria-current='page'] {
+  font-weight: bold;
+}
+
+.breadcrumbs.yellow {
+  padding: 0 16px;
+}

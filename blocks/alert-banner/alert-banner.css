@@ -1,0 +1,48 @@
+/* structural only: colour hooks are custom properties for the design pass */
+.alert-banner {
+  --alert-banner-bg: var(--light-color, #eee);
+  --alert-banner-fg: var(--text-color, inherit);
+  --alert-banner-link: var(--link-color, inherit);
+
+  background-color: var(--alert-banner-bg);
+  color: var(--alert-banner-fg);
+  padding: 0.75rem 1rem;
+}
+
+.alert-banner .alert-banner-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  max-width: var(--max-content-width, 1200px);
+  margin: 0 auto;
+}
+
+.alert-banner .alert-banner-content > * {
+  margin: 0;
+}
+
+.alert-banner .alert-banner-content a {
+  color: var(--alert-banner-link);
+}
+
+.alert-banner.alt .alert-banner-content,
+.alert-banner.orange .alert-banner-content {
+  justify-content: center;
+  text-align: center;
+}
+
+.alert-banner.blue,
+.alert-banner.red,
+.alert-banner.magenta,
+.alert-banner.purple {
+  --alert-banner-fg: #fff;
+  --alert-banner-link: #fff;
+}
+
+.alert-banner.blue { --alert-banner-bg: var(--alert-banner-blue, #005f8a); }
+.alert-banner.red { --alert-banner-bg: var(--alert-banner-red, #b5121b); }
+.alert-banner.cyan { --alert-banner-bg: var(--alert-banner-cyan, #00b5e2); }
+.alert-banner.magenta { --alert-banner-bg: var(--alert-banner-magenta, #a6206a); }
+.alert-banner.orange { --alert-banner-bg: var(--alert-banner-orange, #fdecc8); }
+.alert-banner.purple { --alert-banner-bg: var(--alert-banner-purple, #3c0a6e); }

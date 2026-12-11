@@ -190,6 +190,14 @@ export default function parse(element, { document }) {
 
   if (element.querySelector('a.be-related-link')) {
     cells = relatedLinkRows(document, element);
+  } else if (element.matches('ul.pills') || element.querySelector(':scope > ul.pills')) {
+    // in-page anchor pills (ul.pills > li.pill > a) -> grey pill list, one link per row
+    const list = element.matches('ul.pills') ? element : element.querySelector(':scope > ul.pills');
+    cells = [...list.querySelectorAll(':scope > li')].map((li) => {
+      const a = li.querySelector('a[href]');
+      return a ? ['', [makePara(document, '')].map((p) => { p.append(a.cloneNode(true)); return p; })] : null;
+    }).filter(Boolean);
+    name = 'cards-teaser (grey)';
   } else if (element.querySelector('.telehealth-option')) {
     cells = telehealthRows(document, element);
     name = 'cards-teaser (image-red-light)';

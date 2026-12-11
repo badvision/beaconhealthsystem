@@ -165,8 +165,42 @@ function sectionStyles(section) {
  * Also marks the sidebar link to the current page.
  * @param {Element} main The main element
  */
+/**
+ * Right sidebar layout: a section styled `sidebar-right` (provider cards, services, locations)
+ * comes after the main-column sections in source order; those sections (after the page-top
+ * notice/breadcrumb strips) form a left ~70% column, the sidebar a right ~30% column spanning
+ * their rows. Stacked (main first, sidebar after) on mobile.
+ * @param {Element} main The main element
+ * @param {Element[]} sections The main element's sections
+ * @returns {boolean} true when a right sidebar was laid out
+ */
+function decorateRightSidebarLayout(main, sections) {
+  const start = sections.findIndex((s) => sectionStyles(s).includes('sidebar-right'));
+  if (start < 1) return false;
+  const isTopStrip = (s) => s.classList.contains('alert-banner-container')
+    || s.classList.contains('breadcrumbs-container');
+  let first = start;
+  while (first > 0 && !isTopStrip(sections[first - 1])) first -= 1;
+  const column = sections.slice(first, start);
+  if (!column.length) return false;
+
+  main.classList.add('has-sidebar-right');
+  let row = 1;
+  sections.forEach((s, i) => {
+    if (i === start) {
+      s.style.gridRow = `${row - column.length} / span ${column.length}`;
+      return; // the sidebar spans the rows of the main-column sections before it
+    }
+    if (i >= first && i < start) s.classList.add('sidebar-right-main');
+    s.style.gridRow = String(row);
+    row += 1;
+  });
+  return true;
+}
+
 function decorateSidebarLayout(main) {
   const sections = [...main.querySelectorAll(':scope > div.section')];
+  if (decorateRightSidebarLayout(main, sections)) return;
   const start = sections.findIndex((s) => sectionStyles(s).includes('sidebar'));
   if (start < 0) return;
   const sidebar = sections[start];

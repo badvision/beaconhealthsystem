@@ -84,6 +84,16 @@ function cardRow(document, card) {
 }
 
 export default function parse(element, { document }) {
+  // right-column widget (#yext-location-cards > div.rc-yext-locations, no slider): the catalog
+  // lists each div.card as an instance -> the first one turns the whole list into one block
+  if (element.classList.contains('card')) {
+    if (!element.isConnected || !element.parentElement) return;
+    const list = element.closest('.rc-yext-locations, #yext-location-cards > div');
+    if (list && list !== element) {
+      parse(list, { document });
+      return;
+    }
+  }
   const cards = [...element.querySelectorAll('.card')]
     .filter((c) => !c.classList.contains('slick-cloned') && !c.closest('.slick-cloned'))
     .filter((c) => c.querySelector('.location-title, .card-body'));

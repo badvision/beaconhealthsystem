@@ -139,6 +139,8 @@ export default function parse(element, { document }) {
   }
 
   const cells = cards.map((card) => cardRow(document, card));
-  const block = WebImporter.Blocks.createBlock(document, { name: 'cards-provider', cells });
+  // right-column provider list of the two-column page template: stacked compact tiles
+  const name = element.closest('#yext-provider-cards-page-template, .right-column') ? 'cards-provider (compact)' : 'cards-provider';
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

@@ -177,8 +177,8 @@ function sectionStyles(section) {
 function decorateRightSidebarLayout(main, sections) {
   const start = sections.findIndex((s) => sectionStyles(s).includes('sidebar-right'));
   if (start < 1) return false;
-  const isTopStrip = (s) => s.classList.contains('alert-banner-container')
-    || s.classList.contains('breadcrumbs-container');
+  const isTopStrip = (s) => !!s.querySelector(':scope > div > .alert-banner, :scope > div > .breadcrumbs, :scope > .alert-banner, :scope > .breadcrumbs')
+    || s.classList.contains('alert-banner-container') || s.classList.contains('breadcrumbs-container');
   let first = start;
   while (first > 0 && !isTopStrip(sections[first - 1])) first -= 1;
   const column = sections.slice(first, start);

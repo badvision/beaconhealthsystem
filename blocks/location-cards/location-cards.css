@@ -164,3 +164,21 @@ main .location-cards .location-cards-card-body a:any-link {
 main .location-cards .location-cards-card-body p:last-child a:any-link {
   color: var(--beacon-orange);
 }
+
+/* in the right sidebar (section sidebar-right) the cards stack, like the source's
+   right-column location list; no carousel controls */
+.sidebar-right .location-cards .location-cards-list {
+  flex-direction: column;
+  gap: 20px;
+  overflow: visible;
+}
+
+.sidebar-right .location-cards .location-cards-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+}
+
+.sidebar-right .location-cards :is(.location-cards-prev, .location-cards-next) {
+  display: none;
+}

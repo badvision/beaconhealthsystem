@@ -40,10 +40,13 @@ function cardRow(document, card) {
   }
 
   const body = [];
-  const title = card.querySelector('.location-title');
+  // the name: a text .location-title (right-column cards also wrap the image in an empty
+  // a.location-title, which must not win)
+  const title = [...card.querySelectorAll('.card-body .location-title, .location-title')]
+    .find((t) => clean(t.textContent));
   if (title) {
     const h = document.createElement('h3');
-    const a = title.querySelector('a[href]');
+    const a = title.matches('a[href]') ? title : title.querySelector('a[href]');
     if (a && a.getAttribute('href') !== '#') h.append(link(document, a.getAttribute('href'), a.textContent));
     else h.textContent = clean(title.textContent);
     body.push(h);

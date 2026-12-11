@@ -7,7 +7,7 @@
  * Runs in beforeTransform, before parsers, so block cells carry the formatting. Wrapping an <a>
  * in <strong> keeps element sibling counts, so catalog :nth-child selectors are unaffected.
  */
-const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.proInspireBtn, a.bluInspireBtn, a.PNKbtn, a.cta-footer';
+const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.proInspireBtn, a.bluInspireBtn, a.PNKbtn, a.cta-footer, a.provider-card-button';
 const SECONDARY_CLASSES = ['button-white'];
 
 // eslint-disable-next-line no-unused-vars
@@ -17,6 +17,8 @@ export default function transform(hookName, element, payload) {
   const root = doc.body || element;
   root.querySelectorAll(PRIMARY).forEach((a) => {
     if (a.closest('strong, em, header, footer, nav')) return;
+    // right-sidebar 'View All ... Providers' card: its Beacon star icon is decorative
+    if (a.matches('.provider-card-button') && a.textContent.trim()) a.querySelectorAll('img').forEach((i) => i.remove());
     if (a.querySelector('img') || !a.textContent.trim()) return;
     const secondary = SECONDARY_CLASSES.some((c) => a.classList.contains(c));
     const wrap = doc.createElement(secondary ? 'em' : 'strong');

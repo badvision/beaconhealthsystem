@@ -1,0 +1,105 @@
+/* eslint-disable */
+/* global WebImporter */
+
+/**
+ * accordion-faq parser.
+ * Rows: [question, answer] per blocks/accordion-faq README.
+ * Source shapes handled:
+ *  - Yext FAQ: #yext-faq > div > div.yext-question-container (one match per question;
+ *    the first match creates the block, consecutive sibling matches append a row to it)
+ *  - WPBakery/Qode: div.q_accordion_holder > h5.title-holder + div.accordion_content
+ *  - Raw HTML FAQ: section.faq-container > div.faq-item > details > summary + .faq-answer
+ *    (variant boxed-2)
+ *  - Generic details/summary fallback
+ */
+
+function textHeading(document, text, tag = 'h4') {
+  const h = document.createElement(tag);
+  h.textContent = text.replace(/\s+/g, ' ').trim();
+  return h;
+}
+
+function contentOf(container) {
+  if (!container) return '';
+  // unwrap WPBakery wrappers so the cell holds the real content elements
+  const wrappers = container.querySelectorAll('.wpb_wrapper');
+  const source = wrappers.length ? [...wrappers].filter((w) => !w.querySelector('.wpb_wrapper')) : [container];
+  const nodes = [];
+  source.forEach((w) => {
+    [...w.childNodes].forEach((n) => {
+      if (n.nodeType === 3 && !n.textContent.trim()) return;
+      if (n.nodeType === 8) return;
+      nodes.push(n);
+    });
+  });
+  return nodes.length ? nodes : '';
+}
+
+function yextRow(document, q) {
+  const qEl = q.querySelector('.question h1, .question h2, .question h3, .question h4, .question h5, .question h6')
+    || q.querySelector('.question');
+  const title = qEl ? textHeading(document, qEl.textContent) : '';
+  const answer = contentOf(q.querySelector('.question-answer'));
+  return [title, answer];
+}
+
+// blocks created from a Yext question container (per document run)
+const YEXT_BLOCKS = new WeakSet();
+
+export default function parse(element, { document }) {
+  if (!element.parentElement) return;
+
+  const cells = [];
+  let name = 'accordion-faq';
+
+  if (element.matches('.yext-question-container')) {
+    // Yext emits one container per question, each matched separately. The first one
+    // creates the block; following consecutive siblings append their row to it.
+    const row = yextRow(document, element);
+    const prev = element.previousElementSibling;
+    if (prev && YEXT_BLOCKS.has(prev)) {
+      const tmp = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
+      const rows = tmp.querySelectorAll('tr');
+      const body = prev.querySelector('tbody') || prev;
+      body.append(rows[rows.length - 1]);
+      element.remove();
+      return;
+    }
+    const block = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
+    YEXT_BLOCKS.add(block);
+    element.replaceWith(block);
+    return;
+  }
+  if (element.querySelector('.yext-question-container')) {
+    [...element.querySelectorAll('.yext-question-container')].forEach((q) => cells.push(yextRow(document, q)));
+  } else if (element.matches('.q_accordion_holder') || element.querySelector('.q_accordion_holder')) {
+    const holder = element.matches('.q_accordion_holder') ? element : element.querySelector('.q_accordion_holder');
+    [...holder.querySelectorAll(':scope > .title-holder')].forEach((h) => {
+      const t = h.querySelector('.tab-title') || h;
+      let content = h.nextElementSibling;
+      if (content && !content.matches('.accordion_content')) content = null;
+      const inner = content && (content.querySelector('.accordion_content_inner') || content);
+      cells.push([textHeading(document, t.textContent), contentOf(inner)]);
+    });
+  } else {
+    const items = element.querySelectorAll('.faq-item');
+    if (items.length) name = 'accordion-faq (boxed-2)';
+    const detailsList = items.length
+      ? [...items].map((i) => i.querySelector('details')).filter(Boolean)
+      : [...element.querySelectorAll('details')];
+    detailsList.forEach((d) => {
+      const summary = d.querySelector('summary');
+      const answer = d.querySelector('.faq-answer')
+        || (() => {
+          const div = document.createElement('div');
+          [...d.childNodes].forEach((n) => { if (n !== summary) div.append(n.cloneNode(true)); });
+          return div;
+        })();
+      cells.push([summary ? textHeading(document, summary.textContent) : '', contentOf(answer)]);
+    });
+  }
+
+  if (!cells.length) return;
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
+  element.replaceWith(block);
+}

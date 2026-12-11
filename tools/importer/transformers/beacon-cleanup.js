@@ -1,0 +1,212 @@
+/* eslint-disable */
+/* global WebImporter */
+
+/**
+ * Beacon Health System cleanup transformer.
+ *
+ * beforeTransform: ONLY replays catalog-captured cleanup (per-page pageCleanup
+ * selectors from the template, then the catalog-wide popup/modal rules for pages
+ * not already covered). Block selectors were captured with the site chrome in
+ * place, so nothing else is removed before parsing.
+ *
+ * afterTransform: removes site chrome (header, nav, mobile menu, footer, skip
+ * links, cookie/consent, tracking scripts/iframes, Yext search overlay, etc.).
+ * Header and footer are migrated separately as fragments.
+ */
+
+const ORIGIN = 'https://www.beaconhealthsystem.org';
+
+// migration-work/catalog-template.json cleanup.rules[] with the (normalized)
+// pages each rule was already captured on via pageCleanup.
+const CATALOG_RULES = [
+  {
+    rule: 'body [class*="modal"]:not(nav *)',
+    pages: [
+      '/2018-annual-report', '/bariatric-surgery-services', '/beacon-food-relief-collaborative',
+      '/beacon-urology-care', '/breast-cancer', '/complete-cancer-care', '/complete-heart-care',
+      '/finess', '/heart-education-and-resources', '/heart-vascular-stroke-care', '/ian',
+      '/infusion-therapy', '/laboratory-services', '/laurie', '/library', '/mammography', '/martin',
+      '/neurological-care-team', '/neurological-care', '/neurology', '/news', '/nutritional-counseling',
+      '/partner-of-notre-dame-athletics', '/ready-to-serve', '/rehabilitation-care-team',
+      '/rehabilitation-services', '/safety-quality', '/services/family-medicine',
+      '/services/medical/is-it-the-flu-a-cold-rsv-or-covid', '/spine-back-pain-treatments',
+      '/stroke-education-and-resources-2', '/transforming-community-health',
+      '/tree-of-love-mammogram-financial-assistance-program', '/vascular-care', '/womens-health',
+    ].map((p) => `${ORIGIN}${p}`),
+  },
+  {
+    rule: 'body [class*="popup"]:not(nav *)',
+    pages: [
+      '/complete-cancer-care', '/heart-vascular-stroke-care', '/neurological-care',
+      '/rehabilitation-services',
+    ].map((p) => `${ORIGIN}${p}`),
+  },
+];
+
+/** origin + path, no trailing slash (same normalization as pageInstances). */
+function normalizeUrl(u) {
+  if (!u) return '';
+  try {
+    const url = new URL(u, ORIGIN);
+    const path = url.pathname.replace(/\/+$/, '');
+    return `${url.origin}${path}`;
+  } catch (e) {
+    return String(u).split(/[?#]/)[0].replace(/\/+$/, '');
+  }
+}
+
+function pathOf(normalized) {
+  try {
+    return new URL(normalized).pathname.replace(/\/+$/, '');
+  } catch (e) {
+    return normalized;
+  }
+}
+
+function currentPageUrl(payload, document) {
+  const params = (payload && payload.params) || {};
+  const candidates = [
+    params.originalURL,
+    payload && payload.originalURL,
+    payload && payload.url,
+    document && document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+    document && document.location && document.location.href,
+  ];
+  for (let i = 0; i < candidates.length; i += 1) {
+    const c = candidates[i];
+    if (c && !/^about:/.test(c)) return normalizeUrl(c);
+  }
+  return '';
+}
+
+/** Match a normalized page URL against a list of URLs: exact first, then by path. */
+function urlInList(pageUrl, list) {
+  if (!pageUrl) return false;
+  const norm = list.map(normalizeUrl);
+  if (norm.includes(pageUrl)) return true;
+  const p = pathOf(pageUrl);
+  return norm.some((u) => pathOf(u) === p);
+}
+
+function findPageCleanup(pageCleanup, pageUrl) {
+  if (!pageCleanup || !pageUrl) return null;
+  const keys = Object.keys(pageCleanup);
+  let key = keys.find((k) => normalizeUrl(k) === pageUrl);
+  if (!key) {
+    const p = pathOf(pageUrl);
+    key = keys.find((k) => pathOf(normalizeUrl(k)) === p);
+  }
+  return key ? pageCleanup[key] : null;
+}
+
+function safeQueryAll(root, selector) {
+  try {
+    return Array.from(root.querySelectorAll(selector));
+  } catch (e) {
+    return [];
+  }
+}
+
+/** Elements that hold authorable content and must never be removed by catalog rules. */
+function protectedRoots(document, template) {
+  const roots = safeQueryAll(document, 'main');
+  const sections = (template && template.sections) || [];
+  sections.forEach((s) => {
+    const sels = Array.isArray(s.selector) ? s.selector : [s.selector];
+    sels.filter(Boolean).forEach((sel) => {
+      const el = safeQueryAll(document, sel)[0];
+      if (el) roots.push(el);
+    });
+  });
+  return roots;
+}
+
+function beforeCleanup(document, payload) {
+  const template = (payload && payload.template) || {};
+  const pageUrl = currentPageUrl(payload, document);
+
+  // 1. Replay per-page pageCleanup selectors, in order; only exact single matches.
+  const selectors = findPageCleanup(template.pageCleanup, pageUrl) || [];
+  selectors.forEach((sel) => {
+    const matches = safeQueryAll(document, sel);
+    if (matches.length === 1) matches[0].remove();
+  });
+
+  // 2. Catalog-wide rules, outside main/content, only on pages not already covered.
+  const roots = protectedRoots(document, template);
+  CATALOG_RULES.forEach(({ rule, pages }) => {
+    if (urlInList(pageUrl, pages)) return;
+    safeQueryAll(document, rule).forEach((el) => {
+      if (!el.isConnected) return;
+      const insideContent = roots.some((r) => r === el || r.contains(el));
+      const wrapsContent = roots.some((r) => el.contains(r));
+      if (insideContent || wrapsContent) return;
+      el.remove();
+    });
+  });
+}
+
+function afterCleanup(document) {
+  WebImporter.DOMUtils.remove(document, [
+    // site header / nav / mobile menu (migrated as fragment)
+    'header:not(.tribe-events-header)',
+    '.header-upper',
+    'nav.header-lower',
+    '#header-menu',
+    '.header-menu-container',
+    // footer (migrated as fragment)
+    'footer.beacon-footer',
+    'footer',
+    '.sticky-mobile-footer',
+    // Yext search overlay chrome
+    '.yext-search-bar',
+    '#yext-search-form',
+    '#yext-search-form-mobile',
+    '.yxt-Answers-component',
+    // skip links / a11y live regions
+    'a.skip-link',
+    'a[href="#content"].screen-reader-text',
+    '.a11y-speak-intro-text',
+    '.a11y-speak-region',
+    // cookie / consent
+    '#onetrust-consent-sdk',
+    '#onetrust-banner-sdk',
+    '[id*="cookie-notice"]',
+    '[class*="cookie-consent"]',
+    '[class*="cookie-banner"]',
+    '#CybotCookiebotDialog',
+    // tracking / SDK capsules
+    '#be_sdkms_capsule',
+    '[id="be:sdk_is"]',
+    '#fit-vids-style',
+    // non-content
+    'script',
+    'style',
+    'noscript',
+    'link',
+    'iframe[src*="googletagmanager"]',
+    'iframe[src*="doubleclick"]',
+    'iframe[src*="facebook.com/tr"]',
+    'iframe[style*="display: none"]',
+    'iframe[style*="display:none"]',
+    'iframe[width="0"]',
+    'iframe[height="0"]',
+  ]);
+
+  // strip tracking attributes
+  document.querySelectorAll('*').forEach((el) => {
+    Array.from(el.attributes).forEach((attr) => {
+      if (/^data-(gtm|wpr|rocket|ga|track)/i.test(attr.name)) el.removeAttribute(attr.name);
+    });
+  });
+}
+
+export default function transform(hookName, element, payload) {
+  const document = (payload && payload.document) || (element && element.ownerDocument) || element;
+  if (hookName === 'beforeTransform') {
+    beforeCleanup(document, payload);
+  }
+  if (hookName === 'afterTransform') {
+    afterCleanup(document);
+  }
+}

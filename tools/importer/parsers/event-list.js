@@ -1,0 +1,79 @@
+/* eslint-disable */
+/* global WebImporter */
+
+/**
+ * event-list parser (The Events Calendar list view / shortcode).
+ * The event-list block is data driven (blocks/event-list README), so the parser emits config
+ * rows, not the rendered events:
+ *   Category (tribe_events_cat from the view links), Limit (events rendered, when any),
+ *   Subscribe (calendar links), No Results (notice text).
+ * The catalog matches several pieces of one tribe view (messages, top bar, subscribe dropdown);
+ * the first piece replaces the whole view container with one block, later pieces are skipped.
+ * Matched elements that are not part of a tribe events view are left as default content.
+ */
+
+const VIEW_SEL = '[data-js="tribe-events-view"], .tribe-events-view, .tribe-events';
+
+function clean(t) {
+  return (t || '').replace(/\s+/g, ' ').trim();
+}
+
+function link(document, href, text) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = clean(text) || href;
+  return a;
+}
+
+export default function parse(element, { document }) {
+  if (!element.isConnected && !element.parentElement) return;
+
+  let view = element.closest(VIEW_SEL);
+  // outermost tribe view wrapper
+  while (view && view.parentElement && view.parentElement.closest(VIEW_SEL)) {
+    view = view.parentElement.closest(VIEW_SEL);
+  }
+  if (!view) view = element.querySelector(VIEW_SEL);
+  if (!view) {
+    // not an events listing (catalog mis-match, e.g. an intro row with a Nivo gallery):
+    // keep it as default content, minus slider chrome and duplicated slice images
+    element.querySelectorAll('.nivo-box, .nivo-slice, .nivo-directionNav, .nivo-controlNav, .nivo-caption, img.nivo-main-image')
+      .forEach((n) => n.remove());
+    return;
+  }
+
+  const cells = [];
+
+  // category pre-filter from any view/subscribe link
+  const hrefs = [...view.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+  let category = '';
+  hrefs.some((h) => {
+    let decoded = h;
+    try { decoded = decodeURIComponent(decodeURIComponent(h)); } catch (e) { /* keep */ }
+    const m = decoded.match(/tribe_events_cat=([^&#\s]+)/);
+    if (m) category = m[1];
+    return !!m;
+  });
+  if (category) cells.push(['Category', category]);
+
+  const events = view.querySelectorAll('.tribe-events-calendar-list__event, .tribe-events-pro-photo__event, .tribe-events-calendar-list__event-row');
+  if (events.length) cells.push(['Limit', String(events.length)]);
+
+  const subs = [...view.querySelectorAll('.tribe-events-c-subscribe-dropdown__list-item-link[href], .tribe-events-c-ical a[href]')];
+  if (subs.length) {
+    const p = document.createElement('p');
+    subs.forEach((a, i) => {
+      if (i > 0) p.append(document.createElement('br'));
+      p.append(link(document, a.getAttribute('href'), a.textContent));
+    });
+    cells.push(['Subscribe', p]);
+  }
+
+  const notice = view.querySelector('.tribe-events-c-messages__message div, .tribe-events-c-messages__message-list-item');
+  if (notice && clean(notice.textContent)) cells.push(['No Results', clean(notice.textContent)]);
+
+  if (!cells.length) cells.push(['Limit', '10']);
+
+  const block = WebImporter.Blocks.createBlock(document, { name: 'event-list', cells });
+  view.replaceWith(block);
+}

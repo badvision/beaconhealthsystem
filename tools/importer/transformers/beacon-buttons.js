@@ -7,7 +7,7 @@
  * Runs in beforeTransform, before parsers, so block cells carry the formatting. Wrapping an <a>
  * in <strong> keeps element sibling counts, so catalog :nth-child selectors are unaffected.
  */
-const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.cta-footer';
+const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.proInspireBtn, a.bluInspireBtn, a.PNKbtn, a.cta-footer';
 const SECONDARY_CLASSES = ['button-white'];
 
 // eslint-disable-next-line no-unused-vars
@@ -22,5 +22,13 @@ export default function transform(hookName, element, payload) {
     const wrap = doc.createElement(secondary ? 'em' : 'strong');
     a.replaceWith(wrap);
     wrap.append(a);
+    // a bare button link in a div (e.g. two links in a raw-HTML .flex row) gets its own paragraph,
+    // since decorateButtons only buttonizes a link that is alone in its paragraph
+    const parent = wrap.parentElement;
+    if (parent && !/^(P|LI|TD|TH|H[1-6])$/.test(parent.tagName)) {
+      const para = doc.createElement('p');
+      wrap.replaceWith(para);
+      para.append(wrap);
+    }
   });
 }

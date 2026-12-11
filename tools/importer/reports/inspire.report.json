@@ -1,0 +1,23 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/inspire/",
+  "path": "inspire",
+  "timestamp": "2026-12-11T07:56:01.408Z",
+  "title": "Inspire > Beacon Health System",
+  "template": "landing-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "hero-banner",
+    "article-list",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "cards-teaser",
+    "columns-callout"
+  ],
+  "importScript": "eed5071b2afb"
+}

@@ -94,3 +94,72 @@
     align-items: center;
   }
 }
+
+/* alt-3 look (source: Beacon leadership grid) */
+.columns-feature.alt-3 .columns-feature-row,
+.columns-feature.alt-3 .columns-feature-col,
+.columns-feature.alt-3 .columns-feature-group {
+  gap: 0;
+}
+
+.columns-feature.alt-3 h2 {
+  margin: 0;
+  padding: 20px 0;
+}
+
+.columns-feature.alt-3 .columns-feature-people {
+  gap: 20px;
+}
+
+.columns-feature.alt-3 .columns-feature-person {
+  gap: 20px;
+}
+
+.columns-feature.alt-3 .columns-feature-person-image {
+  flex: 0 0 30%;
+
+  /* source portraits are inline images: the line box leaves 6.5px below each one */
+  padding-bottom: 6.5px;
+}
+
+.columns-feature.alt-3 .columns-feature-person-body {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.columns-feature.alt-3 .columns-feature-person-body p {
+  margin: 0;
+  padding: 15px 0;
+  font-size: var(--body-font-size-m);
+  font-style: italic;
+  line-height: var(--body-line-height);
+}
+
+.columns-feature.alt-3 .columns-feature-person-body p:first-child,
+.columns-feature.alt-3 .columns-feature-person-body .prosemirror-editor:first-child p {
+  padding: 0;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@media (width >= 600px) {
+  .columns-feature.alt-3 .columns-feature-people {
+    grid-template-columns: repeat(2, minmax(0, 48%));
+  }
+}
+
+@media (width >= 900px) {
+  .columns-feature.alt-3 .columns-feature-row {
+    gap: 30px;
+  }
+
+  .columns-feature.alt-3 .columns-feature-person-body p {
+    min-height: 100px;
+    padding: 0;
+  }
+
+  .columns-feature.alt-3 .columns-feature-person-body p:first-child,
+  .columns-feature.alt-3 .columns-feature-person-body .prosemirror-editor:first-child p {
+    min-height: 0;
+  }
+}

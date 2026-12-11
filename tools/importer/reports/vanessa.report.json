@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/vanessa/",
+  "path": "vanessa",
+  "timestamp": "2026-12-11T07:57:21.644Z",
+  "title": "Vanessa > Beacon Health System",
+  "template": "landing-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "breadcrumbs",
+    "hero-banner",
+    "columns-media",
+    "columns-media",
+    "embed-form",
+    "article-list",
+    "cards-teaser"
+  ],
+  "importScript": "eed5071b2afb"
+}

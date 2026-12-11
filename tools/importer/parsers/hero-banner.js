@@ -82,6 +82,14 @@ export default function parse(element, { document }) {
         content.push(p);
         return;
       }
+      // loose inline eyebrow text next to the heading (e.g. <i>Our people…</i><h1>…</h1>)
+      if (['I', 'EM', 'SPAN', 'B', 'STRONG', 'SMALL'].includes(el.tagName)
+        && !el.querySelector(`${TEXT_SEL}, img, a, div`) && clean(el.textContent)) {
+        const p = document.createElement('p');
+        p.textContent = clean(el.textContent);
+        content.push(p);
+        return;
+      }
       if (el.tagName === 'DIV' && !el.querySelector(`${TEXT_SEL}, img, a, div`) && clean(el.textContent)) {
         const p = document.createElement('p');
         p.textContent = clean(el.textContent);

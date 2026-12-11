@@ -29,6 +29,7 @@ Single block table. Content: One or more rows, each with 2+ cells. A cell holdin
 | Sidebar 4 | `sidebar-4` |
 | Collage Red | `collage-red` |
 | Sidebar Red | `sidebar-red` |
+| Yellow | `yellow` (light-green tint panel) |
 
 ## Universal Editor fields
 

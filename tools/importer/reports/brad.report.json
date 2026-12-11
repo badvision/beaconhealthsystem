@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/brad/",
+  "path": "brad",
+  "timestamp": "2026-12-11T07:54:08.221Z",
+  "title": "Brad > Beacon Health System",
+  "template": "landing-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "hero-banner",
+    "columns-media",
+    "embed-form",
+    "article-list",
+    "cards-teaser"
+  ],
+  "importScript": "eed5071b2afb"
+}

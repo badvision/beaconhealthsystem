@@ -155,8 +155,9 @@ export default function transform(hookName, element, payload) {
   if (hookName === 'beforeTransform') {
     // Late beforeTransform runs after block discovery and before parsers: drop the source's
     // hidden SEO keyword lists (`.keywords`, display:none on the live site) and slider clones,
-    // so parsers never copy them into cards. Doing this here keeps catalog selectors intact.
-    document.querySelectorAll('.keywords, .slick-cloned').forEach((el) => el.remove());
+    // so parsers never copy them into cards (and the MediaElement "Download File" fallback link).
+    // Doing this here keeps catalog selectors intact.
+    document.querySelectorAll('.keywords, .slick-cloned, .me-cannotplay').forEach((el) => el.remove());
     before(document, template);
   }
   if (hookName === 'afterTransform') {

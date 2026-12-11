@@ -62,6 +62,20 @@ function columnContent(document, col) {
         if (el.getAttribute('src')) out.push(image(document, el));
         return;
       }
+      if (el.matches('figcaption')) {
+        if (clean(el.textContent)) {
+          const p = document.createElement('p');
+          p.textContent = clean(el.textContent);
+          out.push(p);
+        }
+        return;
+      }
+      // invalid nesting in the source (e.g. <h4><blockquote><h5>quote</h5></blockquote></h4>):
+      // take the inner block elements instead of the wrapper
+      if (el.matches('h1, h2, h3, h4, h5, h6, p') && el.querySelector('blockquote, h1, h2, h3, h4, h5, h6, ul, ol, p')) {
+        walk(el);
+        return;
+      }
       if (el.matches(BLOCK_SEL)) {
         if (!clean(el.textContent)) {
           el.querySelectorAll('img[src]').forEach((i) => out.push(image(document, i)));
@@ -99,9 +113,48 @@ function columnContent(document, col) {
   return out;
 }
 
+/**
+ * Background colour a WPBakery row gets from its vc_custom_* design-options rule in the page's
+ * inline <style> (the green-tinted Inspire story panels: rgba(141,198,64,0.15) -> 'yellow' look).
+ */
+function rowBackground(document, element) {
+  const row = element.matches('.vc_row') ? element : element.closest('.vc_row');
+  const cls = row && [...row.classList].find((c) => /^vc_custom_\d+$/.test(c));
+  if (!cls) return '';
+  const css = [...document.querySelectorAll('style')].map((st) => st.textContent || '').join('\n');
+  const rule = css.match(new RegExp(`\\.${cls}\\s*\\{([^}]*)\\}`));
+  const bg = rule && rule[1].match(/(?:^|;)\s*background-color\s*:\s*([^;!]+)/);
+  return bg ? bg[1].trim() : '';
+}
+
+/**
+ * Two leaf columns, wide text first and a narrow media aside last: vc_col-sm-8 + sm-4 -> sidebar,
+ * sm-10 (or 9) + sm-2 (or 3) -> sidebar-2.
+ */
+function sidebarOption(cols) {
+  if (cols.length !== 2) return '';
+  const span = (c) => Number(((c.className || '').match(/vc_col-sm-(\d+)(?!\/)/) || [])[1] || 0);
+  const [a, b] = cols.map(span);
+  const asideIsMedia = cols[1].querySelector('img, iframe, video')
+    && !cols[1].querySelector('h1, h2, h3, h4, h5, h6, p:not(:empty)');
+  if (!asideIsMedia) return '';
+  if (a === 8 && b === 4) return 'sidebar';
+  if ((a === 10 && b === 2) || (a === 9 && b === 3)) return 'sidebar-2';
+  return '';
+}
+
 export default function parse(element, { document }) {
-  const cols = [...element.querySelectorAll('.wpb_column')]
-    .filter((c) => !c.querySelector('.wpb_column'));
+  // Leaf columns become cells. A column that wraps an inner row but also holds its own content
+  // (e.g. an intro line above a two-list inner row) stays one cell, so that content is kept.
+  const all = [...element.querySelectorAll('.wpb_column')];
+  const ownContent = (c) => {
+    const clone = c.cloneNode(true);
+    clone.querySelectorAll('.vc_row').forEach((r) => r.remove());
+    return !!clean(clone.textContent) || !!clone.querySelector('img, iframe, video');
+  };
+  const kept = all.filter((c) => c.querySelector('.wpb_column') && ownContent(c));
+  const cols = all.filter((c) => (kept.includes(c) || !c.querySelector('.wpb_column'))
+    && !kept.some((k) => k !== c && k.contains(c)));
 
   let row = cols.map((c) => columnContent(document, c)).filter((c) => c.length);
   if (!row.length) {
@@ -113,6 +166,13 @@ export default function parse(element, { document }) {
   let name = 'columns-media';
   if (element.querySelector('.hero-box-outline')) name = 'columns-media (sidebar-light)';
   else if (element.matches('.section-beacon-relief') || element.closest('.section-beacon-relief')) name = 'columns-media (light)';
+  else {
+    const options = [];
+    if (/^rgba?\(\s*141\s*,\s*198\s*,\s*64\b/.test(rowBackground(document, element))) options.push('yellow');
+    const sidebar = sidebarOption(cols);
+    if (sidebar) options.push(sidebar);
+    if (options.length) name = `columns-media (${options.join(', ')})`;
+  }
 
   const block = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
   element.replaceWith(block);

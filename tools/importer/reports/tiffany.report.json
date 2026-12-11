@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/tiffany/",
+  "path": "tiffany",
+  "timestamp": "2026-12-11T07:57:01.323Z",
+  "title": "Tiffany > Beacon Health System",
+  "template": "landing-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "breadcrumbs",
+    "hero-banner",
+    "columns-media",
+    "embed-form",
+    "article-list",
+    "cards-teaser"
+  ],
+  "importScript": "eed5071b2afb"
+}

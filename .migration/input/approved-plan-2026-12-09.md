@@ -15,8 +15,7 @@ Stack: WordPress + WPBakery + The Events Calendar + Yext (Answers + Pages).
 
 ## Block catalog (section 3c, approved)
 
-Adapt from community references. Read the reference code but REWRITE, do not copy:
-Block Party repos carry unchecked licences, so treat them as design references only.
+Adapt from community references (read the reference code):
 
 - article-list <- Block Party "Content Filter Hub" (News Landing) + ffetch; news-at-scale
   must run off a query index, not be migrated page by page

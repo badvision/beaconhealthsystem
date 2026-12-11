@@ -120,17 +120,30 @@ export default function parse(element, { document }) {
   // blocks already parsed inside it (venue/organizer meta of /venue/ and /organizer/ views),
   // the view title (the /events/ archive's visually hidden 'Events', or 'Events at this venue')
   // as h1 when the page has no other h1 (else h2), and the '« All Events' back link.
-  const keep = [...view.querySelectorAll('table')].filter((t) => !t.parentElement.closest('table'));
-  const title = view.querySelector('.tribe-events-header__content-title h1, .tribe-events-header__content-title-text');
-  if (title && clean(title.textContent)) {
-    const otherH1 = [...document.querySelectorAll('h1')].some((h) => !view.contains(h));
-    const h = document.createElement(otherH1 ? 'h2' : 'h1');
-    h.textContent = clean(title.textContent);
+  // Every catalog piece of the view (top bar, messages, subscribe; 1-4 per page) resolves to the
+  // same closest .tribe-events-view above, so one block replaces the whole view whichever piece
+  // comes first. Source order kept: venue/organizer name (header title h1, optional), back link
+  // (optional), meta tables (optional), 'Events at this venue' title (optional).
+  const keep = [];
+  const nameEl = view.querySelector('.tribe-events-header__title .tribe-events-header__title-text, .tribe-events-header__title h1');
+  const name = clean(nameEl && nameEl.textContent);
+  let hasH1 = [...document.querySelectorAll('h1')].some((h) => !view.contains(h));
+  if (name) {
+    const h = document.createElement(hasH1 ? 'h2' : 'h1');
+    h.textContent = name;
     keep.push(h);
+    hasH1 = true;
   }
   const back = view.querySelector('nav.tribe-events-back a[href]');
   if (back && clean(back.textContent)) {
     keep.push(makeP(document, link(document, back.getAttribute('href'), back.textContent)));
+  }
+  keep.push(...[...view.querySelectorAll('table')].filter((t) => !t.parentElement.closest('table')));
+  const title = view.querySelector('.tribe-events-header__content-title h1, .tribe-events-header__content-title-text');
+  if (title && clean(title.textContent)) {
+    const h = document.createElement(hasH1 ? 'h2' : 'h1');
+    h.textContent = clean(title.textContent);
+    keep.push(h);
   }
   view.replaceWith(...keep, block);
 }

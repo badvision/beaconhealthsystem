@@ -25,8 +25,10 @@ export default function parse(element, { document }) {
     cells.push([h]);
   }
 
-  // optional description paragraphs
-  const desc = element.querySelector('.tribe-events-pro-venue__meta-description');
+  // optional description paragraphs (meta-description, or the meta-content column next to the
+  // address, e.g. opening hours); emitted after the address and link rows, as on the source
+  const descCells = [];
+  const desc = element.querySelector('.tribe-events-pro-venue__meta-description, .tribe-events-pro-venue__meta-content');
   if (desc && clean(desc.textContent)) {
     const parts = [];
     const ps = [...desc.querySelectorAll('p')].filter((p) => clean(p.textContent));
@@ -41,7 +43,7 @@ export default function parse(element, { document }) {
       np.textContent = clean(desc.textContent);
       parts.push(np);
     }
-    cells.push([parts]);
+    descCells.push([parts]);
   }
 
   // address: split the tribe-address span on <br> into lines
@@ -98,6 +100,8 @@ export default function parse(element, { document }) {
     if (tel) linkRow(tel.getAttribute('href'), text || tel.getAttribute('href').replace(/^tel:/, ''));
     else if (digits) linkRow(`tel:${digits}`, text);
   }
+
+  cells.push(...descCells);
 
   // optional YouTube/Vimeo embeds -> plain link (block embeds lazily)
   element.querySelectorAll('iframe[src]').forEach((f) => {

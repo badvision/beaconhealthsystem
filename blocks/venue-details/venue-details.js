@@ -103,6 +103,16 @@ export default function decorate(block) {
         });
         return;
       }
+      // the first info cell of plain lines (text + <br>, optionally in one <p>) is the address
+      const kids = [...cell.children];
+      const lines = kids.length === 1 && kids[0].tagName === 'P' ? kids[0] : cell;
+      const plain = [...lines.childNodes].every((n) => (n.nodeType === 3) || ['BR', 'SPAN', 'ABBR'].includes(n.nodeName));
+      if (plain && !info.childNodes.length) {
+        const address = document.createElement('address');
+        address.append(...lines.childNodes);
+        info.append(address);
+        return;
+      }
       info.append(...cell.childNodes);
     });
   });

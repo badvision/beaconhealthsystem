@@ -13,9 +13,21 @@
   font-style: normal;
 }
 
+/* address pin: simple original map-pin shape (the U+2316 glyph is missing from Lato) */
+.venue-details .venue-details-info address {
+  position: relative;
+  padding-left: 22px;
+}
+
 .venue-details .venue-details-info address::before {
-  content: '\2316';
-  margin-right: 0.5rem;
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 12px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath d='M6 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.5A2.5 2.5 0 1 1 6 3.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 .venue-details .venue-details-links {

@@ -79,6 +79,21 @@ export default function parse(element, { document }) {
   });
   if (category) cells.push(['Category', category]);
 
+  // venue page view (/venue/<slug>/): pre-filter on the venue, so the block lists only its events
+  // (venue name from the meta title or the page <title> 'Name > Beacon Health System'; an unnamed
+  // venue falls back to its URL slug, which matches no event, like the source's empty list)
+  if (view.matches('.tribe-events-view--venue')) {
+    const metaTitle = view.querySelector('.tribe-events-pro-venue__meta-title');
+    const pageTitle = clean((document.querySelector('title') || {}).textContent).split(/\s+[>|–-]\s+Beacon Health System/)[0];
+    let venue = clean(metaTitle && metaTitle.textContent) || (/^[>|–-]/.test(pageTitle) ? '' : pageTitle);
+    if (!venue) {
+      const canon = document.querySelector('link[rel="canonical"]');
+      const m = ((canon && canon.getAttribute('href')) || '').match(/\/venue\/([^/?#]+)/);
+      venue = m ? m[1] : '';
+    }
+    if (venue) cells.push(['Venue', venue]);
+  }
+
   // one count per event: list rows (li) when present, else the event articles / photo tiles
   // (a list row wraps its article, so counting both doubled the page size)
   const rows = view.querySelectorAll('.tribe-events-calendar-list__event-row');

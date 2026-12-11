@@ -109,7 +109,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "div.services-page-patient-header"
       ],
-      "style": "pale-blue",
+      "style": "pale-blue, split-intro",
       "blocks": [
         "columns-media"
       ],
@@ -126,7 +126,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#yext-associate-service-cards > div.associates-popular-resources"
       ],
-      "style": null,
+      "style": "service-cards",
       "blocks": [
         "cards-teaser"
       ],
@@ -148,7 +148,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#yext-associate-service-cards > div.associates-resources"
       ],
-      "style": null,
+      "style": "service-cards",
       "blocks": [
         "cards-teaser"
       ],

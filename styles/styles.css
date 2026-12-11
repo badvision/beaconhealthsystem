@@ -1045,3 +1045,103 @@ main > .section.location-nearby .location-cards-card-body p:last-child a:any-lin
   font-size: 18px;
 }
 /* stylelint-enable no-descending-specificity */
+
+/* ---- split-intro-page (services-page header + Yext associate service cards) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+main > .section.split-intro {
+  padding: 50px 0;
+}
+
+main > .section.split-intro > div,
+main > .section.service-cards > div {
+  max-width: calc(1300px + (2 * var(--content-gutter)));
+}
+
+main > .section.split-intro .columns-media {
+  padding: 0;
+}
+
+main > .section.split-intro .columns-media h1 {
+  margin: 0 0 15px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 50px;
+}
+
+main > .section.split-intro .columns-media .columns-media-text-col p {
+  margin: 12px 0;
+  font-size: 17.6px;
+  line-height: 28.16px;
+}
+
+main > .section.split-intro .columns-media .columns-media-img-col img {
+  border-radius: 11px;
+}
+
+@media (width >= 900px) {
+  main > .section.split-intro .columns-media > .columns-media-row {
+    gap: 60px;
+  }
+
+  main > .section.split-intro .columns-media > .columns-media-row > .columns-media-text-col {
+    flex: 715 1 0;
+  }
+
+  main > .section.split-intro .columns-media > .columns-media-row > .columns-media-img-col {
+    flex: 525 1 0;
+  }
+}
+
+main > .section.service-cards {
+  margin: 20px 0;
+}
+
+main > .section.service-cards .cards-teaser .cards-teaser-card {
+  border: 0;
+  border-radius: 15px;
+  box-shadow: -1px 3px 8px 0 rgb(0 0 0 / 20%);
+}
+
+main > .section.service-cards .cards-teaser .cards-teaser-card-body {
+  padding: 20px;
+}
+
+main > .section.service-cards .cards-teaser h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+main > .section.service-cards .cards-teaser h3 a:any-link {
+  color: var(--beacon-orange);
+  text-decoration: none;
+}
+
+main > .section.service-cards .cards-teaser p {
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+@media (width >= 900px) {
+  main > .section.service-cards .cards-teaser > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 25px;
+    padding: 0 15px;
+  }
+}
+
+/* orange heading bar between the card groups */
+main > .section.orange.slim:has(h3:only-child) {
+  margin: 20px 0;
+  padding: 20px 0;
+}
+
+main > .section.orange.slim .default-content-wrapper h3:only-child {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 24px;
+  line-height: 34px;
+}
+/* stylelint-enable no-descending-specificity */

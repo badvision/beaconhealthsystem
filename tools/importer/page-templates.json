@@ -32094,7 +32094,8 @@
         {
           "name": "article-header",
           "instances": [
-            "div.post_text_inner > h1.entry_title"
+            "div.post_text_inner > h1.entry_title",
+            "div.container_inner > h1.archive-title"
           ],
           "pageInstances": {
             "https://www.beaconhealthsystem.org/news/2016/05/12/hitting-the-mark/": [

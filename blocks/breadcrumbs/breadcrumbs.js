@@ -62,10 +62,13 @@ function trailFromContent(block) {
 export default function decorate(block) {
   const crumbs = trailFromContent(block) || trailFromPath();
   // drop a duplicate current crumb when the authored list already ends with this page
-  const here = window.location.pathname;
+  // (paths compared without trailing slash and without the local /content preview prefix:
+  // the source links its last crumb as /es/libreria/recetas/ on the page /es/libreria/recetas)
+  const norm = (p) => p.replace(/^\/content(?=\/)/, '').replace(/\/+$/, '') || '/';
+  const here = norm(window.location.pathname);
   const lastLinked = crumbs.length > 1 ? crumbs[crumbs.length - 2] : null;
   const lastPath = lastLinked && lastLinked.href
-    ? new URL(lastLinked.href, window.location.href).pathname : '';
+    ? norm(new URL(lastLinked.href, window.location.href).pathname) : '';
   if (lastPath === here) {
     crumbs.splice(crumbs.length - 2, 1);
   }

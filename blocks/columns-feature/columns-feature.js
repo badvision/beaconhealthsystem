@@ -36,7 +36,10 @@ function buildFeature(els) {
   if (item.querySelector(':scope > hr')) item.classList.add('columns-feature-panel');
   const heading = item.querySelector(HEADING);
   if (heading && heading.querySelector('a[href]')) heading.classList.add('columns-feature-link-heading');
-  if (item.querySelector(':scope > picture, :scope > p > picture')) item.classList.add('columns-feature-has-image');
+  const pictures = item.querySelectorAll(':scope > picture, :scope > p > picture');
+  if (pictures.length) item.classList.add('columns-feature-has-image');
+  // several icon + figure pairs under one heading: a key-figures (stats) feature
+  if (pictures.length > 1) item.classList.add('columns-feature-stats');
   return item;
 }
 

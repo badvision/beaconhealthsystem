@@ -348,3 +348,80 @@
   }
 }
 
+
+/* stylelint-disable no-descending-specificity -- plain rules sit after the option rules */
+
+/* ---------------------------------------------------------------
+ * plain (no option): foundation tiles — small berry line icon,
+ * linked heading with circled arrow, short text (source /community/)
+ * ------------------------------------------------------------- */
+.cards-icon:not(.boxed, .boxed-2) > ul {
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding: 10px 0 20px;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card {
+  column-gap: 8px;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card-icon img {
+  width: auto;
+  height: 25px;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 34px;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body h3 a:any-link {
+  color: var(--beacon-berry);
+  text-decoration: none;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body h3 a:hover {
+  color: var(--beacon-berry);
+  text-decoration: underline;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body h3 a::after {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  vertical-align: -3px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='7'/%3E%3Cpath d='M4.5 8h6.5M8.5 5l3 3-3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body p {
+  margin: 12px 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+@media (width >= 900px) {
+  .cards-icon:not(.boxed, .boxed-2) > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 70px 40px;
+    padding: 35px 0 50px;
+  }
+
+  .cards-icon:not(.boxed, .boxed-2) .cards-icon-card-icon img {
+    height: 38px;
+  }
+
+  .cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body h3 {
+    margin-top: 10px;
+  }
+
+  .cards-icon:not(.boxed, .boxed-2) .cards-icon-card-body p {
+    max-width: 350px;
+  }
+}
+/* stylelint-enable no-descending-specificity */

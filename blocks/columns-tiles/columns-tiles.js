@@ -64,9 +64,88 @@ function buildTile(cell) {
   return tile;
 }
 
+/** Swaps same-origin pictures for optimized renditions. */
+function optimizePictures(block) {
+  block.querySelectorAll('picture > img').forEach((img) => {
+    const url = new URL(img.src, window.location.href);
+    if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
+    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]));
+  });
+}
+
+const HEADING = 'h1, h2, h3, h4, h5, h6';
+const VIDEO_RE = /\.mp4$|youtu\.?be|vimeo\.com/i;
+
+/** A paragraph holding nothing but one plain (non-video) link: a linked call-out tile. */
+function isCallout(el) {
+  const a = el.matches('p') && el.children.length === 1 ? el.firstElementChild : null;
+  return !!a && a.matches('a[href]:not(.button)') && !VIDEO_RE.test(a.href)
+    && !el.matches('.button-wrapper, .button-container')
+    && el.textContent.trim() === a.textContent.trim();
+}
+
+/** A paragraph holding a picture or a lone video link. */
+function isMedia(el) {
+  if (!el.matches('p')) return false;
+  if (el.querySelector(':scope > picture')) return true;
+  const a = el.children.length === 1 ? el.querySelector(':scope > a[href]') : null;
+  return !!a && VIDEO_RE.test(a.href);
+}
+
+/**
+ * Splits one cell that holds a whole flattened mosaic (several tiles in sequence) into
+ * tile-sized cells: a lone-link paragraph is its own call-out tile, a heading starts a new
+ * tile once the current one has a heading, and media starts one when a heading follows it.
+ * @param {Element} cell Authored cell
+ * @returns {HTMLElement[]}
+ */
+function splitFlattened(cell) {
+  const tiles = [];
+  let current = null;
+  const start = () => {
+    current = document.createElement('div');
+    tiles.push(current);
+  };
+  [...cell.children].forEach((el) => {
+    if (isCallout(el)) {
+      const callout = document.createElement('div');
+      callout.dataset.callout = 'true';
+      callout.append(el);
+      tiles.push(callout);
+      current = null;
+      return;
+    }
+    const hasHeading = current && current.querySelector(HEADING);
+    if (!current
+      || (hasHeading && el.matches(HEADING))
+      || (hasHeading && isMedia(el) && el.nextElementSibling?.matches(HEADING))) start();
+    current.append(el);
+  });
+  return tiles;
+}
+
 export default function decorate(block) {
   const rows = [...block.children];
   const mosaic = block.classList.contains('mosaic');
+
+  // a mosaic whose tiles were all authored into one cell: render it as a flowing mosaic
+  const filled = rows.flatMap((r) => [...r.children])
+    .filter((c) => c.textContent.trim() || c.querySelector('picture, img'));
+  if (!mosaic && rows.length === 1 && filled.length === 1
+    && filled[0].querySelectorAll(HEADING).length > 1) {
+    const grid = document.createElement('div');
+    grid.className = 'columns-tiles-mosaic columns-tiles-flow';
+    splitFlattened(filled[0]).forEach((cell) => {
+      const tile = buildTile(cell);
+      if (!tile) return;
+      if (cell.dataset.callout) tile.classList.add('columns-tiles-callout');
+      grid.append(tile);
+    });
+    block.classList.add('mosaic');
+    block.replaceChildren(grid);
+    optimizePictures(block);
+    return;
+  }
 
   if (mosaic) {
     // mosaic: cell N of every row stacks into column N (staggered, independent heights)
@@ -101,9 +180,5 @@ export default function decorate(block) {
     block.replaceChildren(...bands);
   }
 
-  block.querySelectorAll('picture > img').forEach((img) => {
-    const url = new URL(img.src, window.location.href);
-    if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
-    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]));
-  });
+  optimizePictures(block);
 }

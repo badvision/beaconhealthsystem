@@ -124,3 +124,50 @@ main .hero-banner .hero-banner-panel .button-wrapper {
     line-height: 40px;
   }
 }
+
+/* ---- content-page: headline-only hero (about-us, administrative fellowship) ----
+   source: 600px photo, orange rounded call-out on the right holding an h3 eyebrow + h2 */
+main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel {
+  border-radius: 18px;
+  padding: 20px;
+  background-color: var(--beacon-orange);
+}
+
+main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h3 {
+  margin: 0;
+  padding: 20px 0 10px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h2 {
+  margin: 0;
+  padding: 0 0 20px;
+}
+
+@media (width >= 900px) {
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) {
+    min-height: 600px;
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-content {
+    justify-content: flex-end;
+    max-width: none;
+    padding: 40px 35px;
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel {
+    box-sizing: border-box;
+    width: min(714px, 50%);
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h3 {
+    font-size: 24px;
+    line-height: 44.8px;
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h2 {
+    font-size: 60px;
+    line-height: 72px;
+  }
+}

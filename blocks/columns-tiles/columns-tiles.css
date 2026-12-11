@@ -159,3 +159,106 @@
     display: flex;
   }
 }
+
+/* stylelint-disable no-descending-specificity -- mosaic rules layer on the shared tile rules */
+
+/* mosaic look (source /about-us/ .section-tiles): grey content tiles + coloured link call-outs */
+.columns-tiles.mosaic .columns-tiles-tile {
+  padding: 24px;
+  background-color: #ececec;
+  color: var(--text-color);
+}
+
+.columns-tiles.mosaic .columns-tiles-tile h2,
+.columns-tiles.mosaic .columns-tiles-tile h3 {
+  margin: 0;
+  padding: 20px 0;
+  color: var(--text-color);
+  font-size: var(--heading-font-size-l);
+  font-weight: 700;
+  line-height: var(--heading-line-height-l);
+}
+
+.columns-tiles.mosaic .columns-tiles-tile p {
+  margin: 12px 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+.columns-tiles.mosaic .columns-tiles-tile .columns-tiles-video + h2,
+.columns-tiles.mosaic .columns-tiles-tile .columns-tiles-video + h3,
+.columns-tiles.mosaic .columns-tiles-tile p:has(> picture) + h2,
+.columns-tiles.mosaic .columns-tiles-tile p:has(> picture) + h3 {
+  padding-top: 16px;
+}
+
+.columns-tiles.mosaic .columns-tiles-tile p:has(> picture) {
+  margin: 0;
+}
+
+/* call-out tile: one large linked statement on a brand colour */
+.columns-tiles.mosaic .columns-tiles-callout {
+  background-color: var(--beacon-berry);
+}
+
+.columns-tiles.mosaic .columns-tiles-callout:nth-child(3n + 2 of .columns-tiles-callout) {
+  background-color: rgb(49 0 112);
+}
+
+.columns-tiles.mosaic .columns-tiles-callout:nth-child(3n of .columns-tiles-callout) {
+  background-color: var(--beacon-blue);
+}
+
+.columns-tiles.mosaic .columns-tiles-callout p {
+  margin: 0;
+  font-size: 28px;
+  line-height: 40px;
+}
+
+.columns-tiles.mosaic .columns-tiles-callout a:any-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.columns-tiles.mosaic .columns-tiles-callout a:hover {
+  text-decoration: underline;
+}
+
+.columns-tiles.mosaic .columns-tiles-callout a::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 8px;
+  vertical-align: -0.05em;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='7'/%3E%3Cpath d='M4.5 8h6.5M8.5 5l3 3-3 3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* flowing mosaic (all tiles authored in one cell): tiles flow into balanced columns */
+.columns-tiles .columns-tiles-mosaic.columns-tiles-flow {
+  display: block;
+}
+
+.columns-tiles .columns-tiles-flow > .columns-tiles-tile {
+  margin: 0 0 20px;
+  break-inside: avoid;
+}
+
+@media (width >= 900px) {
+  .columns-tiles .columns-tiles-mosaic.columns-tiles-flow {
+    display: block;
+    columns: 2;
+    column-gap: 75px;
+  }
+
+  .columns-tiles .columns-tiles-flow > .columns-tiles-tile {
+    margin-bottom: 32px;
+  }
+
+  .columns-tiles.mosaic .columns-tiles-callout p {
+    font-size: 40px;
+    line-height: 54px;
+  }
+}
+/* stylelint-enable no-descending-specificity */

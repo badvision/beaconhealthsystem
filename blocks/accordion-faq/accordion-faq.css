@@ -115,12 +115,35 @@
   padding: 0;
 }
 
-/* boxed: square-cornered panels */
+/* boxed: outlined panels with orange question titles (source Qode accordion) */
 .accordion-faq.boxed .accordion-faq-item {
-  margin: 0 0 8px;
-  border: 1px solid #dadada;
-  border-radius: 0;
+  margin: 0 0 6px;
+  border: 1px solid #dcdcdc;
+  border-radius: 3px;
   padding: 0 20px;
+  background-color: transparent;
+}
+
+.accordion-faq.boxed .accordion-faq-item-label {
+  padding: 18px 0;
+}
+
+.accordion-faq.boxed .accordion-faq-item-title,
+.accordion-faq.boxed .accordion-faq-item-title > * {
+  color: var(--beacon-orange);
+}
+
+.accordion-faq.boxed .accordion-faq-item-icon {
+  color: var(--beacon-orange);
+}
+
+.accordion-faq.boxed .accordion-faq-item-icon::before,
+.accordion-faq.boxed .accordion-faq-item-icon::after {
+  height: 1px;
+}
+
+.accordion-faq.boxed .accordion-faq-item-body {
+  padding: 0 0 20px;
 }
 
 /* boxed-2: summary panels with hover lift (source #faq-section .faq-item) */

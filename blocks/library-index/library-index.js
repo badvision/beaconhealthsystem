@@ -10,20 +10,40 @@ export default function decorate(block) {
   const list = document.createElement('ul');
   list.className = 'library-index-links';
 
+  const note = document.createElement('p');
+  note.className = 'library-index-note';
+
   block.querySelectorAll(':scope > div > div').forEach((cell) => {
     const links = [...cell.querySelectorAll('a[href]')];
     const textOnly = cell.textContent.trim();
     const linkText = links.map((a) => a.textContent.trim()).join('').replace(/\s/g, '');
-    const isLinkCell = links.length && textOnly.replace(/\s/g, '').length <= linkText.length + 40 && !cell.querySelector('h1, h2, h3, h4, h5, h6');
+    const hasHeading = !!cell.querySelector('h1, h2, h3, h4, h5, h6');
+    // a section card: one link-only paragraph followed by its short description
+    const first = cell.firstElementChild;
+    const card = links.length === 1 && !hasHeading && first && first.contains(links[0])
+      && first.textContent.trim() === links[0].textContent.trim();
+    const isLinkCell = links.length && !hasHeading
+      && (card || textOnly.replace(/\s/g, '').length <= linkText.length + 40);
     if (isLinkCell) {
       links.forEach((a) => {
-        if (!/^https?:$/.test(new URL(a.href, window.location.href).protocol)) return;
+        const url = new URL(a.href, window.location.href);
+        if (!/^https?:$/.test(url.protocol)) return;
+        // the licensed-content terms link is a footnote, not a library section
+        if (/terms-of-use/.test(url.pathname)) {
+          const link = document.createElement('a');
+          link.href = a.href;
+          link.textContent = a.textContent.trim() || a.href;
+          note.append(link);
+          return;
+        }
         const li = document.createElement('li');
         const link = document.createElement('a');
         link.href = a.href;
         link.textContent = a.textContent.trim() || a.href;
         li.append(link);
-        const desc = a.closest('li, p')?.textContent.replace(a.textContent, '').trim();
+        const desc = card
+          ? textOnly.replace(a.textContent.trim(), '').trim()
+          : a.closest('li, p')?.textContent.replace(a.textContent, '').trim();
         if (desc) {
           const p = document.createElement('p');
           p.textContent = desc.replace(/^[–—:-]\s*/, '');
@@ -41,5 +61,6 @@ export default function decorate(block) {
   const children = [];
   if (intro.childNodes.length) children.push(intro);
   if (list.children.length) children.push(list);
+  if (note.childNodes.length) children.push(note);
   block.replaceChildren(...children);
 }

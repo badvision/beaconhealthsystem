@@ -1520,3 +1520,25 @@ main > .section.state-directory li a:any-link {
   }
 }
 /* stylelint-enable no-descending-specificity */
+
+/* ---- content-page: grouped FAQ (/manage-your-care/): h3 group headings interleaved with boxed-2 accordions */
+main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-content-wrapper + .accordion-faq-wrapper > .accordion-faq.boxed-2) > div {
+  max-width: calc(800px + (2 * var(--content-gutter)));
+}
+
+main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-content-wrapper + .accordion-faq-wrapper > .accordion-faq.boxed-2) .default-content-wrapper h2 {
+  margin: 0 0 30px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-content-wrapper + .accordion-faq-wrapper > .accordion-faq.boxed-2) .default-content-wrapper h3 {
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--beacon-orange);
+  padding: 20px 0 10px;
+}
+
+/* content-page: columns-feature text on a coloured band (about-us "By the Numbers") */
+main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-feature :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--on-color-text);
+}

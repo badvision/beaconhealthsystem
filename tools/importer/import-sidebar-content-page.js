@@ -18,6 +18,8 @@ import columnsTilesParser from './parsers/columns-tiles.js';
 import embedVideoParser from './parsers/embed-video.js';
 import beaconButtonsTransformer from './transformers/beacon-buttons.js';
 import beaconCleanupTransformer from './transformers/beacon-cleanup.js';
+import beaconEventsTransformer from './transformers/beacon-events.js';
+import beaconNewsTransformer from './transformers/beacon-news.js';
 import beaconSectionsTransformer from './transformers/beacon-sections.js';
 
 const PAGE_TEMPLATE = {
@@ -4853,7 +4855,7 @@ const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
 const correctionTransformers = [];
-const transformers = [beaconButtonsTransformer, beaconCleanupTransformer, ...lateTransformers, ...correctionTransformers];
+const transformers = [beaconButtonsTransformer, beaconCleanupTransformer, beaconEventsTransformer, beaconNewsTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.
@@ -4909,6 +4911,15 @@ function markPageTargets(payload) {
 }
 
 export default {
+  // Live page hook (run by run-bulk-import before the transform): transformers may expose an async
+  // onLoad (e.g. scroll lazily rendered Yext lists into the DOM).
+  onLoad: async (payload) => {
+    for (const fn of transformers) {
+      if (typeof fn.onLoad === 'function') {
+        try { await fn.onLoad(payload); } catch (e) { console.error('Transformer onLoad failed:', e); }
+      }
+    }
+  },
   preprocess: (payload) => {
     if (CATALOG) markPageTargets(payload);
   },
@@ -4935,6 +4946,8 @@ export default {
 
     main.appendChild(document.createElement('hr'));
     WebImporter.rules.createMetadata(main, document);
+    // Transformers may extend the page metadata block (e.g. news post Date/Author/Category/Tags).
+    executeTransformers('afterMetadata', main, payload);
     WebImporter.rules.transformBackgroundImages(main, document);
     WebImporter.rules.adjustImageUrls(main, url, params.originalURL);
 

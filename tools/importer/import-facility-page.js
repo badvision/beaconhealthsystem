@@ -282,6 +282,15 @@ function markPageTargets(payload) {
 }
 
 export default {
+  // Live page hook (run by run-bulk-import before the transform): transformers may expose an async
+  // onLoad (e.g. scroll lazily rendered Yext lists into the DOM).
+  onLoad: async (payload) => {
+    for (const fn of transformers) {
+      if (typeof fn.onLoad === 'function') {
+        try { await fn.onLoad(payload); } catch (e) { console.error('Transformer onLoad failed:', e); }
+      }
+    }
+  },
   preprocess: (payload) => {
     if (CATALOG) markPageTargets(payload);
   },

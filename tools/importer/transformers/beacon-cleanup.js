@@ -339,6 +339,12 @@ export default function transform(hookName, element, payload) {
     // list (div.beacon-index > .library-card title + teaser) is licensed Mayo Clinic (MFMER)
     // content and is not copied; the library-index parser builds the hub shell from the h1.
     document.querySelectorAll('.mayo-inner-page .library-main .beacon-index').forEach((el) => el.remove());
+    // Mayo dynamic search cards embedded in Beacon pages (div.mayo-dynamic-cards: 'Health Library:
+    // <term>' + slider of Mayo item titles/abstracts): the items are licensed Mayo content and are
+    // not copied; only the heading stays (the library-index parser adds links to the hubs)
+    document.querySelectorAll('.mayo-dynamic-cards').forEach((w) => {
+      [...w.children].forEach((c) => { if (!c.matches('h1, h2, h3, h4, h5, h6')) c.remove(); });
+    });
     // Email obfuscation plugin: <span class="__eae_cssd"> holds the address reversed and the live
     // site flips it back with CSS (direction: rtl). Write the readable address instead.
     document.querySelectorAll('span.__eae_cssd').forEach((span) => {
@@ -348,4 +354,40 @@ export default function transform(hookName, element, payload) {
   if (hookName === 'afterTransform') {
     afterCleanup(document);
   }
+  if (hookName === 'afterMetadata') {
+    // Spanish pages (/es/..., source <html lang="es">): Language metadata (scripts.js sets html lang)
+    const url = (payload && payload.params && payload.params.originalURL) || (payload && payload.url) || '';
+    let path = '';
+    try { path = new URL(url).pathname; } catch (e) { /* keep */ }
+    const meta = [...element.querySelectorAll('table')].reverse()
+      .find((t) => /^metadata$/i.test(((t.querySelector('tr') || {}).textContent || '').trim()));
+    if (/^\/es\//.test(path) && meta && !/language/i.test(meta.textContent)) {
+      const tr = document.createElement('tr');
+      ['Language', 'es'].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+      (meta.querySelector('tbody') || meta).append(tr);
+    }
+  }
 }
+
+/**
+ * Live-page hook: the Yext services list (/services/ #yext-results) renders 24 cards and adds the
+ * rest only when the page is scrolled to the bottom (144 cards). Scroll until the card count is
+ * stable so the cards-teaser parser sees the whole list. No-op on other pages.
+ */
+transform.onLoad = async ({ document }) => {
+  const list = document.querySelector('#yext-results');
+  if (!list) return;
+  const win = document.defaultView;
+  const count = () => list.querySelectorAll('.service-card').length;
+  let last = count();
+  let stable = 0;
+  for (let i = 0; i < 30 && stable < 3; i += 1) {
+    win.scrollTo(0, document.body.scrollHeight);
+    // eslint-disable-next-line no-await-in-loop
+    await new Promise((r) => { setTimeout(r, 1000); });
+    const n = count();
+    stable = n === last ? stable + 1 : 0;
+    last = n;
+  }
+  win.scrollTo(0, 0);
+};

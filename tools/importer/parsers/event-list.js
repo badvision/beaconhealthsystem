@@ -159,7 +159,10 @@ export default function parse(element, { document }) {
   }
   keep.push(...[...view.querySelectorAll('table')].filter((t) => !t.parentElement.closest('table')));
   const title = view.querySelector('.tribe-events-header__content-title h1, .tribe-events-header__content-title-text');
-  if (title && clean(title.textContent)) {
+  // a screen-reader-only view title ('Events', h1.screen-reader-text) is kept only as the page's
+  // h1 when there is none (/events/); under a visible page title (/series/ posts) it is dropped
+  const srOnly = title && title.matches('.screen-reader-text, .tec-a11y-title-hidden, .tribe-common-a11y-visual-hide');
+  if (title && clean(title.textContent) && !(srOnly && hasH1)) {
     const h = document.createElement(hasH1 ? 'h2' : 'h1');
     h.textContent = clean(title.textContent);
     keep.push(h);

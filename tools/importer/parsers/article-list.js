@@ -160,9 +160,11 @@ export default function parse(element, { document }) {
   if (intro) cells.push([intro]);
 
   cells.push(row(document, 'Path', pathPrefix(allPaths)));
-  const category = commonTaxonomy(allItems, 'category');
+  // a paged listing (/news-archive/: 178 pages ~ every post) is not filtered by a taxonomy the
+  // first page's posts happen to share (all 10 are 'spotlight', half of all posts are)
+  const category = paging.length ? '' : commonTaxonomy(allItems, 'category');
   if (category) cells.push(row(document, 'Category', category));
-  const tag = commonTaxonomy(allItems, 'tag');
+  const tag = paging.length ? '' : commonTaxonomy(allItems, 'tag');
   if (tag) cells.push(row(document, 'Tag', tag));
 
   if (isLanding) {

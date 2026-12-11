@@ -15,7 +15,8 @@
  *    a.learn-more CTA (its <i> arrow is dropped).
  */
 
-const UNIT_SEL = 'a.action-item, div.condition-ind-tile, .action-item, .condition-ind-tile';
+// + community foundation tiles (.foundation-tile .up-tile: icon link | h3 link + p) -> tileRow
+const UNIT_SEL = 'a.action-item, div.condition-ind-tile, .action-item, .condition-ind-tile, .foundation-tile .up-tile';
 
 function clean(t) {
   return (t || '').replace(/\s+/g, ' ').trim();
@@ -84,7 +85,7 @@ export default function parse(element, { document }) {
     .filter((u, i, all) => !all.some((o) => o !== u && o.contains(u)));
 
   const cells = units
-    .map((u) => (u.matches('.condition-ind-tile') ? tileRow(document, u) : actionRow(document, u)))
+    .map((u) => (u.matches('.condition-ind-tile, .up-tile') ? tileRow(document, u) : actionRow(document, u)))
     .filter(Boolean);
   if (!cells.length) return;
 

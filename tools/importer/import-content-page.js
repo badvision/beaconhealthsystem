@@ -1127,7 +1127,8 @@ const PAGE_TEMPLATE = {
     {
       "name": "library-index",
       "instances": [
-        "div.mayo-inner-page div.library-main"
+        "div.mayo-inner-page div.library-main",
+        "div.mayo-dynamic-cards"
       ],
       "pageInstances": {
         "https://www.beaconhealthsystem.org/es/libreria/articulos/": [
@@ -1391,7 +1392,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": [
         "#wpb-content-root > div:nth-child(1)",
@@ -1925,7 +1927,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -1952,7 +1955,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -1979,7 +1983,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2006,7 +2011,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2033,7 +2039,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2060,7 +2067,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2087,7 +2095,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2114,7 +2123,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2141,7 +2151,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2168,7 +2179,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2195,7 +2207,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2222,7 +2235,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2249,7 +2263,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2276,7 +2291,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2303,7 +2319,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2330,7 +2347,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2357,7 +2375,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2384,7 +2403,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2411,7 +2431,8 @@ const PAGE_TEMPLATE = {
         "cards-teaser",
         "urgent-care-queue",
         "alert-banner",
-        "breadcrumbs"
+        "breadcrumbs",
+        "library-index"
       ],
       "defaultContent": []
     },
@@ -2712,6 +2733,15 @@ function markPageTargets(payload) {
 }
 
 export default {
+  // Live page hook (run by run-bulk-import before the transform): transformers may expose an async
+  // onLoad (e.g. scroll lazily rendered Yext lists into the DOM).
+  onLoad: async (payload) => {
+    for (const fn of transformers) {
+      if (typeof fn.onLoad === 'function') {
+        try { await fn.onLoad(payload); } catch (e) { console.error('Transformer onLoad failed:', e); }
+      }
+    }
+  },
   preprocess: (payload) => {
     if (CATALOG) markPageTargets(payload);
   },

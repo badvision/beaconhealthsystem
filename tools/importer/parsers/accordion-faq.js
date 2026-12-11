@@ -47,6 +47,7 @@ function yextRow(document, q) {
 const YEXT_BLOCKS = new WeakSet();
 // last block created from raw-code .accordion-item questions
 const ITEM_BLOCKS = { last: null };
+const DETAILS_BLOCKS = new WeakSet();
 
 export default function parse(element, { document }) {
   if (!element.parentElement) return;
@@ -70,6 +71,56 @@ export default function parse(element, { document }) {
     const block = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
     YEXT_BLOCKS.add(block);
     element.replaceWith(block);
+    return;
+  }
+  // Raw-code <details> FAQ (/manage-your-care/ #faq-section: h3 group headings + div.faq-item >
+  // details > summary + .faq-answer), one catalog instance per question: consecutive questions
+  // form one block; a group heading between them (default content) starts the next block.
+  if (element.matches('.faq-item') || (element.matches('details') && element.querySelector(':scope > summary'))) {
+    const det = element.matches('details') ? element : element.querySelector('details');
+    const sum = det && det.querySelector(':scope > summary');
+    if (sum) {
+      const answer = det.querySelector('.faq-answer') || (() => {
+        const d = document.createElement('div');
+        [...det.childNodes].filter((n) => n !== sum).forEach((n) => d.append(n));
+        return d;
+      })();
+      const row = [textHeading(document, sum.textContent), contentOf(answer)];
+      // same look as a whole .faq-item list (boxed-2, see the details branch below)
+      name = 'accordion-faq (boxed-2)';
+      const prev = element.previousElementSibling;
+      if (prev && DETAILS_BLOCKS.has(prev)) {
+        const tmp = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
+        const rows = tmp.querySelectorAll('tr');
+        const body = prev.querySelector('tbody') || prev;
+        body.append(rows[rows.length - 1]);
+        element.remove();
+        return;
+      }
+      const block = WebImporter.Blocks.createBlock(document, { name, cells: [row] });
+      DETAILS_BLOCKS.add(block);
+      element.replaceWith(block);
+      return;
+    }
+  }
+  // Qode accordion (div.qode-accordion-holder: h4.qode-title-holder .qode-tab-title-inner +
+  // div.qode-accordion-content > .qode-accordion-content-inner), claimed as its whole WPBakery row:
+  // only the holder becomes the block (boxed), the row's heading/text stay default content.
+  const qodeHolders = element.matches('.qode-accordion-holder') ? [element] : [...element.querySelectorAll('.qode-accordion-holder')];
+  if (qodeHolders.length) {
+    // WPBakery emits one holder per question: all holders of the claimed element form one block
+    // at the first holder's place
+    const rows = qodeHolders.flatMap((holder) => [...holder.querySelectorAll(':scope > .qode-title-holder')].map((h) => {
+      const t = h.querySelector('.qode-tab-title-inner') || h.querySelector('.qode-tab-title') || h;
+      let content = h.nextElementSibling;
+      if (content && !content.matches('.qode-accordion-content')) content = null;
+      const inner = content && (content.querySelector('.qode-accordion-content-inner') || content);
+      return [textHeading(document, t.textContent), contentOf(inner)];
+    }));
+    if (rows.length) {
+      qodeHolders[0].replaceWith(WebImporter.Blocks.createBlock(document, { name: 'accordion-faq (boxed)', cells: rows }));
+      qodeHolders.slice(1).forEach((h) => h.remove());
+    }
     return;
   }
   // Raw-code accordion items (div.accordion-item > .heading-section .section-title + .body-section),

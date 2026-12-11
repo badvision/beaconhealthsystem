@@ -65555,7 +65555,8 @@
         {
           "name": "library-index",
           "instances": [
-            "div.mayo-inner-page div.library-main"
+            "div.mayo-inner-page div.library-main",
+            "div.mayo-dynamic-cards"
           ],
           "pageInstances": {
             "https://www.beaconhealthsystem.org/es/libreria/articulos/": [
@@ -65819,7 +65820,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": [
             "#wpb-content-root > div:nth-child(1)",
@@ -66353,7 +66355,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66380,7 +66383,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66407,7 +66411,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66434,7 +66439,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66461,7 +66467,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66488,7 +66495,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66515,7 +66523,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66542,7 +66551,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66569,7 +66579,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66596,7 +66607,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66623,7 +66635,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66650,7 +66663,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66677,7 +66691,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66704,7 +66719,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66731,7 +66747,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66758,7 +66775,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66785,7 +66803,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66812,7 +66831,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },
@@ -66839,7 +66859,8 @@
             "cards-teaser",
             "urgent-care-queue",
             "alert-banner",
-            "breadcrumbs"
+            "breadcrumbs",
+            "library-index"
           ],
           "defaultContent": []
         },

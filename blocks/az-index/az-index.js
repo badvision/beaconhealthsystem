@@ -87,6 +87,8 @@ export default function decorate(block) {
     items.forEach((li) => {
       const match = !letter || firstLetter(li.textContent) === letter;
       li.hidden = !match;
+      // list items of other blocks (cards) may set their own display, which overrides [hidden]
+      li.style.display = match ? '' : 'none';
       if (match) shown += 1;
     });
     status.textContent = letter ? `${shown} result${shown === 1 ? '' : 's'} for ${letter}` : '';

@@ -11,6 +11,7 @@ import {
   loadCSS,
   buildBlock,
   toClassName,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -283,7 +284,8 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  // Spanish health library pages (/es/...) carry Language metadata
+  document.documentElement.lang = getMetadata('language') || 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {

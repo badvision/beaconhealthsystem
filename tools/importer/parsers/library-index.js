@@ -77,7 +77,48 @@ function parseHub(main, { document, url }) {
   main.replaceWith(WebImporter.Blocks.createBlock(document, { name: 'library-index', cells }));
 }
 
+// Mayo dynamic search widget content types -> English library hubs
+const TYPE_HUBS = [
+  [/test|procedure/i, '/library/tests-and-procedures/', 'Tests & Procedures'],
+  [/disease|condition/i, '/library/diseases-and-conditions/', 'Diseases & Conditions'],
+  [/symptom/i, '/library/symptoms/', 'Symptoms'],
+  [/answer|faq/i, '/library/faqs/', 'Frequently Asked Questions'],
+  [/recipe/i, '/library/recipes/', 'Recipes'],
+  [/first.?aid/i, '/library/first-aid/', 'First Aid'],
+  [/article/i, '/library/articles/', 'Articles'],
+];
+
+/**
+ * Mayo dynamic search cards embedded in a Beacon page (div.mayo-dynamic-cards, data-content-type
+ * e.g. 'TestProcedure, Disease'): the Mayo items (titles + abstracts) are licensed and not copied
+ * (beacon-cleanup removed them). Minimal block: the widget heading ('Health Library: heart') and
+ * links to the library hubs of its content types (else the Health Library home).
+ */
+function parseWidget(widget, { document }) {
+  const cells = [];
+  const h = widget.querySelector('h1, h2, h3, h4, h5, h6');
+  if (h && clean(h.textContent)) {
+    const head = document.createElement(h.tagName.toLowerCase());
+    head.textContent = clean(h.textContent);
+    cells.push([head]);
+  }
+  const types = (widget.getAttribute('data-content-type') || '').split(',').map((t) => t.trim()).filter(Boolean);
+  const links = [];
+  types.forEach((t) => {
+    const hub = TYPE_HUBS.find(([re]) => re.test(t));
+    if (hub && !links.some(([href]) => href === hub[1])) links.push([hub[1], hub[2]]);
+  });
+  if (!links.length) links.push(['/library/', 'Health Library']);
+  cells.push([links.map(([href, text]) => linkP(document, href, text))]);
+  widget.replaceWith(WebImporter.Blocks.createBlock(document, { name: 'library-index', cells }));
+}
+
 export default function parse(element, { document, url, params }) {
+  const widget = element.matches('.mayo-dynamic-cards') ? element : element.querySelector('.mayo-dynamic-cards');
+  if (widget) {
+    parseWidget(widget, { document });
+    return;
+  }
   // section hub: the catalog claims the letter list inside .library-main, or .library-main itself
   const hubMain = element.closest('.library-main') || element.querySelector('.library-main');
   if (hubMain && hubMain.querySelector('.beacon-index-filter-row, .beacon-index')) {

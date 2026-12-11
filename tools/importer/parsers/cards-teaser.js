@@ -209,6 +209,20 @@ export default function parse(element, { document }) {
       card.querySelectorAll(':scope > p').forEach((p) => { if (clean(p.textContent)) body.push(makePara(document, p.textContent)); });
       return ['', body];
     });
+  } else if (element.querySelector('a.service-card-bf')) {
+    // associate link cards (/bright-future-associates/: a.service-card-bf > .service-title +
+    // .excerpt p): one card each, title linked to the card target + excerpt
+    cells = [...element.querySelectorAll('a.service-card-bf')].map((card) => {
+      const t = card.querySelector('.service-title, h1, h2, h3, h4, h5, h6');
+      const body = [];
+      const title = clean(t ? t.textContent : '');
+      if (title) body.push(makeHeading(document, 'h3', title, usableHref(card)));
+      const ex = card.querySelector('.excerpt') || card;
+      const paras = [...ex.querySelectorAll('p')].filter((p) => clean(p.textContent));
+      if (paras.length) paras.forEach((p) => body.push(makePara(document, p.textContent)));
+      else if (card.querySelector('.excerpt') && clean(ex.textContent)) body.push(makePara(document, ex.textContent));
+      return [imageOf(document, card), body];
+    });
   } else if (element.querySelector(':scope > div.service-action-box')) {
     // homepage 'Be in control of your wellness' boxes (div.service-action-box: .img-section a > img |
     // .content-section a.heading > h4 + p): one 2-column card each, image | heading linked to the box target + text

@@ -546,11 +546,11 @@ main > .section.event-list-container:has(.event-list:not(.related-cards) > .even
 }
 
 /* venue / organizer views: 'Events at this venue' heading with a rule, like the tribe header */
-main > .section.event-list-container > .venue-details-wrapper + .default-content-wrapper {
+main > .section.event-list-container > :is(.venue-details-wrapper, .organizer-details-wrapper) + .default-content-wrapper {
   margin-top: 48px;
 }
 
-main > .section.event-list-container > .venue-details-wrapper + .default-content-wrapper :is(h1, h2) {
+main > .section.event-list-container > :is(.venue-details-wrapper, .organizer-details-wrapper) + .default-content-wrapper :is(h1, h2) {
   display: flex;
   align-items: center;
   gap: 24px;
@@ -561,18 +561,18 @@ main > .section.event-list-container > .venue-details-wrapper + .default-content
   line-height: 40px;
 }
 
-main > .section.event-list-container > .venue-details-wrapper + .default-content-wrapper :is(h1, h2)::after {
+main > .section.event-list-container > :is(.venue-details-wrapper, .organizer-details-wrapper) + .default-content-wrapper :is(h1, h2)::after {
   content: '';
   flex: 1;
   border-top: 1px solid rgb(228 228 228);
 }
 
-main > .section.event-list-container > .venue-details-wrapper + .default-content-wrapper p {
+main > .section.event-list-container > :is(.venue-details-wrapper, .organizer-details-wrapper) + .default-content-wrapper p {
   margin: 0 0 16px;
   font-size: 14px;
 }
 
-main > .section.event-list-container > .venue-details-wrapper + .default-content-wrapper p a:any-link {
+main > .section.event-list-container > :is(.venue-details-wrapper, .organizer-details-wrapper) + .default-content-wrapper p a:any-link {
   color: rgb(20 24 39);
   text-decoration: none;
 }

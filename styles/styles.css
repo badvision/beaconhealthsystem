@@ -1543,3 +1543,12 @@ main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-
 main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-feature :is(h1, h2, h3, h4, h5, h6, p, li) {
   color: var(--on-color-text);
 }
+
+/* "Related Information" band title (source div.be-block-header: Lato 28px, blue, 28px below) */
+/* stylelint-disable-next-line no-descending-specificity -- unrelated band rule above */
+main > .section.pale-blue > .default-content-wrapper:has(+ .cards-teaser-wrapper) > p:only-child {
+  margin: 0 0 28px;
+  color: var(--beacon-blue);
+  font-size: 28px;
+  line-height: 26px;
+}

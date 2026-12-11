@@ -33,6 +33,34 @@
   color: var(--link-hover-color);
 }
 
+/* rotating notices (source: one at a time, jQuery fade every 5 s) */
+.alert-banner .alert-banner-message > * {
+  margin: 0;
+}
+
+.alert-banner.alert-banner-rotating .alert-banner-message:not(.active) {
+  display: none;
+}
+
+.alert-banner.alert-banner-rotating .alert-banner-message.active {
+  animation: alert-banner-fade 0.5s ease-in;
+}
+
+@keyframes alert-banner-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-banner.alert-banner-rotating .alert-banner-message:not(.active) {
+    display: block;
+  }
+
+  .alert-banner.alert-banner-rotating .alert-banner-message.active {
+    animation: none;
+  }
+}
+
 .alert-banner.alt .alert-banner-content {
   justify-content: center;
   text-align: center;

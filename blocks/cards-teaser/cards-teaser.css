@@ -196,6 +196,7 @@ main .cards-teaser .cards-teaser-card {
 /* the "Related Information" teasers (pale-blue band) carry a blue outline on the source */
 main .section.pale-blue .cards-teaser .cards-teaser-card {
   border: 2px solid var(--beacon-blue);
+  box-shadow: 0 5px 5px 0 rgb(0 0 0 / 25%);
 }
 
 @media (width >= 900px) {
@@ -224,4 +225,23 @@ main .cards-teaser .cards-teaser-card-body p {
   margin: 0;
   font-size: 16px;
   line-height: 26px;
+}
+
+/* "Related Information" band (source .be-ix-link-block, measured at 1440): black 16px capitalised
+   card titles, 14px descriptions, 24px card padding, soft drop shadow */
+main .section.pale-blue .cards-teaser .cards-teaser-card-body {
+  padding: 24px;
+}
+
+main .section.pale-blue .cards-teaser .cards-teaser-card-body :is(h3, h4, h5) {
+  margin: 0 0 9.6px;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 28px;
+  text-transform: capitalize;
+}
+
+main .section.pale-blue .cards-teaser .cards-teaser-card-body p {
+  font-size: 14px;
+  line-height: normal;
 }

@@ -9,6 +9,7 @@
  *    the whole card is a link, rebuilt on the heading)
  *  - Mayo library slider: .mayo-card (title link + abstract), slick clones skipped
  *  - Condition tiles: .condition-ind-tile (h3 + p)
+ *  - Video story cards: div.blog-three-up > div.blog-card (image | name, subtitle, quote, button)
  *  - Qode latest posts boxes: ul > li (boxes_image + latest_post_title + excerpt)
  *  - Generic slick slides
  *  - WPBakery rows: each leaf column becomes a card; a media column + text column pair
@@ -147,6 +148,37 @@ function telehealthRows(document, element) {
   });
 }
 
+/**
+ * Video story cards (raw-code div.blog-three-up > div.blog-card): image (inside the WP Video Popup
+ * trigger link) + .blog-infobox h4 name / h5 subtitle / quote, optional "Watch ..." button. One card
+ * each; the name links to the video (the popup trigger href, else the button href).
+ */
+function blogCardRows(document, element) {
+  return [...element.querySelectorAll('.blog-card')].filter(notCloned).map((card) => {
+    const btn = card.querySelector('a.button[href]');
+    const trigger = card.querySelector('a.wp-video-popup[href]') || [...card.querySelectorAll('a[href]')].find((a) => a !== btn);
+    const href = (usableHref(trigger) || usableHref(btn) || '').trim();
+    const body = [];
+    const heads = [...card.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+    heads.forEach((h, i) => body.push(makeHeading(document, h.tagName.toLowerCase(), h.textContent, i === 0 ? href : '')));
+    card.querySelectorAll('p').forEach((p) => {
+      if (btn && p.contains(btn)) return; // button paragraph (beacon-buttons) -> CTA below
+      if (clean(p.textContent)) body.push(makePara(document, p.textContent));
+    });
+    if (btn && clean(btn.textContent)) {
+      const p = document.createElement('p');
+      const strong = document.createElement('strong');
+      const a = document.createElement('a');
+      a.href = (usableHref(btn) || href).trim();
+      a.textContent = clean(btn.textContent);
+      strong.append(a);
+      p.append(strong);
+      body.push(p);
+    }
+    return [imageOf(document, card), body];
+  });
+}
+
 function tileRows(document, units) {
   return units.map((unit) => {
     const h = unit.querySelector('h1, h2, h3, h4, h5, h6, .latest_post_title, .story-title');
@@ -234,6 +266,8 @@ export default function parse(element, { document }) {
       box.querySelectorAll('.content-section p').forEach((p) => { if (clean(p.textContent)) body.push(makePara(document, p.textContent)); });
       return [imageOf(document, box.querySelector('.img-section') || box), body];
     });
+  } else if (element.querySelector('.blog-three-up .blog-card, :scope.blog-three-up > .blog-card')) {
+    cells = blogCardRows(document, element);
   } else if (element.querySelector('.telehealth-option')) {
     cells = telehealthRows(document, element);
     name = 'cards-teaser (image-red-light)';

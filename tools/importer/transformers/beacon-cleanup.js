@@ -126,10 +126,27 @@ function beforeCleanup(document, payload) {
   const pageUrl = currentPageUrl(payload, document);
 
   // 1. Replay per-page pageCleanup selectors, in order; only exact single matches.
+  // The catalog's `[class*="popup"]` rule also captured the WP Video Popup *trigger* links
+  // (a.wp-video-popup: image + name + quote story cards in div.blog-three-up, linking to
+  // YouTube) — those are content; only the popup overlay (div.wp-video-popup-wrapper) is chrome.
+  // Triggers with href="#" open the dialog's iframe (data-wp-video-popup-url): keep that video as
+  // the link target before the dialog is removed.
+  safeQueryAll(document, '.wp-video-popup-wrapper iframe[data-wp-video-popup-url]').forEach((ifr) => {
+    const scope = ifr.closest('.wp-video-popup-wrapper').parentElement;
+    const trigger = scope && Array.from(scope.querySelectorAll('a.wp-video-popup'))
+      .find((a) => !a.getAttribute('href') || a.getAttribute('href') === '#');
+    if (!trigger) return;
+    let url = ifr.getAttribute('data-wp-video-popup-url') || '';
+    const yt = url.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/);
+    url = yt ? `https://www.youtube.com/watch?v=${yt[1]}` : url.replace(/([?&])autoplay=1&?/, '$1').replace(/[?&]$/, '');
+    if (url) trigger.setAttribute('href', url);
+  });
+  const isPopupTrigger = (el) => !el.matches('.wp-video-popup-wrapper') && (el.matches('a.wp-video-popup, .blog-card, .blog-three-up')
+    || !!el.closest('.blog-card') || !!el.querySelector('a.wp-video-popup, .blog-card'));
   const selectors = findPageCleanup(template.pageCleanup, pageUrl) || [];
   selectors.forEach((sel) => {
     const matches = safeQueryAll(document, sel);
-    if (matches.length === 1) matches[0].remove();
+    if (matches.length === 1 && !isPopupTrigger(matches[0])) matches[0].remove();
   });
 
   // 1b. Mobile-only duplicate: pages with `.desktop-titles-row` rows (shown >=768px) repeat the

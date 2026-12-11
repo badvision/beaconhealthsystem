@@ -3,14 +3,11 @@
 
 /**
  * alert-banner parser.
- * Source: section.header-notice > ... ul#message-list > li (rotating notices; inactive ones
- * are display:none). One row, one cell per visible notice (text + inline link).
+ * Source: section.header-notice > ... ul#message-list > li (notices rotated every 5 s by a
+ * jQuery fadeIn/fadeOut; the inactive ones are display:none at scrape time). One row per
+ * notice — hidden ones included, so every page keeps all rotating notices whichever one was
+ * showing when it was scraped (the block rotates them again).
  */
-
-function isHidden(el) {
-  const style = (el.getAttribute('style') || '').replace(/\s+/g, '').toLowerCase();
-  return style.includes('display:none') || el.hidden;
-}
 
 function noticeCell(document, li) {
   const p = document.createElement('p');
@@ -29,8 +26,9 @@ export default function parse(element, { document }) {
   const cells = [];
   let inContent = false;
   const items = [...element.querySelectorAll('#message-list > li, ul.header-notification-bar > li')];
-  let visible = items.filter((li) => !isHidden(li) && li.textContent.trim());
-  if (!visible.length) visible = items.filter((li) => li.textContent.trim());
+  // rotating notices: keep every non-empty one, in source order (display:none only reflects
+  // the rotation state at scrape time)
+  const visible = items.filter((li) => li.textContent.trim());
 
   if (visible.length) {
     visible.forEach((li) => cells.push([noticeCell(document, li)]));

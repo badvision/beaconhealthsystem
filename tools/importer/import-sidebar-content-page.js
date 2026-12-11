@@ -1815,7 +1815,8 @@ const PAGE_TEMPLATE = {
     {
       "name": "cards-teaser",
       "instances": [
-        "div.be-related-link-container"
+        "div.be-related-link-container",
+        "div.blog-three-up"
       ],
       "pageInstances": {
         "https://www.beaconhealthsystem.org/20068-2/": [

@@ -79,7 +79,10 @@ export default function parse(element, { document }) {
   });
   if (category) cells.push(['Category', category]);
 
-  const events = view.querySelectorAll('.tribe-events-calendar-list__event, .tribe-events-pro-photo__event, .tribe-events-calendar-list__event-row');
+  // one count per event: list rows (li) when present, else the event articles / photo tiles
+  // (a list row wraps its article, so counting both doubled the page size)
+  const rows = view.querySelectorAll('.tribe-events-calendar-list__event-row');
+  const events = rows.length ? rows : view.querySelectorAll('.tribe-events-calendar-list__event, .tribe-events-pro-photo__event');
   if (events.length) cells.push(['Limit', String(events.length)]);
 
   const subs = [...view.querySelectorAll('.tribe-events-c-subscribe-dropdown__list-item-link[href], .tribe-events-c-ical a[href]')];
@@ -98,5 +101,15 @@ export default function parse(element, { document }) {
   if (!cells.length) cells.push(['Limit', '10']);
 
   const block = WebImporter.Blocks.createBlock(document, { name: 'event-list', cells });
+  // the /events/ archive view carries the page's only h1 (visually hidden 'Events' title):
+  // keep it as default content above the block when nothing else on the page is an h1
+  const title = view.querySelector('.tribe-events-header__content-title h1');
+  const otherH1 = [...document.querySelectorAll('h1')].some((h) => !view.contains(h));
+  if (title && clean(title.textContent) && !otherH1) {
+    const h1 = document.createElement('h1');
+    h1.textContent = clean(title.textContent);
+    view.replaceWith(h1, block);
+    return;
+  }
   view.replaceWith(block);
 }

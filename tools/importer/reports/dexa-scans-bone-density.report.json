@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/dexa-scans-bone-density/",
+  "path": "dexa-scans-bone-density",
+  "timestamp": "2026-12-11T09:39:27.987Z",
+  "title": "Dexa Scans Bone Density at Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "location-cards"
+  ],
+  "importScript": "063d002d8863"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/pain-treatment-options/",
+  "path": "pain-treatment-options",
+  "timestamp": "2026-12-11T09:58:13.609Z",
+  "title": "Pain Treatment Options",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "location-cards"
+  ],
+  "importScript": "063d002d8863"
+}

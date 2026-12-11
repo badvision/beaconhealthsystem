@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/beacon-connected-care/scheduled-visits/",
+  "path": "beacon-connected-care/scheduled-visits",
+  "timestamp": "2026-12-11T09:30:19.859Z",
+  "title": "Beacon Connected Care Scheduled Visits > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "accordion-faq"
+  ],
+  "importScript": "063d002d8863"
+}

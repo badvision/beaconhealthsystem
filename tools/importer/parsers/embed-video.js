@@ -82,7 +82,11 @@ export default function parse(element, { document }) {
   if (after.length) cells.push([after]);
 
   const isBackground = element.matches('.nd-hype-video-section, .section-beacon-blue');
-  const name = isBackground ? 'embed-video (background)' : 'embed-video';
+  // WPBakery service-detail row: video on top, copy (heading, text, CTAs) in a box below
+  const isBoxed = !isBackground && element.matches('.service-detail-row') && after.length && !before.length;
+  let name = 'embed-video';
+  if (isBackground) name = 'embed-video (background)';
+  else if (isBoxed) name = 'embed-video (boxed)';
   const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

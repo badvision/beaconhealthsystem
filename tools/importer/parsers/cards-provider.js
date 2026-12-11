@@ -111,8 +111,28 @@ function cardRow(document, card) {
 }
 
 export default function parse(element, { document }) {
-  const cards = [...element.querySelectorAll('.yext-provider-card')]
-    .filter((c) => !c.classList.contains('slick-cloned') && !c.closest('.slick-cloned'));
+  // Row/cell structure is the same for every source shape: one card per row, first cell the
+  // provider photo (image), second cell the text (heading, description, links), optional third
+  // cell the call-to-action, as blocks/cards-provider README documents (Cards convention + CTA).
+  //
+  // Instances differ in their repeating unit and child count, handled by fallback:
+  //  - slider instance (div.providers-slider / .slick-list, many children): the repeating unit is
+  //    every descendant div.yext-provider-card (slick clones div.slick-cloned skipped);
+  //  - unslidered widget: each div.yext-provider-card (one direct child, div.card-body) is its
+  //    own catalog instance. The first card of its container builds one block from all sibling
+  //    cards and removes the others (their parse call then finds a detached element and stops).
+  // Optional parts (rating, practice, address, CTA) stay conditional inside cardRow().
+  let cards;
+  if (element.classList.contains('yext-provider-card')) {
+    if (!element.isConnected || !element.parentElement) return;
+    cards = [...element.parentElement.children]
+      .filter((c) => c.classList.contains('yext-provider-card'));
+    if (cards[0] !== element) return;
+    cards.slice(1).forEach((c) => c.remove());
+  } else {
+    cards = [...element.querySelectorAll('.yext-provider-card')];
+  }
+  cards = cards.filter((c) => !c.classList.contains('slick-cloned') && !c.closest('.slick-cloned'));
   if (!cards.length) {
     // header strip / empty slider: nothing to convert
     return;

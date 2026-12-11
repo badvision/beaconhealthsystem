@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/for-current-associates/voluntary-benefits/disability/",
+  "path": "for-current-associates/voluntary-benefits/disability",
+  "timestamp": "2026-12-11T09:44:04.425Z",
+  "title": "Disability",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

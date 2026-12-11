@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/sports-medicine/",
+  "path": "sports-medicine",
+  "timestamp": "2026-12-11T10:04:04.163Z",
+  "title": "Sports Medicine > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "accordion-faq",
+    "location-cards",
+    "cards-provider"
+  ],
+  "importScript": "063d002d8863"
+}

@@ -62,6 +62,8 @@ function resolveSections(document, template) {
   sections.forEach((section) => {
     const el = firstMatch(document, section.selector);
     if (!el || seen.has(el)) return;
+    // an empty sidebar column (no nav widget on the page) does not become an empty section
+    if (section.style === 'sidebar' && !el.textContent.trim()) return;
     seen.add(el);
     resolved.push({ section, el, style: styleFor(section, el) });
   });

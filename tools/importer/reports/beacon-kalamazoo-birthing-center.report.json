@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/beacon-kalamazoo-birthing-center/",
+  "path": "beacon-kalamazoo-birthing-center",
+  "timestamp": "2026-12-11T09:30:56.499Z",
+  "title": "Beacon Kalamazoo Birthing Center > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "location-cards"
+  ],
+  "importScript": "063d002d8863"
+}

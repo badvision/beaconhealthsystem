@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/bone-density/",
+  "path": "bone-density",
+  "timestamp": "2026-12-11T09:33:11.435Z",
+  "title": "Bone Density Services at Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "location-cards"
+  ],
+  "importScript": "063d002d8863"
+}

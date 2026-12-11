@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/news/2018/06/01/notice-of-data-privacy-event/",
+  "path": "news/2018/06/01/notice-of-data-privacy-event",
+  "timestamp": "2026-12-11T09:55:10.143Z",
+  "title": "Notice of Data Privacy Event > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "article-list"
+  ],
+  "importScript": "063d002d8863"
+}

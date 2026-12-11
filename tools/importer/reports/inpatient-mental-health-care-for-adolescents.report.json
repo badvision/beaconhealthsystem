@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/inpatient-mental-health-care-for-adolescents/",
+  "path": "inpatient-mental-health-care-for-adolescents",
+  "timestamp": "2026-12-11T09:48:09.489Z",
+  "title": "Inpatient Mental Health Care for Adolescents > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

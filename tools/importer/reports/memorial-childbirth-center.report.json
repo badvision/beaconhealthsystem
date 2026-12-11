@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/memorial-childbirth-center/",
+  "path": "memorial-childbirth-center",
+  "timestamp": "2026-12-11T09:51:16.688Z",
+  "title": "Memorial Childbirth Center",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "location-cards"
+  ],
+  "importScript": "063d002d8863"
+}

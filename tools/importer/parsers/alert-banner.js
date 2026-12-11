@@ -27,12 +27,24 @@ function noticeCell(document, li) {
 
 export default function parse(element, { document }) {
   const cells = [];
+  let inContent = false;
   const items = [...element.querySelectorAll('#message-list > li, ul.header-notification-bar > li')];
   let visible = items.filter((li) => !isHidden(li) && li.textContent.trim());
   if (!visible.length) visible = items.filter((li) => li.textContent.trim());
 
   if (visible.length) {
     visible.forEach((li) => cells.push([noticeCell(document, li)]));
+  } else if (!element.matches('section.header-notice') && !element.querySelector('.left-section')) {
+    // in-content callout (WPBakery row / text column / .becon-section-yellow box; one or more
+    // direct children): keep all of its content (heading, paragraphs, links) in one cell
+    // instead of only the first link
+    const inner = element.querySelector('.becon-section-yellow') || element;
+    const cell = document.createElement('div');
+    const flow = [...inner.querySelectorAll('h1, h2, h3, h4, h5, h6, p, ul, ol, img')]
+      .filter((n) => !n.parentElement.closest('p, ul, ol, h1, h2, h3, h4, h5, h6'));
+    (flow.length ? flow : [...inner.childNodes]).forEach((n) => cell.append(n));
+    if (cell.textContent.trim() || cell.querySelector('img')) cells.push([cell]);
+    inContent = true;
   } else {
     // fallback: any link or text in the left section
     const left = element.querySelector('.left-section') || element;
@@ -46,6 +58,8 @@ export default function parse(element, { document }) {
   }
 
   if (!cells.length) return;
-  const block = WebImporter.Blocks.createBlock(document, { name: 'alert-banner', cells });
+  // in-content callouts are the catalog's orange look (pale callout box), not the site notice strip
+  const name = inContent ? 'alert-banner (orange)' : 'alert-banner';
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

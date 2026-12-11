@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/patients-and-visitors/visiting-hours-policies/",
+  "path": "patients-and-visitors/visiting-hours-policies",
+  "timestamp": "2026-12-11T09:59:59.870Z",
+  "title": "Visiting Hours & Policies > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

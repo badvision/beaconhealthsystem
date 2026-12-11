@@ -33,8 +33,7 @@
   color: var(--link-hover-color);
 }
 
-.alert-banner.alt .alert-banner-content,
-.alert-banner.orange .alert-banner-content {
+.alert-banner.alt .alert-banner-content {
   justify-content: center;
   text-align: center;
 }
@@ -51,5 +50,46 @@
 .alert-banner.red { --alert-banner-bg: var(--alert-banner-red, #b5121b); }
 .alert-banner.cyan { --alert-banner-bg: var(--alert-banner-cyan, #00b5e2); }
 .alert-banner.magenta { --alert-banner-bg: var(--alert-banner-magenta, #a6206a); }
-.alert-banner.orange { --alert-banner-bg: var(--alert-banner-orange, #fdecc8); }
 .alert-banner.purple { --alert-banner-bg: var(--alert-banner-purple, #3c0a6e); }
+
+/* orange: in-content callout box (source WPBakery row .vc_custom_1553650772951 —
+   padding 3% 5%, 15px column-inner inset, row margin 0 -15px past the text column) */
+.alert-banner.orange {
+  --alert-banner-bg: var(--alert-banner-orange, #ffeece);
+
+  /* the wrapper is full-bleed (global alert-banner rule): pull back to 15px outside the text column */
+  margin: 0 max(
+    calc(var(--content-gutter, 30px) - 15px),
+    calc((100% - var(--content-max-width, 1380px)) / 2 - 15px)
+  );
+  padding: 3% 5%;
+}
+
+.alert-banner.orange .alert-banner-content {
+  display: block;
+  padding: 0 15px;
+}
+
+.alert-banner.orange .alert-banner-content :is(p, h1, h2, h3, h4, h5, h6, ul, ol) {
+  margin: 12px 0 0;
+}
+
+.alert-banner.orange.alert-banner-single-line .alert-banner-content {
+  text-align: center;
+}
+
+.alert-banner.orange .alert-banner-content a:any-link {
+  font-weight: inherit;
+  text-decoration: underline;
+}
+
+.alert-banner.orange .alert-banner-content a:hover {
+  color: var(--beacon-orange, #e75301);
+}
+
+@media (width >= 900px) {
+  /* in the sidebar main column the wrapper already carries the 40px column padding */
+  .sidebar-main .alert-banner.orange {
+    margin: 0 -15px;
+  }
+}

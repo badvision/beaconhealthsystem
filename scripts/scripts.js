@@ -10,6 +10,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -143,6 +144,67 @@ function decorateButtons(main) {
 }
 
 /**
+ * Style values of a section, read from its (not yet loaded) section-metadata block.
+ * @param {Element} section The section element
+ * @returns {string[]} class names
+ */
+function sectionStyles(section) {
+  const meta = section.querySelector('div.section-metadata');
+  if (!meta) return [];
+  const row = [...meta.children].find((r) => r.children[0]
+    && toClassName(r.children[0].textContent) === 'style');
+  if (!row || !row.children[1]) return [];
+  return row.children[1].textContent.split(',').map((v) => toClassName(v.trim())).filter(Boolean);
+}
+
+/**
+ * Sidebar layout: a section styled `sidebar` sits in a left column beside the sections that
+ * follow it (the main column), up to the first trailing full-width band (related links:
+ * pale-blue; recent news: light-gray with an article list). Sections stay direct children of
+ * main (section styles keep working); the grid itself is CSS (desktop only, stacked on mobile).
+ * Also marks the sidebar link to the current page.
+ * @param {Element} main The main element
+ */
+function decorateSidebarLayout(main) {
+  const sections = [...main.querySelectorAll(':scope > div.section')];
+  const start = sections.findIndex((s) => sectionStyles(s).includes('sidebar'));
+  if (start < 0) return;
+  const sidebar = sections[start];
+  const isTrailingBand = (s) => {
+    const styles = sectionStyles(s);
+    return styles.includes('pale-blue') || (styles.includes('light-gray') && !!s.querySelector('.article-list'));
+  };
+  let end = start + 1;
+  while (end < sections.length && !isTrailingBand(sections[end])) end += 1;
+  const column = sections.slice(start + 1, end);
+  if (!column.length) return;
+
+  main.classList.add('has-sidebar');
+  sidebar.classList.add('sidebar');
+  // explicit grid rows: the sidebar spans the rows of its main-column sections
+  let row = 1;
+  sections.forEach((s, i) => {
+    if (i === start) {
+      s.style.gridRow = `${row} / span ${column.length}`;
+      return; // the first main-column section shares the sidebar's first row
+    }
+    if (i > start && i < end) s.classList.add('sidebar-main');
+    s.style.gridRow = String(row);
+    row += 1;
+  });
+
+  const here = window.location.pathname.replace(/\/+$/, '').split('/').pop();
+  sidebar.querySelectorAll('a[href]').forEach((a) => {
+    try {
+      const path = new URL(a.href, window.location).pathname.replace(/\/+$/, '');
+      if (here && path.split('/').pop() === here) a.setAttribute('aria-current', 'page');
+    } catch (e) {
+      // ignore invalid links
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +213,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSidebarLayout(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

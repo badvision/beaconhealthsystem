@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/cancer-care-at-beacon-what-to-expect/",
+  "path": "cancer-care-at-beacon-what-to-expect",
+  "timestamp": "2026-12-11T09:35:24.883Z",
+  "title": "Cancer Care at Beacon: What to Expect > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "accordion-faq",
+    "accordion-faq",
+    "accordion-faq",
+    "accordion-faq",
+    "accordion-faq",
+    "accordion-faq"
+  ],
+  "importScript": "063d002d8863"
+}

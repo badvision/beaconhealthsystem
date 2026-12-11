@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/scholarships-and-tuition-reimbursement/",
+  "path": "scholarships-and-tuition-reimbursement",
+  "timestamp": "2026-12-11T10:02:23.529Z",
+  "title": "Scholarships and Tuition Reimbursement",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

@@ -1,34 +1,50 @@
-/* table: structural styles only */
+/* table: values from source computed styles (hospital-chargemaster price table) */
+
+/* the block shrinks to its table (source table is auto width with a 20px margin) and
+   never grows past the column; wider tables scroll horizontally inside .table-scroll */
+.table {
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  margin: 20px;
+  color: #000;
+}
+
 .table .table-scroll {
-  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .table table {
-  width: 100%;
+  width: auto;
   border-collapse: collapse;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
 }
 
 .table th,
 .table td {
-  padding: 0.5em 0.75em;
+  padding: 5px 10px;
   text-align: left;
   vertical-align: top;
-  border: 1px solid #dadada;
+  border: 1px solid #000;
+}
+
+/* header row: brand blue band with heavy white labels */
+.table thead tr {
+  background-color: var(--beacon-blue);
 }
 
 .table th {
-  font-weight: 700;
+  padding: 5px 7px;
+  color: var(--on-color-text);
+  font-weight: 900;
 }
 
-.table th > :first-child,
-.table td > :first-child {
-  margin-top: 0;
-}
-
-.table th > :last-child,
-.table td > :last-child {
-  margin-bottom: 0;
+/* EDS wraps cell text in paragraphs; keep cells as tight as the source's bare text */
+.table th :is(p, ul, ol),
+.table td :is(p, ul, ol) {
+  margin: 0;
 }
 
 /* tables used as multi-column lists (no header row) */

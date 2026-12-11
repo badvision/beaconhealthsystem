@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/orthopedic-care-team/",
+  "path": "orthopedic-care-team",
+  "timestamp": "2026-12-11T09:56:58.395Z",
+  "title": "Orthopedic Care Team",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

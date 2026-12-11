@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/sprains-chronic-pain/",
+  "path": "sprains-chronic-pain",
+  "timestamp": "2026-12-11T10:04:14.783Z",
+  "title": "Sprains & Chronic Pain > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

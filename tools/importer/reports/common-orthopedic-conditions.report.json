@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/common-orthopedic-conditions/",
+  "path": "common-orthopedic-conditions",
+  "timestamp": "2026-12-11T09:37:36.402Z",
+  "title": "Common Orthopedic Conditions > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser",
+    "cards-teaser",
+    "cta-callout"
+  ],
+  "importScript": "063d002d8863"
+}

@@ -163,6 +163,8 @@ function afterCleanup(document) {
     '#yext-search-form',
     '#yext-search-form-mobile',
     '.yxt-Answers-component',
+    // sidebar mobile toggle (display:none on desktop; EDS stacks the sidebar on mobile instead)
+    'a.btnSidebar',
     // skip links / a11y live regions
     'a.skip-link',
     'a[href="#content"].screen-reader-text',
@@ -233,6 +235,11 @@ export default function transform(hookName, element, payload) {
   const document = (payload && payload.document) || (element && element.ownerDocument) || element;
   if (hookName === 'beforeTransform') {
     beforeCleanup(document, payload);
+    // Email obfuscation plugin: <span class="__eae_cssd"> holds the address reversed and the live
+    // site flips it back with CSS (direction: rtl). Write the readable address instead.
+    document.querySelectorAll('span.__eae_cssd').forEach((span) => {
+      span.replaceWith(document.createTextNode(Array.from(span.textContent).reverse().join('')));
+    });
   }
   if (hookName === 'afterTransform') {
     afterCleanup(document);

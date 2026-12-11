@@ -34,6 +34,11 @@ export default function decorate(block) {
     block.classList.add('alert-banner-single-link');
   }
 
+  // a lone sentence (no headings, one paragraph) reads as a centred one-line callout
+  if (content.children.length === 1 && content.firstElementChild.matches('p')) {
+    block.classList.add('alert-banner-single-line');
+  }
+
   block.setAttribute('role', 'region');
   block.setAttribute('aria-label', block.getAttribute('aria-label') || 'Site notice');
   block.replaceChildren(content);

@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/beacon-kalamazoo-volunteers/",
+  "path": "beacon-kalamazoo-volunteers",
+  "timestamp": "2026-12-11T09:31:14.203Z",
+  "title": "Beacon Kalamazoo Volunteers > Beacon Health System",
+  "template": "sidebar-content-page",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "cards-teaser"
+  ],
+  "importScript": "063d002d8863"
+}

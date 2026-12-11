@@ -1,20 +1,195 @@
+/* Footer — mobile-first; source: single column on mobile, 6-column grid on desktop */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: #53555a;
+  color: #fff;
+  font-family: lato, sans-serif;
+  font-size: 16px;
+  line-height: 35px;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer .footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 25.6px 41.6px;
+  box-sizing: border-box;
 }
 
-footer .footer p {
+footer .footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .footer a:hover,
+footer .footer a:focus-visible {
+  color: #e75301;
+}
+
+/* link columns */
+footer .footer .footer-column {
+  display: flex;
+  flex-direction: column;
+}
+
+footer .footer .footer-column h4 {
+  margin: 0;
+  font-family: lato, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+footer .footer .footer-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* brand badge (Mayo Clinic Care Network) */
+footer .footer .footer-badge {
+  display: flex;
+}
+
+footer .footer .footer-badge p,
+footer .footer .footer-logo p {
+  margin: 0;
+  line-height: 0;
+}
+
+footer .footer .footer-badge img {
+  width: 117px;
+  height: auto;
+}
+
+/* brand logo */
+footer .footer .footer-logo p {
+  line-height: 35px;
+}
+
+footer .footer .footer-logo img {
+  display: inline;
+  width: 203px;
+  height: auto;
+  vertical-align: baseline;
+}
+
+/* bottom band: copyright + socials + legal */
+footer .footer .footer-bottom {
+  line-height: 32px;
+}
+
+footer .footer .footer-bottom p {
   margin: 0;
 }
 
+footer .footer .footer-social {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 24px;
+  line-height: 48px;
+}
+
+footer .footer .footer-social a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+footer .footer .footer-social svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* mobile sticky action bar */
+footer .footer .footer-sticky {
+  display: block;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 999;
+  background: #007298;
+  padding: 12px 2% 10px;
+  box-sizing: border-box;
+}
+
+footer .footer .footer-sticky ul {
+  display: flex;
+  flex-flow: row;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer .footer-sticky a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14.4px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+footer .footer .footer-sticky img {
+  width: 21.6px;
+  height: 21.6px;
+  margin-bottom: 4px;
+}
+
+footer .footer .footer-sticky .footer-sticky-primary {
+  border-bottom: 3px solid #e75301;
+}
+
+/* link hover underline (headings change colour only) */
+footer .footer .footer-column li a {
+  display: block;
+}
+
+footer .footer .footer-bottom a:hover,
+footer .footer .footer-bottom a:focus-visible,
+footer .footer .footer-column li a:hover,
+footer .footer .footer-column li a:focus-visible {
+  text-decoration: underline;
+}
+
+body.has-footer-sticky {
+  padding-bottom: 73px;
+}
+
+@media (width >= 600px) {
+  footer .footer .footer-sticky {
+    display: none;
+  }
+
+  body.has-footer-sticky {
+    padding-bottom: 0;
+  }
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer .footer-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  footer .footer .footer-column h4 {
+    margin: 22px 0;
+    font-size: 28.432px;
+    line-height: 40px;
+  }
+
+  footer .footer .footer-badge {
+    margin-top: -26px;
+  }
+
+  footer .footer .footer-badge img {
+    width: 50%;
+    max-width: 106px;
+  }
+
+  footer .footer .footer-bottom {
+    grid-column: span 4;
   }
 }

@@ -1046,6 +1046,88 @@ main > .section.location-nearby .location-cards-card-body p:last-child a:any-lin
 }
 /* stylelint-enable no-descending-specificity */
 
+/* ---- centered-intro-page (centered h1/h2, image | text row, centred CTA + app badges) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+main > .section.centered-intro {
+  padding-top: 3%;
+}
+
+main > .section.centered-intro > .default-content-wrapper:first-child :is(h1, h2) {
+  text-align: center;
+}
+
+main > .section.centered-intro > .default-content-wrapper:first-child h1 {
+  margin: 0 0 15px;
+  line-height: 80px;
+}
+
+main > .section.centered-intro > .default-content-wrapper:first-child h2 {
+  margin: 0 0 7%;
+}
+
+main > .section.centered-intro .columns-media .columns-media-img-col img {
+  border-radius: 0;
+}
+
+/* CTA paragraph and app-badge table are centred like the source call-to-action row */
+main > .section.centered-intro > .default-content-wrapper:not(:first-child) {
+  padding: 30px 0;
+  text-align: center;
+}
+
+main > .section.centered-intro .table {
+  margin: 0 auto;
+}
+
+main > .section.centered-intro .table td {
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+main > .section.centered-intro .table td:empty {
+  display: none;
+}
+
+main > .section.centered-intro .table tr:first-child td {
+  padding-bottom: 20px;
+}
+
+main > .section.centered-intro .table img {
+  width: auto;
+  max-width: 200px;
+  max-height: 77px;
+}
+
+main > .section.centered-intro .table tr + tr td:first-child img {
+  max-height: 52px;
+}
+
+@media (width >= 900px) {
+  main > .section.centered-intro .columns-media {
+    margin: 0 5%;
+  }
+
+  main > .section.centered-intro .columns-media > .columns-media-row {
+    align-items: flex-start;
+  }
+
+  main > .section.centered-intro .columns-media > .columns-media-row > .columns-media-img-col {
+    order: 0;
+  }
+
+  main > .section.centered-intro .columns-media > .columns-media-row > .columns-media-text-col {
+    padding-top: 17px;
+  }
+}
+
+@media (width < 900px) {
+  main > .section.centered-intro > .default-content-wrapper:first-child h1 {
+    line-height: 1.2;
+  }
+}
+/* stylelint-enable no-descending-specificity */
+
 /* ---- split-intro-page (services-page header + Yext associate service cards) ---- */
 /* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
 main > .section.split-intro {

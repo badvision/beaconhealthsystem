@@ -15,3 +15,4 @@ helix-importer-ui
 # Site scope catalog (large screenshots; local planning data)
 catalog/
 migration-work/
+migration-work/navigation-validation/

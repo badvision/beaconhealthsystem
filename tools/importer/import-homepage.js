@@ -148,7 +148,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(1)"
       ],
-      "style": null,
+      "style": "home-hero",
       "blocks": [
         "hero-banner"
       ],
@@ -160,7 +160,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(2)"
       ],
-      "style": null,
+      "style": "home-personalize",
       "blocks": [
         "location-personalize",
         "cards-icon"
@@ -173,7 +173,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(3)"
       ],
-      "style": null,
+      "style": "home-promo",
       "blocks": [],
       "defaultContent": [
         "#wpb-content-root > div:nth-child(3)",
@@ -194,7 +194,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(4)"
       ],
-      "style": null,
+      "style": "home-wellness",
       "blocks": [
         "cards-teaser"
       ],
@@ -206,7 +206,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(5)"
       ],
-      "style": null,
+      "style": "home-providers",
       "blocks": [
         "cards-icon"
       ],
@@ -218,7 +218,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(6)"
       ],
-      "style": null,
+      "style": "home-urgent",
       "blocks": [
         "urgent-care-queue"
       ],
@@ -230,7 +230,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(7)"
       ],
-      "style": null,
+      "style": "home-emergency",
       "blocks": [
         "location-cards"
       ],
@@ -242,7 +242,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(8)"
       ],
-      "style": null,
+      "style": "home-careers",
       "blocks": [
         "columns-media"
       ],
@@ -254,7 +254,7 @@ const PAGE_TEMPLATE = {
       "selector": [
         "#wpb-content-root > div.vc_row:nth-of-type(9)"
       ],
-      "style": null,
+      "style": "home-news",
       "blocks": [
         "article-list"
       ],

@@ -62,15 +62,24 @@ function vcBackground(document, el) {
   return bg ? VC_BG_STYLES[bg[1].toLowerCase()] || null : null;
 }
 
+const COLOUR_STYLES = new Set([...ROW_STYLES.map(([, s]) => s), ...Object.values(VC_BG_STYLES), 'pale-blue', 'light-gray']);
+
+// a row colour wins over the mapped style, but the mapped style's non-colour (layout) tokens are
+// kept after it (home rows: 'light-gray, home-wellness')
+function withLayout(colour, mapped) {
+  const extra = (mapped || '').split(',').map((s) => s.trim()).filter((s) => s && !COLOUR_STYLES.has(s));
+  return [colour, ...extra].join(', ');
+}
+
 function styleFor(section, el) {
   if (el && el.classList) {
     for (let i = 0; i < ROW_STYLES.length; i += 1) {
       const [classes, style] = ROW_STYLES[i];
-      if (classes.some((c) => el.classList.contains(c))) return style;
+      if (classes.some((c) => el.classList.contains(c))) return withLayout(style, section.style);
     }
     if (el.matches && el.matches('.vc_row')) {
       const vc = vcBackground(el.ownerDocument, el);
-      if (vc) return vc;
+      if (vc) return withLayout(vc, section.style);
     }
   }
   return section.style || null;

@@ -1,18 +1,51 @@
+/* Personalize Your Experience card (source .location-overwrite on the home page) */
 .location-personalize {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+  max-width: 944px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  border-radius: 20px;
+  background-color: var(--background-color);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
 }
 
-.location-personalize .location-personalize-intro > :first-child {
-  margin-top: 0;
+.location-personalize .location-personalize-intro h4 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: var(--heading-line-height-m);
+}
+
+.location-personalize .location-personalize-intro p {
+  margin: 12px 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+.location-personalize .location-personalize-intro a:any-link {
+  color: var(--beacon-blue);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.location-personalize .location-personalize-intro a:hover {
+  color: var(--beacon-orange);
 }
 
 .location-personalize .location-personalize-form {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  flex-flow: column wrap;
+  align-items: stretch;
+  gap: 20px;
 }
 
 .location-personalize .location-personalize-label {
@@ -25,21 +58,62 @@
 }
 
 .location-personalize .location-personalize-form input {
-  flex: 1 1 180px;
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
+  height: 56px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid rgb(204 204 204);
+  border-radius: 5px;
+  background-color: var(--background-color);
+  box-shadow: var(--button-shadow);
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
 }
 
-.location-personalize .location-personalize-form button {
+.location-personalize .location-personalize-form input::placeholder {
+  color: rgb(117 117 117);
+  opacity: 1;
+}
+
+.location-personalize .location-personalize-form input[aria-invalid="true"] {
+  border-color: var(--beacon-red);
+}
+
+.location-personalize button.button {
   margin: 0;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--button-radius);
+  background-color: var(--beacon-orange);
+  box-shadow: var(--button-shadow);
+  color: var(--on-color-text);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: var(--body-line-height);
+  text-align: left;
+}
+
+.location-personalize button.button:hover,
+.location-personalize button.button:focus-visible {
+  background-color: var(--beacon-gold);
+  color: var(--on-color-text);
 }
 
 .location-personalize .location-personalize-message {
   flex-basis: 100%;
   margin: 0;
+  font-size: var(--body-font-size-s);
+  line-height: 22px;
 }
 
 .location-personalize .location-personalize-message:empty {
   display: none;
+}
+
+.location-personalize .location-personalize-form:has(input[aria-invalid="true"]) .location-personalize-message {
+  color: var(--beacon-red);
 }
 
 .location-personalize .location-personalize-current {
@@ -51,6 +125,21 @@
 
 .location-personalize .location-personalize-current p {
   margin: 0;
+  font-weight: 700;
+}
+
+.location-personalize .location-personalize-current button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--beacon-blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.location-personalize .location-personalize-current button:hover {
+  color: var(--beacon-orange);
 }
 
 .location-personalize [hidden] {
@@ -60,15 +149,43 @@
 @media (width >= 900px) {
   .location-personalize {
     flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px 40px 36px;
   }
 
   .location-personalize .location-personalize-intro {
-    flex: 1 1 50%;
+    flex: 0 1 449px;
+    min-width: 0;
+  }
+
+  .location-personalize .location-personalize-intro h4 {
+    margin: 22px 0;
   }
 
   .location-personalize .location-personalize-controls {
     flex: 0 1 auto;
+    min-width: 0;
+    margin-top: 60px;
+  }
+
+  .location-personalize .location-personalize-form {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .location-personalize .location-personalize-form input {
+    flex: 0 1 214px;
+    width: 214px;
+  }
+
+  .location-personalize button.button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .location-personalize .location-personalize-current {
+    min-height: 58px;
   }
 }

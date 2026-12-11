@@ -67,7 +67,8 @@ function decorateCard(slide) {
       ? 'urgent-care-queue-actions'
       : 'urgent-care-queue-card-body';
   });
-  slide.querySelectorAll('a[href]').forEach((a) => {
+  // only the actions cell holds pills; the heading link stays a plain title link
+  slide.querySelectorAll('.urgent-care-queue-actions a[href]').forEach((a) => {
     const href = a.getAttribute('href') || '';
     const text = a.textContent.toLowerCase();
     let action = '';
@@ -103,17 +104,68 @@ function setupCarousel(block, slidesList, id) {
   next.setAttribute('aria-controls', id);
   nav.append(prev, next);
 
+  const dots = el('div', 'urgent-care-queue-dots');
+  dots.setAttribute('role', 'group');
+  dots.setAttribute('aria-label', 'Location pages');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scrollToLeft = (left) => slidesList.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+  const maxScroll = () => slidesList.scrollWidth - slidesList.clientWidth;
+
   const go = (dir) => {
-    const { width } = slides[0].getBoundingClientRect();
-    const gap = parseFloat(getComputedStyle(slidesList).columnGap) || 0;
-    const maxLeft = slidesList.scrollWidth - slidesList.clientWidth;
-    let left = slidesList.scrollLeft + dir * (width + gap);
+    const maxLeft = maxScroll();
+    let left = slidesList.scrollLeft + dir * step();
     if (left > maxLeft + 1) left = 0;
     if (left < -1) left = maxLeft;
-    slidesList.scrollTo({ left, behavior: 'smooth' });
+    scrollToLeft(left);
   };
   prev.addEventListener('click', () => go(-1));
   next.addEventListener('click', () => go(1));
+
+  const updateDots = () => {
+    const s = step();
+    const active = s > 0 ? Math.round(slidesList.scrollLeft / s) : 0;
+    [...dots.children].forEach((dot, i) => {
+      if (i === active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+
+  // one dot per scroll position (slides minus visible cards, plus one)
+  const renderDots = () => {
+    const s = step();
+    const maxLeft = maxScroll();
+    const count = s > 0 && maxLeft > 1 ? Math.round(maxLeft / s) + 1 : 1;
+    if (dots.children.length !== count) {
+      dots.replaceChildren(...Array.from({ length: count }, (_, i) => {
+        const dot = el('button', '', String(i + 1));
+        dot.type = 'button';
+        dot.dataset.index = i;
+        dot.setAttribute('aria-controls', id);
+        return dot;
+      }));
+    }
+    dots.hidden = count < 2;
+    nav.hidden = count < 2;
+    updateDots();
+  };
+
+  dots.addEventListener('click', (e) => {
+    const dot = e.target.closest('button[data-index]');
+    if (dot) scrollToLeft(Number(dot.dataset.index) * step());
+  });
+
+  let ticking = false;
+  slidesList.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      updateDots();
+    });
+  }, { passive: true });
+  new ResizeObserver(renderDots).observe(slidesList);
 
   const visibility = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -124,11 +176,10 @@ function setupCarousel(block, slidesList, id) {
         else c.setAttribute('tabindex', '-1');
       });
     });
-    const overflow = slidesList.scrollWidth > slidesList.clientWidth + 1;
-    nav.hidden = !overflow;
   }, { root: slidesList, threshold: [0, 0.5, 1] });
   slides.forEach((s) => visibility.observe(s));
-  block.querySelector('.urgent-care-queue-slides-container').append(nav);
+  block.querySelector('.urgent-care-queue-slides-container').append(nav, dots);
+  renderDots();
 }
 
 export default function decorate(block) {

@@ -1,3 +1,24 @@
+/* urgent-care-queue: values from the source MedPoint slick slider (computed styles + screenshots) */
+.urgent-care-queue {
+  --ucq-icon-clipboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M8 4H4v18h16V4h-4'/%3E%3Cpath d='M8 2h8v4H8z'/%3E%3Cpath d='M12 10v8M8 14h8'/%3E%3C/svg%3E");
+  --ucq-icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+  --ucq-icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='17' rx='2'/%3E%3Cpath d='M3 10h18M8 2v5M16 2v5'/%3E%3Cpath d='M7 14h4v4H7z' fill='black'/%3E%3C/svg%3E");
+  --ucq-icon-mobile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Crect x='6' y='2' width='12' height='20' rx='2'/%3E%3Cpath d='M10 18h4'/%3E%3C/svg%3E");
+  --ucq-icon-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");
+  --ucq-icon-directions: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l10 10-10 10L2 12z'/%3E%3Cpath d='M9 15v-3a1 1 0 0 1 1-1h5M13 9l2 2-2 2'/%3E%3C/svg%3E");
+
+  position: relative;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}
+
+/* room for the dots that hang below the slider, as on the source */
+.urgent-care-queue:has(.urgent-care-queue-dots:not([hidden])) {
+  margin-bottom: 48px;
+}
+
 .urgent-care-queue .urgent-care-queue-slides-container {
   position: relative;
 }
@@ -7,10 +28,10 @@
   gap: 20px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 21px 10px 29px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  scroll-padding-inline: 10px;
   scrollbar-width: none;
 }
 
@@ -18,50 +39,180 @@
   display: none;
 }
 
+/* card */
 .urgent-care-queue .urgent-care-queue-slide {
   flex: 0 0 100%;
   scroll-snap-align: start;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
   box-sizing: border-box;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #e7e7e7;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #000;
 }
 
-.urgent-care-queue .urgent-care-queue-card-body > * {
-  margin: 0 0 8px;
+.urgent-care-queue .urgent-care-queue-card-body {
+  flex: 0 1 60%;
+  min-width: 0;
 }
 
-.urgent-care-queue .urgent-care-queue-card-body ul {
-  list-style: none;
+.urgent-care-queue .urgent-care-queue-card-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 20px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 26px;
+  color: #ce2335;
+}
+
+.urgent-care-queue .urgent-care-queue-card-body p,
+.urgent-care-queue .urgent-care-queue-card-body ul,
+.urgent-care-queue .urgent-care-queue-card-body li {
+  margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+.urgent-care-queue .urgent-care-queue-card-body li {
+  margin-bottom: 5px;
+}
+
+.urgent-care-queue .urgent-care-queue-card-body strong {
+  font-weight: 700;
 }
 
 .urgent-care-queue .urgent-care-queue-wait[hidden] {
   display: none;
 }
 
+.urgent-care-queue .urgent-care-queue-count {
+  text-decoration: underline;
+}
+
+.urgent-care-queue .urgent-care-queue-wait::before,
+.urgent-care-queue .urgent-care-queue-card-body li::before,
+.urgent-care-queue .urgent-care-queue-actions a::before {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  background-color: currentcolor;
+  mask: var(--ucq-icon-clock) center / contain no-repeat;
+}
+
+.urgent-care-queue .urgent-care-queue-wait::before {
+  mask-image: var(--ucq-icon-clipboard);
+}
+
+/* action pills */
 .urgent-care-queue .urgent-care-queue-actions {
+  flex: 1 0 0;
+  min-width: min-content;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  margin-top: 20px;
 }
 
 .urgent-care-queue .urgent-care-queue-actions p {
+  position: relative;
   margin: 0;
-}
-
-.urgent-care-queue .urgent-care-queue-actions a {
-  display: block;
-  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid #cacaca;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #606060;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
   text-align: left;
 }
 
+.urgent-care-queue .urgent-care-queue-actions p:has(> .urgent-care-queue-action-save) {
+  background-color: var(--beacon-orange);
+  color: #fff;
+}
+
+.urgent-care-queue .urgent-care-queue-actions p:has(> .urgent-care-queue-action-video) {
+  background-color: var(--beacon-blue);
+  color: #fff;
+}
+
+.urgent-care-queue .urgent-care-queue-actions a:any-link {
+  margin: 0;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+/* whole pill is the hit area */
+.urgent-care-queue .urgent-care-queue-actions a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.urgent-care-queue .urgent-care-queue-actions a:focus-visible {
+  outline: none;
+}
+
+.urgent-care-queue .urgent-care-queue-actions p:has(> a:focus-visible) {
+  outline: 2px solid var(--beacon-sky);
+  outline-offset: 2px;
+}
+
+.urgent-care-queue .urgent-care-queue-actions a::before {
+  width: 14px;
+  margin-right: 5px;
+  mask-image: none;
+  background-color: transparent;
+}
+
+.urgent-care-queue .urgent-care-queue-actions .urgent-care-queue-action-save::before {
+  mask-image: var(--ucq-icon-calendar);
+  background-color: currentcolor;
+}
+
+.urgent-care-queue .urgent-care-queue-actions .urgent-care-queue-action-video::before {
+  mask-image: var(--ucq-icon-mobile);
+  background-color: currentcolor;
+}
+
+.urgent-care-queue .urgent-care-queue-actions .urgent-care-queue-action-call::before {
+  mask-image: var(--ucq-icon-phone);
+  background-color: currentcolor;
+}
+
+.urgent-care-queue .urgent-care-queue-actions .urgent-care-queue-action-directions::before {
+  mask-image: var(--ucq-icon-directions);
+  background-color: currentcolor;
+}
+
+.urgent-care-queue .urgent-care-queue-card-body :is(h1, h2, h3, h4, h5, h6) a:any-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ce2335;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* arrows (black chevrons over the outer cards) */
 .urgent-care-queue .urgent-care-queue-navigation-buttons {
   position: absolute;
   top: 50%;
-  left: -12px;
-  right: -12px;
+  left: 4px;
+  right: 6px;
   transform: translateY(-50%);
   display: flex;
   justify-content: space-between;
@@ -80,7 +231,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: #000;
   cursor: pointer;
   pointer-events: auto;
 }
@@ -90,16 +241,71 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border: 2px solid currentcolor;
   border-bottom: 0;
   border-left: 0;
-  transform: translate(-50%, -50%) rotate(-135deg);
+  transform: translate(-25%, -50%) rotate(-135deg);
 }
 
 .urgent-care-queue .urgent-care-queue-navigation-buttons button.slide-next::after {
-  transform: translate(-50%, -50%) rotate(45deg);
+  transform: translate(-75%, -50%) rotate(45deg);
+}
+
+/* dots */
+.urgent-care-queue .urgent-care-queue-dots {
+  position: absolute;
+  top: calc(100% + 28px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.urgent-care-queue .urgent-care-queue-dots[hidden] {
+  display: none;
+}
+
+.urgent-care-queue .urgent-care-queue-dots button {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0;
+  line-height: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.urgent-care-queue .urgent-care-queue-dots button::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: currentcolor;
+  opacity: 0.5;
+}
+
+.urgent-care-queue .urgent-care-queue-dots button[aria-current='true']::before {
+  opacity: 1;
+}
+
+.urgent-care-queue .urgent-care-queue-dots button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+}
+
+.urgent-care-queue .urgent-care-queue-navigation-buttons button:focus-visible {
+  outline: 2px solid var(--beacon-sky);
+  outline-offset: -2px;
 }
 
 @media (width >= 600px) {

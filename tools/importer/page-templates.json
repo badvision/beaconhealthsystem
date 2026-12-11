@@ -62674,7 +62674,41 @@
         "https://www.beaconhealthsystem.org/provider-results/"
       ],
       "description": "Externally rendered results page: a feature image header beside a results container filled by a third-party widget",
-      "blocks": []
+      "blocks": [],
+      "sections": [
+        {
+          "id": "hero",
+          "name": "provider directory intro (heading + intro text)",
+          "selector": [
+            "div.Hero.Hero--providers"
+          ],
+          "style": "provider-hero",
+          "blocks": [],
+          "defaultContent": [
+            "#main > div > div.Hero.Hero--providers > div > div.Hero-featureImageContainer",
+            "#main > div > div.Hero.Hero--providers > div > div.Hero-featureContent > h1",
+            "#main > div > div.Hero.Hero--providers > div > div.Hero-featureContent > div",
+            "#main > div > section"
+          ]
+        },
+        {
+          "id": "directory",
+          "name": "state directory (links to the external Yext provider pages)",
+          "selector": [
+            "section.Directory"
+          ],
+          "style": "state-directory",
+          "blocks": [],
+          "defaultContent": [
+            "section.Directory ul.Directory-listLinks"
+          ]
+        }
+      ],
+      "pageCleanup": {
+        "https://www.beaconhealthsystem.org/provider-results/": [
+          "#Header-overlay"
+        ]
+      }
     },
     {
       "name": "centered-intro-page",

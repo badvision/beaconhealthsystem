@@ -163,8 +163,53 @@ function beforeCleanup(document, payload) {
   });
 }
 
+/**
+ * Yext Pages location pages (www URLs that redirect to locations.beaconhealthsystem.org, e.g.
+ * /elkhart-general-emergency-department/): normalise the hero heading and status line before
+ * parsing. h1.Hero-title holds brand + geo spans -> <h1>brand</h1><p>geo</p>; the live
+ * "Open 24 Hours" + timezone status -> one paragraph; bare banner links get a paragraph.
+ * No-op on WordPress pages.
+ */
+function yextPagesLocation(document) {
+  const hero = document.querySelector('.Main-content > .Hero');
+  if (!hero) return;
+  const h1 = hero.querySelector('h1.Hero-title');
+  const brand = h1 && h1.querySelector('.LocationName-brand');
+  const geo = h1 && h1.querySelector('.LocationName-geo');
+  if (h1 && brand && geo) {
+    const nh = document.createElement('h1');
+    nh.textContent = brand.textContent.replace(/\s+/g, ' ').trim();
+    const p = document.createElement('p');
+    p.textContent = geo.textContent.replace(/\s+/g, ' ').trim();
+    h1.replaceWith(nh, p);
+  }
+  const open = hero.querySelector('.Hero-open');
+  if (open) {
+    const status = open.querySelector('.Hours-statusText') || open.querySelector('.c-hours-today');
+    const tz = open.querySelector('.Hero-timezone');
+    const text = [status && status.textContent, tz && tz.textContent]
+      .map((t) => (t || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join(' ');
+    const p = document.createElement('p');
+    p.textContent = text;
+    if (text) open.replaceChildren(p);
+    else open.remove();
+  }
+  document.querySelectorAll('.NotificationBanner > a, .Nearby-linkWrapper > a, .Nearby-linkWrapper > strong').forEach((a) => {
+    if (a.parentElement.tagName === 'P') return;
+    const p = document.createElement('p');
+    a.replaceWith(p);
+    p.append(a);
+  });
+  document.querySelectorAll('svg.Icon, .Button-icon').forEach((i) => i.remove());
+}
+
 function afterCleanup(document) {
   WebImporter.DOMUtils.remove(document, [
+    // Yext Pages chrome: yellow 'Alerts' header bar, mobile duplicate breadcrumbs, skip anchors
+    '.Banner.Banner--yellow',
+    '.Main-breadcrumbs.l-visible-only-xs',
+    'a#skip-nav',
+    'a#first-anchor',
     // site header / nav / mobile menu (migrated as fragment)
     'header:not(.tribe-events-header)',
     '.header-upper',
@@ -252,6 +297,7 @@ export default function transform(hookName, element, payload) {
   const document = (payload && payload.document) || (element && element.ownerDocument) || element;
   if (hookName === 'beforeTransform') {
     beforeCleanup(document, payload);
+    yextPagesLocation(document);
     // Email obfuscation plugin: <span class="__eae_cssd"> holds the address reversed and the live
     // site flips it back with CSS (direction: rtl). Write the readable address instead.
     document.querySelectorAll('span.__eae_cssd').forEach((span) => {

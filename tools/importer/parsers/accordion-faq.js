@@ -95,7 +95,32 @@ export default function parse(element, { document }) {
     element.replaceWith(block);
     return;
   }
-  if (element.querySelector('.yext-question-container')) {
+  if (element.matches('ul.FAQ-list') || element.querySelector('ul.FAQ-list')) {
+    // Yext Pages location FAQ: li.FAQ-listItem > button .FAQ-questionText + .FAQ-answerText
+    // (answer paragraphs plus an optional .FAQ-ctaWrapper button link)
+    name = 'accordion-faq (divided)';
+    const list = element.matches('ul.FAQ-list') ? element : element.querySelector('ul.FAQ-list');
+    [...list.querySelectorAll(':scope > li')].forEach((li) => {
+      const q = li.querySelector('.FAQ-questionText') || li.querySelector('.FAQ-question');
+      const answer = li.querySelector('.FAQ-answerText');
+      if (answer) {
+        answer.querySelectorAll('.sr-only').forEach((s) => s.remove());
+        answer.querySelectorAll('.FAQ-ctaWrapper').forEach((w) => {
+          const p = document.createElement('p');
+          w.querySelectorAll('a[href]').forEach((a) => {
+            const strong = document.createElement('strong');
+            const link = document.createElement('a');
+            link.href = a.getAttribute('href');
+            link.textContent = a.textContent.replace(/\s+/g, ' ').trim();
+            strong.append(link);
+            p.append(strong);
+          });
+          w.replaceWith(p);
+        });
+      }
+      if (q) cells.push([textHeading(document, q.textContent), contentOf(answer)]);
+    });
+  } else if (element.querySelector('.yext-question-container')) {
     [...element.querySelectorAll('.yext-question-container')].forEach((q) => cells.push(yextRow(document, q)));
   } else if (element.matches('.q_accordion_holder') || element.querySelector('.q_accordion_holder')) {
     const holder = element.matches('.q_accordion_holder') ? element : element.querySelector('.q_accordion_holder');

@@ -86,7 +86,68 @@ function cardRow(document, card) {
   return [image, body];
 }
 
+/** Yext Pages address block -> "line1,<br>City, ST 12345" paragraph. */
+function yextAddress(document, scope) {
+  const line1 = scope.querySelector('.Address-line1');
+  const city = scope.querySelector('.Address-city');
+  const region = scope.querySelector('.Address-region');
+  const zip = scope.querySelector('.Address-postalCode');
+  if (!line1 && !city) return null;
+  const p = document.createElement('p');
+  if (line1) {
+    p.append(`${clean(line1.textContent)},`);
+    p.append(document.createElement('br'));
+  }
+  const tail = [region, zip].map((e) => clean(e && e.textContent)).filter(Boolean).join(' ');
+  p.append([clean(city && city.textContent), tail].filter(Boolean).join(', '));
+  return p;
+}
+
+/** Yext Pages nearby teaser (li.Nearby-loc > article.Teaser). */
+function teaserRow(document, card) {
+  const body = [];
+  const titleLink = card.querySelector('.Teaser-title a[href]');
+  const brand = card.querySelector('.LocationName-brand');
+  const geo = card.querySelector('.LocationName-geo');
+  const h = document.createElement('h3');
+  const name = clean((brand || titleLink || card.querySelector('.Teaser-title') || {}).textContent);
+  if (titleLink) h.append(link(document, titleLink.getAttribute('href'), name));
+  else h.textContent = name;
+  if (name) body.push(h);
+  if (geo && clean(geo.textContent)) {
+    const h4 = document.createElement('h4');
+    h4.textContent = clean(geo.textContent);
+    body.push(h4);
+  }
+  const open = card.querySelector('.Teaser-open');
+  if (open && clean(open.textContent)) {
+    const p = document.createElement('p');
+    p.textContent = clean(open.textContent).replace(/\s+-\s+/, ' - ');
+    body.push(p);
+  }
+  const tel = card.querySelector('.Teaser-phone a[href^="tel:"]');
+  const shown = card.querySelector('.Teaser-phone .Phone-number');
+  if (tel) body.push(para(document, link(document, tel.getAttribute('href'), clean((shown || tel).textContent))));
+  const address = yextAddress(document, card);
+  if (address) body.push(address);
+  const cta = card.querySelector('.Teaser-directions[href], .Teaser-directionsWrapper a[href]');
+  if (cta) body.push(para(document, link(document, cta.getAttribute('href'), cta.textContent || 'Get Directions')));
+  return ['', body];
+}
+
 export default function parse(element, { document }) {
+  // Yext Pages location page 'Nearby' list (ul.Nearby-locs > li.Nearby-loc > article.Teaser)
+  const teasers = [...element.querySelectorAll('article.Teaser')];
+  if (teasers.length && !element.querySelector('.card')) {
+    const cells = [
+      ['API Key', ''],
+      ['Experience Key', ''],
+      ['Vertical Key', ''],
+      ...teasers.map((t) => teaserRow(document, t)),
+    ];
+    element.replaceWith(WebImporter.Blocks.createBlock(document, { name: 'location-cards', cells }));
+    return;
+  }
   // right-column widget (#yext-location-cards > div.rc-yext-locations, no slider): the catalog
   // lists each div.card as an instance -> the first one turns the whole list into one block
   if (element.classList.contains('card')) {

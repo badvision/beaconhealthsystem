@@ -7,7 +7,7 @@
  * Runs in beforeTransform, before parsers, so block cells carry the formatting. Wrapping an <a>
  * in <strong> keeps element sibling counts, so catalog :nth-child selectors are unaffected.
  */
-const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.proInspireBtn, a.bluInspireBtn, a.PNKbtn, a.cta-footer, a.provider-card-button';
+const PRIMARY = 'a.button, a.qbutton, a.orangeInputBtn, a.orgInputBtn, a.donateInputBtn, a.proInspireBtn, a.bluInspireBtn, a.PNKbtn, a.cta-footer, a.provider-card-button, a.Button--primary';
 const SECONDARY_CLASSES = ['button-white'];
 
 // eslint-disable-next-line no-unused-vars

@@ -143,7 +143,79 @@ function sidebarOption(cols) {
   return '';
 }
 
+/**
+ * Yext Pages location 'About' band (div.About-container: .About-info title + plain-text
+ * description with blank-line paragraphs + Get Directions CTA | .About-map Mapbox canvas).
+ * The canvas map cannot be copied: the map cell becomes a Google Maps query link for the
+ * location's address, which the block embeds as a lazy map.
+ */
+function yextAbout(element, document) {
+  const info = element.querySelector('.About-info');
+  const text = [];
+  const title = info.querySelector('.About-title, h2, h3');
+  if (title) {
+    const h = document.createElement('h2');
+    h.textContent = clean(title.textContent);
+    text.push(h);
+  }
+  const desc = info.querySelector('.About-desc');
+  if (desc) {
+    if (desc.querySelector('p, ul, ol')) {
+      [...desc.children].forEach((c) => { if (clean(c.textContent)) text.push(c); });
+    } else {
+      desc.textContent.split(/\n\s*\n|\r\n\s*\r\n/).map(clean).filter(Boolean).forEach((t) => {
+        const p = document.createElement('p');
+        p.textContent = t;
+        text.push(p);
+      });
+    }
+  }
+  info.querySelectorAll('.About-ctaWrapper a[href]').forEach((a) => {
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    const link = document.createElement('a');
+    link.href = a.getAttribute('href');
+    link.textContent = clean(a.textContent);
+    strong.append(link);
+    p.append(strong);
+    text.push(p);
+  });
+  const row = [text];
+  const map = element.querySelector('.About-map');
+  if (map) {
+    const doc = element.ownerDocument;
+    const street = doc.querySelector('.Hero .Address-line1, .Address-line1');
+    const city = doc.querySelector('.Hero .Address-city, .Address-city');
+    const region = doc.querySelector('.Hero .Address-region, .Address-region');
+    const zip = doc.querySelector('.Hero .Address-postalCode, .Address-postalCode');
+    const parts = [street, city].map((e) => clean(e && e.textContent)).filter(Boolean);
+    const tail = [region, zip].map((e) => clean(e && e.textContent)).filter(Boolean).join(' ');
+    if (tail) parts.push(tail);
+    let q = parts.join(', ');
+    if (!q) {
+      const lat = map.querySelector('[itemprop="latitude"]');
+      const lng = map.querySelector('[itemprop="longitude"]');
+      if (lat && lng) q = `${lat.getAttribute('content')},${lng.getAttribute('content')}`;
+    }
+    if (q) {
+      const p = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = `https://maps.google.com/maps?q=${encodeURIComponent(q)}`;
+      a.textContent = `Map: ${q}`;
+      p.append(a);
+      row.push([p]);
+    }
+  }
+  return row;
+}
+
 export default function parse(element, { document }) {
+  if (element.querySelector('.About-info')) {
+    const row = yextAbout(element, document);
+    const block = WebImporter.Blocks.createBlock(document, { name: 'columns-media (image)', cells: [row] });
+    element.replaceWith(block);
+    return;
+  }
   // Leaf columns become cells. A column that wraps an inner row but also holds its own content
   // (e.g. an intro line above a two-list inner row) stays one cell, so that content is kept.
   const all = [...element.querySelectorAll('.wpb_column')];

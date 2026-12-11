@@ -60,11 +60,34 @@ function decorateVideoLink(link) {
  * Classifies one cell as media, collage or text.
  * @param {Element} cell Column cell
  */
+function decorateMapLink(link) {
+  let url;
+  try {
+    url = new URL(link.href, window.location.href);
+  } catch (e) {
+    return;
+  }
+  const q = url.searchParams.get('q');
+  if (!q) return;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'columns-media-video columns-media-map';
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+  iframe.title = `Map: ${q}`;
+  iframe.loading = 'lazy';
+  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+  wrapper.append(iframe);
+  (link.closest('p') || link).replaceWith(wrapper);
+}
+
 function decorateCell(cell) {
   cell.querySelectorAll('a[href]').forEach((a) => {
     const p = a.closest('p');
     const alone = p && p.textContent.trim() === a.textContent.trim() && p.querySelectorAll('a').length === 1;
     if (alone && (/\.mp4$/i.test(a.href) || /youtu\.?be|vimeo\.com/i.test(a.href))) decorateVideoLink(a);
+    // a cell holding only a Google Maps query link (maps.google.com/maps?q=...) -> lazy map embed
+    else if (alone && cell.textContent.trim() === a.textContent.trim()
+      && /^https?:\/\/(maps\.google\.[a-z.]+\/maps|www\.google\.[a-z.]+\/maps)\b/i.test(a.href)) decorateMapLink(a);
   });
 
   const pictures = cell.querySelectorAll('picture');

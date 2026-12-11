@@ -74,6 +74,13 @@ async function fetchFragment() {
   const html = await resp.text();
   const tpl = document.createElement('template');
   tpl.innerHTML = html;
+  // relative image paths in the fragment are relative to the fragment's folder, not the page
+  const base = resp.url.replace(/[^/]*$/, '');
+  tpl.content.querySelectorAll('img[src], source[srcset]').forEach((el) => {
+    const attr = el.tagName === 'IMG' ? 'src' : 'srcset';
+    const value = el.getAttribute(attr);
+    if (!/^(https?:|\/|data:)/.test(value)) el.setAttribute(attr, new URL(value, base).href);
+  });
   return tpl.content;
 }
 

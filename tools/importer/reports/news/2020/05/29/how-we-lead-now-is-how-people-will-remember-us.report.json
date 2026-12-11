@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/news/2020/05/29/how-we-lead-now-is-how-people-will-remember-us/",
+  "path": "news/2020/05/29/how-we-lead-now-is-how-people-will-remember-us",
+  "timestamp": "2026-12-11T11:44:40.051Z",
+  "title": "\"How we lead now is how people will remember us\" > Beacon Health System",
+  "template": "news-article",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "article-list",
+    "cards-teaser",
+    "article-header"
+  ],
+  "importScript": "33e97562aeeb"
+}

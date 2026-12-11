@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/news/2014/06/18/memorial-turns-up-the-power/",
+  "path": "news/2014/06/18/memorial-turns-up-the-power",
+  "timestamp": "2026-12-11T11:42:47.944Z",
+  "title": "Memorial Turns up the Power > Beacon Health System",
+  "template": "news-article",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "article-list",
+    "cards-teaser",
+    "table",
+    "table",
+    "article-header"
+  ],
+  "importScript": "33e97562aeeb"
+}

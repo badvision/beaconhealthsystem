@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "url": "https://www.beaconhealthsystem.org/news/2021/12/29/patients-inspire-beacon-team-throughout-2021/",
+  "path": "news/2021/12/29/patients-inspire-beacon-team-throughout-2021",
+  "timestamp": "2026-12-11T11:44:13.582Z",
+  "title": "Patients inspire Beacon team throughout 2021 > Beacon Health System",
+  "template": "news-article",
+  "blocks": [
+    "alert-banner",
+    "breadcrumbs",
+    "article-list",
+    "cards-teaser",
+    "columns-media",
+    "article-header"
+  ],
+  "importScript": "33e97562aeeb"
+}

@@ -85,5 +85,16 @@ export default function parse(element, { document }) {
   if (cells.every((r) => r[1] === '')) cells.forEach((r) => r.pop());
   const name = element.matches('.qode-advanced-image-gallery') ? 'photo-gallery (alt)' : 'photo-gallery';
   const block = WebImporter.Blocks.createBlock(document, { name, cells });
+  // Body text inside the claimed wrapper but outside the gallery itself (WordPress sometimes nests
+  // a [gallery] in a caption <dl> followed by the next paragraph) stays as default content after
+  // the block. Instances vary (bare div.gallery, wrapper div > dl > dd > gallery + p, WPBakery
+  // wpb_gallery), so this only moves what is there.
+  const galleryRoots = [...element.querySelectorAll('.gallery, .qode-advanced-image-gallery, .wpb_gallery')];
+  const inGallery = (n) => items.some((it) => it !== n && it.contains && it.contains(n))
+    || galleryRoots.some((g) => g.contains(n));
+  const leftovers = [...element.querySelectorAll('p, h2, h3, h4, h5, h6, ul, ol, blockquote, table')]
+    .filter((n) => !items.includes(n) && !inGallery(n) && (clean(n.textContent) || n.querySelector('img')))
+    .filter((n, i, all) => !all.some((o) => o !== n && o.contains(n)));
   element.replaceWith(block);
+  block.after(...leftovers);
 }

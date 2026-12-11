@@ -33,4 +33,19 @@ export default function transform(hookName, element, payload) {
       para.append(wrap);
     }
   });
+  // a paragraph holding only several wrapped button links (home careers row: Apply Now + Learn
+  // about our Great Workplace) is split into one paragraph per button
+  root.querySelectorAll('p').forEach((p) => {
+    if (p.closest('header, footer, nav')) return;
+    const kids = [...p.children];
+    if (kids.length < 2 || !kids.every((k) => /^(STRONG|EM)$/.test(k.tagName) && k.children.length === 1 && k.firstElementChild.tagName === 'A')) return;
+    const loose = [...p.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (loose) return;
+    kids.forEach((k) => {
+      const para = doc.createElement('p');
+      para.append(k);
+      p.before(para);
+    });
+    p.remove();
+  });
 }

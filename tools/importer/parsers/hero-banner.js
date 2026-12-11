@@ -45,8 +45,11 @@ export default function parse(element, { document }) {
   if (background) {
     const asset = (u) => (u || '').replace(/^(https?:)?\/\/[^/]+/, '').replace(/[?#].*$/, '').replace(/\/[^/]*$/, '');
     // only CDN assets addressed as /p/<id>/<size> (Yext); WordPress upload folders hold many images
-    const twin = /\/p\/[^/]+$/.test(asset(bgSrc))
-      && [...element.querySelectorAll('img[src]')].find((i) => asset(i.getAttribute('src')) === asset(bgSrc));
+    const file = (u) => (u || '').replace(/^(https?:)?\/\/[^/]+/, '').replace(/[?#].*$/, '');
+    // exact same file as <img> (home hero: img.hero-mobile-image = desktop CSS background)
+    const twin = [...element.querySelectorAll('img[src]')].find((i) => file(i.getAttribute('src')) === file(bgSrc))
+      || (/\/p\/[^/]+$/.test(asset(bgSrc))
+      && [...element.querySelectorAll('img[src]')].find((i) => asset(i.getAttribute('src')) === asset(bgSrc)));
     if (twin) {
       bgImgEl = twin;
       background = makeImg(document, twin.getAttribute('src'), twin.getAttribute('alt'));

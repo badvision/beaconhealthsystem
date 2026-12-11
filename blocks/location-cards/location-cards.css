@@ -104,13 +104,14 @@
   display: block;
 }
 
+/* arrows sit outside the cards, but never past the viewport edge (100% = block width) */
 @media (width >= 900px) {
   .location-cards .location-cards-prev {
-    left: -48px;
+    left: calc(-1 * min(48px, (100vw - 100%) / 2 - 8px));
   }
 
   .location-cards .location-cards-next {
-    right: -48px;
+    right: calc(-1 * min(48px, (100vw - 100%) / 2 - 8px));
   }
 }
 

@@ -42,9 +42,11 @@ function mediaSource(element) {
 }
 
 export default function parse(element, { document }) {
-  const media = mediaSource(element);
+  // Facebook video plugin: the post URL is on div.fb-video[data-href], the iframe holds the plugin URL
+  const fb = element.matches('.fb-video[data-href]') ? element : element.querySelector('.fb-video[data-href]');
+  const media = mediaSource(element) || fb;
   if (!media) return;
-  const mediaWrap = media.closest('.wpb_video_widget, .wpb_raw_code, .wpb_raw_html') || media;
+  const mediaWrap = media.closest('.wpb_video_widget, .wpb_raw_code, .wpb_raw_html, .fb-video') || media;
 
   const before = [];
   const after = [];
@@ -68,7 +70,7 @@ export default function parse(element, { document }) {
     img.alt = posterSrc.getAttribute('alt') || '';
     mediaCell.push(img);
   }
-  const href = normalizeVideoUrl(media.getAttribute('src'));
+  const href = fb ? fb.getAttribute('data-href') : normalizeVideoUrl(media.getAttribute('src'));
   const p = document.createElement('p');
   const a = document.createElement('a');
   a.href = href;

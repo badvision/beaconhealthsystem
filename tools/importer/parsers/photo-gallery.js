@@ -66,7 +66,8 @@ export default function parse(element, { document }) {
         }
         const link = item.querySelector('a[href]');
         const href = link && link.getAttribute('href');
-        if (href && !href.startsWith('#') && !isImageFile(href) && !/^javascript:/i.test(href)) {
+        // WordPress gallery items link to attachment pages, which are not migrated
+        if (href && !href.startsWith('#') && !isImageFile(href) && !/^javascript:/i.test(href) && !/\/attachment\//.test(href)) {
           const p = document.createElement('p');
           const a = document.createElement('a');
           a.href = href;

@@ -31,9 +31,36 @@ function makeImg(document, src, alt) {
   return img;
 }
 
-export default function parse(element, { document }) {
+/** background-image url of a page <style> rule for one of the selectors (raw-HTML heroes). */
+function styleSheetBg(document, selectors) {
+  for (const st of document.querySelectorAll('style')) {
+    const css = st.textContent || '';
+    for (const sel of selectors) {
+      const esc = sel.replace(/[.#]/g, (c) => `\\${c}`);
+      const re = new RegExp(`(?:^|[}\\s,])${esc}\\s*\\{([^}]*)\\}`, 'g');
+      let m;
+      while ((m = re.exec(css))) {
+        const u = m[1].match(/background(?:-image)?\s*:[^;]*url\(\s*["']?([^"')]+)["']?\s*\)/i);
+        if (u) return u[1];
+      }
+    }
+  }
+  return '';
+}
+
+export default function parse(el, { document }) {
+  // raw-HTML 'about' hero (/about-us/, /administrative-fellowship-program/): the catalog claims the
+  // empty image div (div#about-hdr.hero-img, picture set by a page <style> rule); the hero is the
+  // whole div.hero-section (image + .about-hdr-toparea eyebrow h3 / h2)
+  let element = el;
+  let sheetBg = '';
+  if (element.matches('#about-hdr, .hero-img') && element.closest('.hero-section')) {
+    const img = element;
+    element = element.closest('.hero-section');
+    if (!bgUrl(img)) sheetBg = styleSheetBg(document, img.id ? [`#${img.id}`, '.hero-img'] : ['.hero-img']);
+  }
   // 1. background
-  let bgSrc = bgUrl(element);
+  let bgSrc = bgUrl(element) || sheetBg;
   if (!bgSrc) {
     const withBg = [...element.querySelectorAll('[style*="background"]')].find((e) => bgUrl(e));
     if (withBg) bgSrc = bgUrl(withBg);

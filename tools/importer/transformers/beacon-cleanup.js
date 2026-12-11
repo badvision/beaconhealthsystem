@@ -335,6 +335,10 @@ export default function transform(hookName, element, payload) {
   if (hookName === 'beforeTransform') {
     beforeCleanup(document, payload);
     yextPagesLocation(document);
+    // Health library section hubs (/library/<section>/, /es/libreria/<seccion>/): the A-Z item
+    // list (div.beacon-index > .library-card title + teaser) is licensed Mayo Clinic (MFMER)
+    // content and is not copied; the library-index parser builds the hub shell from the h1.
+    document.querySelectorAll('.mayo-inner-page .library-main .beacon-index').forEach((el) => el.remove());
     // Email obfuscation plugin: <span class="__eae_cssd"> holds the address reversed and the live
     // site flips it back with CSS (direction: rtl). Write the readable address instead.
     document.querySelectorAll('span.__eae_cssd').forEach((span) => {

@@ -110,7 +110,10 @@ function firstParagraph(article) {
 }
 
 function collect(document, url) {
-  const article = document.querySelector('article.post');
+  // single posts only: a post listing (/news-archive/ masonry blog_holder) also holds article.post
+  // teasers with .entry_title, which must not turn the listing page into a post
+  const article = [...document.querySelectorAll('article.post')]
+    .find((a) => !a.closest('.blog_holder') || a.closest('.blog_single'));
   const title = article && article.querySelector('.entry_title, .entry-title');
   if (!title) return null;
   const info = article.querySelector('.post_info, .post-info');

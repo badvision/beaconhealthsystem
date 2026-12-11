@@ -87,6 +87,9 @@ function collect(document) {
       .map((o) => decodeEntities(document, (o && o.name) || '')).map(clean).filter(Boolean),
     city: clean(address.addressLocality),
     categories: [...new Set(categories)],
+    // event series title (the 'Event Series:' marker / Series meta link) for the /series/ views'
+    // event-list pre-filter (index column 'series')
+    series: clean((document.querySelector('.tec_series_marker__title, .tribe-events-series-relationship-single-marker__title, .tec-events-pro-series-meta-detail--link a') || {}).textContent),
   };
 }
 
@@ -117,6 +120,7 @@ function afterMetadata(main, document, ev, templateName) {
   if (ev.venue) out.Venue = ev.venue;
   if (ev.organizers && ev.organizers.length) out.Organizer = ev.organizers.join(', ');
   if (ev.city) out.City = ev.city;
+  if (ev.series) out.Series = ev.series;
   if (ev.categories.length) out.Category = ev.categories.join(', ');
   if (templateName) out.Template = templateName;
 

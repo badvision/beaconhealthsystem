@@ -102,6 +102,17 @@ export default function parse(element, { document }) {
     if (organizer) cells.push(['Organizer', organizer]);
   }
 
+  // event series view (/series/<slug>/, The Events Calendar Pro summary list inside the series
+  // post): pre-filter on the series title (the post's h1.entry_title), index column 'series'.
+  // Any catalog piece of the view (whole view div, events bar, top bar, subscribe dropdown,
+  // paging nav: 1 or 4 direct children) resolves to the same outer view above.
+  if (view.matches('.tribe-events-view--summary') && view.closest('.tribe_event_series, [class*="tribe_event_series"]')) {
+    const post = view.closest('article') || document;
+    const seriesTitle = post.querySelector('h1.entry_title, h1.entry-title, h1');
+    const series = clean(seriesTitle && seriesTitle.textContent);
+    if (series) cells.push(['Series', series]);
+  }
+
   // one count per event: list rows (li) when present, else the event articles / photo tiles
   // (a list row wraps its article, so counting both doubled the page size)
   const rows = view.querySelectorAll('.tribe-events-calendar-list__event-row');

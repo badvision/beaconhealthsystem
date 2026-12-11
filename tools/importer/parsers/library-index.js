@@ -13,7 +13,77 @@ function clean(t) {
   return (t || '').replace(/\s+/g, ' ').trim();
 }
 
-export default function parse(element, { document }) {
+// Health library section hubs (/library/<section>/, /es/libreria/<seccion>/). Labels are the
+// hubs' own h1s; the terms-of-use page is the migrated /library/terms-of-use/ (no Spanish copy).
+const HUBS = {
+  en: {
+    sections: [
+      ['/library/symptoms/', 'Symptoms'],
+      ['/library/diseases-and-conditions/', 'Diseases & Conditions'],
+      ['/library/tests-and-procedures/', 'Tests & Procedures'],
+      ['/library/first-aid/', 'First Aid'],
+      ['/library/faqs/', 'Frequently Asked Questions'],
+      ['/library/recipes/', 'Recipes'],
+      ['/library/articles/', 'Articles'],
+    ],
+    terms: ['/library/terms-of-use/', 'Terms of use for licensed content'],
+  },
+  es: {
+    sections: [
+      ['/es/libreria/sintomas/', 'Síntomas'],
+      ['/es/libreria/enfermedades-y-condiciones/', 'Enfermedades y Condiciones'],
+      ['/es/libreria/pruebas-y-procedimientos/', 'Pruebas y Procedimientos'],
+      ['/es/libreria/primeros-auxilios/', 'Primeros Auxilios'],
+      ['/es/libreria/preguntas-frecuentes/', 'Preguntas Frecuentes'],
+      ['/es/libreria/recetas/', 'Recetas'],
+      ['/es/libreria/articulos/', 'Articulos'],
+    ],
+    terms: ['/library/terms-of-use/', 'Condiciones para el uso de contenido bajo licencia'],
+  },
+};
+
+function linkP(document, href, text) {
+  const p = document.createElement('p');
+  const a = document.createElement('a');
+  a.href = href;
+  a.textContent = text;
+  p.append(a);
+  return p;
+}
+
+/**
+ * Section hub (A-Z index of licensed Mayo Clinic items: div.beacon-index-filter-row letters +
+ * div.beacon-index groups of .library-card title/teaser). Only the page shell is migrated: the
+ * hub's h1, links to the other library sections and the terms-of-use link. The Mayo item list
+ * (titles + teasers) is licensed content and is not copied (beacon-cleanup already dropped it);
+ * the 'Browse by First Letter' letters only jump into that list, so they are dropped too.
+ */
+function parseHub(main, { document, url }) {
+  let path = '';
+  try { path = new URL(url).pathname; } catch (e) { /* keep */ }
+  const lang = /^\/es\//.test(path) ? 'es' : 'en';
+  const hub = HUBS[lang];
+  const cells = [];
+  const h1 = main.querySelector('h1');
+  if (h1 && clean(h1.textContent)) {
+    const h = document.createElement('h1');
+    h.textContent = clean(h1.textContent);
+    cells.push([h]);
+  }
+  const here = path.replace(/\/?$/, '/');
+  const nav = hub.sections.filter(([href]) => href !== here).map(([href, text]) => linkP(document, href, text));
+  if (nav.length) cells.push([nav]);
+  cells.push([linkP(document, hub.terms[0], hub.terms[1])]);
+  main.replaceWith(WebImporter.Blocks.createBlock(document, { name: 'library-index', cells }));
+}
+
+export default function parse(element, { document, url, params }) {
+  // section hub: the catalog claims the letter list inside .library-main, or .library-main itself
+  const hubMain = element.closest('.library-main') || element.querySelector('.library-main');
+  if (hubMain && hubMain.querySelector('.beacon-index-filter-row, .beacon-index')) {
+    parseHub(hubMain, { document, url: (params && params.originalURL) || url });
+    return;
+  }
   const cells = [];
 
   // intro: heading + paragraphs that precede the category grid, outside Mayo widgets

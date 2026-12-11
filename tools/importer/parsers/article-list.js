@@ -120,6 +120,14 @@ function sidebarContent(document, element) {
 }
 
 export default function parse(element, { document }) {
+  // numbered paging under a Qode blog listing (/news-archive/: div.pagination after
+  // div.blog_holder) is rendered by the article-list block itself (Pagination on): the catalog
+  // piece is absorbed, whichever of the two is parsed first
+  if (element.matches('.pagination') && !element.querySelector(POST_LIST)) {
+    const sib = element.parentElement && element.parentElement.querySelector(':scope > .blog_holder');
+    if (sib || element.closest('.blog_holder')) element.remove();
+    return;
+  }
   let list = element.matches(POST_LIST) ? element : element.querySelector(POST_LIST);
   if (!list) {
     // not a post listing (catalog mis-match): leave as default content
@@ -128,7 +136,13 @@ export default function parse(element, { document }) {
 
   const isLanding = !!element.querySelector('.latest_post_two_holder')
     && !!element.querySelector('.news-right-column-widget, .vc_col-sm-2\\/5');
-  const name = isLanding ? 'article-list (featured-sidebar)' : 'article-list';
+  // Qode masonry blog with the date badge on the image + excerpt (/news-archive/)
+  const dateBadge = !isLanding && !!(element.matches('.blog_masonry_date_in_image') || element.querySelector('.blog_masonry_date_in_image'));
+  let name = 'article-list';
+  if (isLanding) name = 'article-list (featured-sidebar)';
+  else if (dateBadge) name = 'article-list (date-badge-excerpt)';
+  const paging = [...(element.parentElement ? element.parentElement.querySelectorAll(':scope > .pagination') : []),
+    ...element.querySelectorAll('.pagination')];
 
   // gather all post lists in the element (news landing has two holders)
   const lists = element.matches(POST_LIST) ? [element] : [...element.querySelectorAll(POST_LIST)]
@@ -159,8 +173,10 @@ export default function parse(element, { document }) {
   } else {
     const count = allPaths.length || allItems.length;
     if (count) cells.push(row(document, 'Page Size', String(count)));
-    cells.push(row(document, 'Pagination', 'off'));
+    if (dateBadge) cells.push(row(document, 'Excerpt', 'yes'));
+    if (!paging.length) cells.push(row(document, 'Pagination', 'off'));
   }
+  paging.forEach((pg) => pg.remove());
 
   const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);

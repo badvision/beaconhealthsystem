@@ -62403,7 +62403,93 @@
         "https://www.beaconhealthsystem.org/events/"
       ],
       "description": "Events listing with a vertical filter sidebar on the left and a paginated event list on the right",
-      "blocks": []
+      "blocks": [
+        {
+          "name": "alert-banner",
+          "instances": [
+            "section.header-notice"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/events/": [
+              "body > div.wrapper > div > section"
+            ]
+          }
+        },
+        {
+          "name": "event-list",
+          "instances": [
+            "div.tribe-events-view--list > section.tribe-events-l-container > header",
+            "div.tribe-events-view .tribe-filter-bar",
+            "div.tribe-events-view .tribe-events-c-subscribe-dropdown__container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/events/": [
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.alignwide.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-header__events-bar.tribe-events-c-events-bar.tribe-events-c-events-bar--border",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.alignwide.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > header > div.tribe-events-c-top-bar.tribe-events-header__top-bar",
+              "#tribe-filter-bar--46c34fb4-4354-4518-8027-f1808cc29e6f",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.alignwide.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > nav",
+              "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.alignwide.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > div.tribe-events-c-subscribe-dropdown__container"
+            ]
+          }
+        },
+        {
+          "name": "cards-teaser",
+          "instances": [
+            "div.be-related-link-container"
+          ],
+          "pageInstances": {
+            "https://www.beaconhealthsystem.org/events/": [
+              "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
+            ]
+          }
+        }
+      ],
+      "sections": [
+        {
+          "id": "notice",
+          "name": "notice",
+          "selector": [
+            "section.header-notice"
+          ],
+          "style": null,
+          "blocks": [
+            "alert-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "events",
+          "name": "events calendar (list view, filter bar, paging, subscribe)",
+          "selector": [
+            "div.tribe-events-view"
+          ],
+          "style": null,
+          "blocks": [
+            "event-list"
+          ],
+          "defaultContent": [
+            "body > div.wrapper > div > div > div > div.tribe-common.tribe-events.tribe-events-view.tribe-events-view--list.tribe-events--has-filter-bar.tribe-events--filter-bar-vertical.alignwide.tribe-common--breakpoint-xsmall.tribe-common--breakpoint-medium.tribe-common--breakpoint-full > section > ul",
+            "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-block-header"
+          ]
+        },
+        {
+          "id": "related-links",
+          "name": "related links",
+          "selector": [
+            "div.be-ix-link-block"
+          ],
+          "style": "pale-blue",
+          "blocks": [
+            "cards-teaser"
+          ],
+          "defaultContent": []
+        }
+      ],
+      "pageCleanup": {
+        "https://www.beaconhealthsystem.org/events/": [
+          "div.geo-modal"
+        ]
+      }
     },
     {
       "name": "split-intro-page",

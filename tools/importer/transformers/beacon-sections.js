@@ -21,8 +21,8 @@ const FIRST = 'data-excat-section-first';
 
 // WPBakery row colour class -> section style (first match wins)
 const ROW_STYLES = [
-  [['section-beacon-blue', 'hero-nd-blue'], 'blue'],
-  [['section-beacon-purple'], 'purple'],
+  [['section-beacon-blue', 'hero-nd-blue', 'new-design-section-blue'], 'blue'],
+  [['section-beacon-purple', 'section-beacon-purple-new'], 'purple'],
   [['section-beacon-berry'], 'berry'],
   [['section-beacon-orange'], 'orange'],
   [['section-beacon-light-gray', 'light-gray-section'], 'light-gray'],
@@ -44,14 +44,52 @@ function firstMatch(document, selectors) {
   return null;
 }
 
+// WPBakery design-options background (vc_custom_* rule in the page's inline <style>) -> style
+const VC_BG_STYLES = {
+  '#007298': 'blue',
+  '#870e54': 'purple',
+  '#c21d4a': 'berry',
+  '#e75301': 'orange',
+  '#cf333a': 'red',
+};
+
+function vcBackground(document, el) {
+  const cls = el && el.classList && [...el.classList].find((c) => /^vc_custom_\d+$/.test(c));
+  if (!cls) return null;
+  const css = [...document.querySelectorAll('style')].map((st) => st.textContent || '').join('\n');
+  const rule = css.match(new RegExp(`\\.${cls}\\s*\\{([^}]*)\\}`));
+  const bg = rule && rule[1].match(/(?:^|;)\s*background-color\s*:\s*(#[0-9a-f]{3,6})/i);
+  return bg ? VC_BG_STYLES[bg[1].toLowerCase()] || null : null;
+}
+
 function styleFor(section, el) {
   if (el && el.classList) {
     for (let i = 0; i < ROW_STYLES.length; i += 1) {
       const [classes, style] = ROW_STYLES[i];
       if (classes.some((c) => el.classList.contains(c))) return style;
     }
+    if (el.matches && el.matches('.vc_row')) {
+      const vc = vcBackground(el.ownerDocument, el);
+      if (vc) return vc;
+    }
   }
   return section.style || null;
+}
+
+/**
+ * Dark heading box inside a plain first row (scholarships: only the h1 text column carries a
+ * coloured vc_custom background): that text column becomes its own styled section ahead of the
+ * rest of the row.
+ */
+function headingBox(document, resolved) {
+  const first = resolved.find((r) => r.el.matches && r.el.matches('#wpb-content-root > .vc_row'));
+  if (!first || first.style) return null;
+  const col = first.el.querySelector('.wpb_text_column[class*="vc_custom_"]');
+  if (!col || !col.querySelector('h1')) return null;
+  const firstText = first.el.querySelector('.wpb_text_column');
+  if (firstText !== col) return null;
+  const style = vcBackground(document, col);
+  return style ? { owner: first, el: col, style } : null;
 }
 
 /** Resolve sections to unique, non-nested elements in document order. */
@@ -99,6 +137,25 @@ function before(document, template) {
       if (i === 0) hr.setAttribute(FIRST, 'true');
       el.before(hr);
     }
+  }
+  const box = headingBox(document, resolved);
+  if (box) {
+    const rowEl = box.owner.el;
+    let start = rowEl.previousElementSibling;
+    if (!start || start.tagName !== 'HR' || !start.hasAttribute(BREAK)) {
+      start = document.createElement('hr');
+      start.setAttribute(FIRST, 'true');
+      rowEl.before(start);
+    }
+    start.setAttribute(BREAK, 'heading-box');
+    start.setAttribute(MARK, 'heading-box');
+    start.setAttribute('data-excat-section-style', box.style);
+    const end = document.createElement('div');
+    end.setAttribute(END, 'heading-box');
+    end.setAttribute('data-excat-section-style', box.style);
+    const rest = document.createElement('hr');
+    rest.setAttribute(BREAK, 'heading-box-rest');
+    box.el.after(end, rest);
   }
 }
 

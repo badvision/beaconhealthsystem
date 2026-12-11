@@ -170,8 +170,11 @@ export default function parse(element, { document }) {
     const options = [];
     if (/^rgba?\(\s*141\s*,\s*198\s*,\s*64\b/.test(rowBackground(document, element))) options.push('yellow');
     // news story with a bordered crisis-resources aside (vc_col-sm-9 | sm-3.mental-health-links)
-    const sidebar = cols.length === 2 && cols[1].matches('.mental-health-links, :has(.mental-health-links)')
-      ? 'sidebar-cyan' : sidebarOption(cols);
+    // emergency 'On My Way' orange call-out window (vc_col-sm-8 text | sm-4 div.beacon-window)
+    let sidebar = '';
+    if (cols.length === 2 && cols[1].matches('.mental-health-links, :has(.mental-health-links)')) sidebar = 'sidebar-cyan';
+    else if (cols.length === 2 && cols[1].querySelector('.beacon-window')) sidebar = 'sidebar-red';
+    else sidebar = sidebarOption(cols);
     if (sidebar) options.push(sidebar);
     if (options.length) name = `columns-media (${options.join(', ')})`;
   }

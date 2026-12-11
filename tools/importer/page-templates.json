@@ -60359,8 +60359,7 @@
           "div.geo-modal"
         ],
         "https://www.beaconhealthsystem.org/patients-and-visitors/": [
-          "div.geo-modal",
-          "#wpb-content-root > div.vc_row.beacon-section-white.vc_custom_1751383497933"
+          "div.geo-modal"
         ],
         "https://www.beaconhealthsystem.org/pay-your-bill/": [
           "div.geo-modal"

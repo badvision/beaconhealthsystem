@@ -314,6 +314,7 @@ main > .section.blue,
 main > .section.purple,
 main > .section.berry,
 main > .section.orange,
+main > .section.red,
 main > .section.pale-blue,
 main > .section.relief,
 main > .section.light,
@@ -325,7 +326,8 @@ main > .section.highlight {
 main > .section.blue,
 main > .section.purple,
 main > .section.berry,
-main > .section.orange {
+main > .section.orange,
+main > .section.red {
   color: var(--on-color-text);
 }
 
@@ -353,17 +355,25 @@ main > .section.orange {
   background-color: var(--beacon-orange);
 }
 
+/* emergency red hero band (WPBakery design-options background #cf333a) */
+main > .section.red {
+  --section-accent: var(--beacon-red);
+
+  background-color: var(--beacon-red);
+}
+
 /* text that sits directly on a coloured band turns white; cards keep their own dark text */
-main > .section:is(.blue, .purple, .berry, .orange) .default-content-wrapper :is(h1, h2, h3, h4, h5, h6, p, li),
-main > .section:is(.blue, .purple, .berry, .orange) .columns-media-text-col :is(h1, h2, h3, h4, h5, h6, p, li),
-main > .section:is(.blue, .purple, .berry, .orange) .hero-banner-panel :is(h1, h2, h3, h4, h5, h6, p, li) {
+main > .section:is(.blue, .purple, .berry, .orange, .red) .default-content-wrapper :is(h1, h2, h3, h4, h5, h6, p, li),
+main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-media-text-col :is(h1, h2, h3, h4, h5, h6, p, li),
+main > .section:is(.blue, .purple, .berry, .orange, .red) .hero-banner-panel :is(h1, h2, h3, h4, h5, h6, p, li) {
   color: var(--on-color-text);
 }
 
 main > .section.blue .default-content-wrapper a:any-link:not(.button),
 main > .section.purple .default-content-wrapper a:any-link:not(.button),
 main > .section.berry .default-content-wrapper a:any-link:not(.button),
-main > .section.orange .default-content-wrapper a:any-link:not(.button) {
+main > .section.orange .default-content-wrapper a:any-link:not(.button),
+main > .section.red .default-content-wrapper a:any-link:not(.button) {
   color: var(--on-color-text);
   text-decoration: underline;
 }
@@ -387,7 +397,8 @@ main > .section.relief {
 main > .section.blue + .section,
 main > .section.purple + .section,
 main > .section.berry + .section,
-main > .section.orange + .section {
+main > .section.orange + .section,
+main > .section.red + .section {
   margin-top: 0;
 }
 
@@ -534,3 +545,91 @@ main > .section.sidebar > .default-content-wrapper > :is(h2, h3, h4, h5, h6) {
     line-height: 28px;
   }
 }
+
+/* hero + picture-band rules target different elements; their order is not an override chain */
+/* stylelint-disable no-descending-specificity */
+
+/* full-bleed picture band (emergency red image row): no band padding, image spans the width */
+main > .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content-wrapper:only-child > p:only-child > picture:only-child) {
+  padding: 0;
+}
+
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child:has(> p:only-child > picture:only-child) {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child:has(> picture:only-child) {
+  margin: 0;
+}
+
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child > picture:only-child img {
+  display: block;
+  width: 100%;
+  max-height: 510px;
+  object-fit: cover;
+}
+
+/* page hero: the first coloured band under the breadcrumb bar (white h1 on a dark band) */
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) {
+  padding: 45px 0 50px;
+}
+
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1 {
+  margin: 0 0 20px;
+}
+
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1:last-child {
+  margin-bottom: 0;
+}
+
+/* heading-only hero (emergency red, scholarships orange box): a slim band */
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content-wrapper:only-child > h1:only-child) {
+  padding: 24px 0;
+}
+
+/* hero status badge: a lone icon paragraph followed by its label (neurosurgery "Accepting New Patients") */
+main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child):has(+ p) {
+  display: inline-block;
+  margin: 0 5px 0 0;
+  vertical-align: middle;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) img {
+  width: 25px;
+  height: auto;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) + p {
+  display: inline-block;
+  margin: 0;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+/* hero in-page anchor pills (a list of #links) */
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) > li {
+  padding: 5px 12px;
+  border: 1px solid rgb(241 241 241 / 30%);
+  border-radius: 15px;
+  background-color: rgb(241 241 241 / 30%);
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:any-link {
+  color: var(--on-color-text);
+  text-decoration: none;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:hover {
+  text-decoration: underline;
+}
+/* stylelint-enable no-descending-specificity */

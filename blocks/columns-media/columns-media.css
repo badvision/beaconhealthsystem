@@ -497,3 +497,30 @@ main .columns-media.yellow a.button:focus-visible {
     padding-inline: 0;
   }
 }
+
+/* sidebar-red: text beside an orange rounded call-out window (emergency 'On My Way', vc_col-sm-8 | sm-4) */
+.columns-media.sidebar-red > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) {
+  box-sizing: border-box;
+  align-self: flex-start;
+  padding: 20px;
+  border-radius: 18px;
+  background-color: var(--beacon-orange);
+  color: var(--on-color-text);
+}
+
+.columns-media.sidebar-red > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--on-color-text);
+}
+
+.columns-media.sidebar-red > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) :is(h2, h3) {
+  margin: 0;
+  padding: 20px 0;
+}
+
+main .columns-media.sidebar-red > .columns-media-row > .columns-media-text-col:last-child:not(:first-child) a.button:any-link {
+  margin: 20px 8px;
+  padding: 16px;
+  border-radius: 5px;
+  background-color: var(--background-color, #fff);
+  color: var(--beacon-orange);
+}

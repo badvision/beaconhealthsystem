@@ -106,6 +106,47 @@ function mayoRows(document, element) {
   });
 }
 
+/**
+ * Beacon Connected Care telehealth option cards (raw HTML .telehealth-option): the card image is
+ * a CSS background on div.image, read from the live page (the importer runs in the browser);
+ * the 'learn more' toggle is dropped (its text is kept), 'Get Started' becomes the card button.
+ */
+function telehealthRows(document, element) {
+  const live = (typeof window !== 'undefined' && window.document) || null;
+  return [...element.querySelectorAll('.telehealth-option')].filter(notCloned).map((opt, i) => {
+    let media = '';
+    try {
+      const liveOpt = live ? live.querySelectorAll('.telehealth-option')[i] : null;
+      const holder = liveOpt && liveOpt.querySelector('.image');
+      const bg = holder ? window.getComputedStyle(holder).backgroundImage : '';
+      const m = bg && bg.match(/url\(["']?([^"')]+)["']?\)/);
+      if (m) {
+        media = document.createElement('img');
+        media.src = m[1];
+        media.alt = '';
+      }
+    } catch (e) { /* no live styles: card without image */ }
+    const body = [];
+    const h = opt.querySelector('h1, h2, h3, h4, h5, h6');
+    if (h) body.push(makeHeading(document, h.tagName.toLowerCase(), h.textContent, usableHref(h.querySelector('a[href]'))));
+    opt.querySelectorAll('.card-content > ul, .card-content > ol, .card-content > p').forEach((n) => {
+      if (clean(n.textContent)) body.push(n);
+    });
+    const cta = opt.querySelector('.cta-get-started-container a[href]');
+    if (cta) {
+      const p = document.createElement('p');
+      const strong = document.createElement('strong');
+      const a = document.createElement('a');
+      a.href = cta.getAttribute('href');
+      a.textContent = clean(cta.textContent);
+      strong.append(a);
+      p.append(strong);
+      body.push(p);
+    }
+    return [media, body];
+  });
+}
+
 function tileRows(document, units) {
   return units.map((unit) => {
     const h = unit.querySelector('h1, h2, h3, h4, h5, h6, .latest_post_title, .story-title');
@@ -145,9 +186,13 @@ function columnRows(document, element) {
 
 export default function parse(element, { document }) {
   let cells = [];
+  let name = 'cards-teaser';
 
   if (element.querySelector('a.be-related-link')) {
     cells = relatedLinkRows(document, element);
+  } else if (element.querySelector('.telehealth-option')) {
+    cells = telehealthRows(document, element);
+    name = 'cards-teaser (image-red-light)';
   } else if (element.querySelector('.mayo-card')) {
     cells = mayoRows(document, element);
   } else if (element.querySelector('.condition-ind-tile')) {
@@ -170,6 +215,6 @@ export default function parse(element, { document }) {
 
   cells = cells.filter((r) => r[0] || (Array.isArray(r[1]) ? r[1].length : r[1]));
   if (!cells.length) return;
-  const block = WebImporter.Blocks.createBlock(document, { name: 'cards-teaser', cells });
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

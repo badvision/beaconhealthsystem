@@ -22,7 +22,7 @@ const FIRST = 'data-excat-section-first';
 // WPBakery row colour class -> section style (first match wins)
 const ROW_STYLES = [
   [['section-beacon-blue', 'hero-nd-blue', 'new-design-section-blue'], 'blue'],
-  [['section-beacon-purple', 'section-beacon-purple-new'], 'purple'],
+  [['section-beacon-purple', 'section-beacon-purple-new', 'section-beacon-purple-phone'], 'purple'],
   [['section-beacon-berry'], 'berry'],
   [['section-beacon-orange'], 'orange'],
   [['section-beacon-light-gray', 'light-gray-section'], 'light-gray'],

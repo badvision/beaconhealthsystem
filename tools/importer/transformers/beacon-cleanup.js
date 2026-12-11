@@ -132,6 +132,23 @@ function beforeCleanup(document, payload) {
     if (matches.length === 1) matches[0].remove();
   });
 
+  // 1b. Mobile-only duplicate: pages with `.desktop-titles-row` rows (shown >=768px) repeat the
+  // same headings in a WPBakery accordion row that the page CSS hides on desktop
+  // (patients-and-visitors). Keep the desktop rows, drop the duplicate accordion row.
+  const titles = new Set(safeQueryAll(document, '.desktop-titles-row :is(h1, h2, h3, h4)')
+    .map((h) => h.textContent.replace(/\s+/g, ' ').trim().toLowerCase()).filter(Boolean));
+  if (titles.size) {
+    safeQueryAll(document, '#wpb-content-root > .vc_row:not(.desktop-titles-row)').forEach((row) => {
+      const acc = row.querySelector('.q_accordion_holder');
+      if (!acc) return;
+      const heads = safeQueryAll(acc, '.title-holder')
+        .map((h) => h.textContent.replace(/\s+/g, ' ').trim().toLowerCase()).filter(Boolean);
+      // most accordion titles repeat a desktop row heading (one may be reworded)
+      const repeated = heads.filter((t) => titles.has(t)).length;
+      if (heads.length && repeated * 2 > heads.length) row.remove();
+    });
+  }
+
   // 2. Catalog-wide rules, outside main/content, only on pages not already covered.
   const roots = protectedRoots(document, template);
   CATALOG_RULES.forEach(({ rule, pages }) => {

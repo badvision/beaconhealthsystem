@@ -164,6 +164,13 @@ export default function parse(element, { document }) {
   // pieces on these pages (schedule line, footer bar) are left to this call: the schedule line
   // stays default content under the title, the footer bar is folded in here.
   const single = element.closest('#tribe-events-content.tribe-events-single');
+  let secondaries = [];
+  if (single && element.matches('.tribe-events-event-meta')) {
+    const metas = [...(element.parentElement || single).querySelectorAll(':scope > .tribe-events-event-meta')];
+    // the venue/organizer may sit in a second meta section (.secondary): one block for both
+    if (metas.length > 1 && metas[0] !== element) return;
+    secondaries = metas.slice(1);
+  }
   if (single) {
     if (!element.matches('.tribe-events-event-meta')) {
       if (element.matches('#tribe-events-footer, #tribe-events-header') && single.querySelector('.tribe-events-event-meta')) return;
@@ -187,6 +194,10 @@ export default function parse(element, { document }) {
   }
 
   const meta = metaRows(document, element);
+  secondaries.forEach((sec) => {
+    meta.push(...metaRows(document, sec).filter((r) => !meta.some((m) => m[0] === r[0] && r[0] === 'Map')));
+    sec.remove();
+  });
   if (!meta.some((r) => r[0] === 'Date')) {
     const schedule = element.querySelector('.tribe-events-schedule h2, .tribe-events-schedule .tribe-event-date-start');
     if (schedule && clean(schedule.textContent)) cells.push(['Date', clean(schedule.textContent)]);
@@ -214,6 +225,8 @@ export default function parse(element, { document }) {
   if (navRoot !== element) navRoot.remove();
 
   if (!cells.length) return;
-  const block = WebImporter.Blocks.createBlock(document, { name: 'event-details', cells });
+  // a single event's meta section is the details | venue | map panel look
+  const name = single && element.matches('.tribe-events-event-meta') ? 'event-details (panel-venue-map)' : 'event-details';
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

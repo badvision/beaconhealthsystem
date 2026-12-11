@@ -633,3 +633,49 @@ main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:h
   text-decoration: underline;
 }
 /* stylelint-enable no-descending-specificity */
+
+/* stylelint-disable no-descending-specificity -- template-scoped single-event rules */
+
+/* single events (The Events Calendar): a 1048px event column, the tribe title/description scale */
+.event-detail main > .section.event-details-container > div {
+  max-width: calc(1048px + (2 * var(--content-gutter)));
+}
+
+.event-detail main > .section.event-details-container {
+  margin-top: 40px;
+}
+
+.event-detail main > .section.event-details-container h1 {
+  margin: 32px 0 24px;
+  font-size: 42px;
+  line-height: 1.38;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:first-child a:any-link {
+  color: #141827;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:not(:first-child) {
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p {
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p + p {
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper h2 {
+  margin: 32px 0 24px;
+  font-size: 28px;
+  line-height: 1.42;
+}
+/* stylelint-enable no-descending-specificity */

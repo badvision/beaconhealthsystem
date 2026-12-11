@@ -60,8 +60,18 @@ function collect(document) {
   const endDate = node.endDate || startDate;
   // all-day events carry a date without a time in the JSON-LD
   const allDay = /^\d{4}-\d{2}-\d{2}$/.test(startDate) || /T00:00:00/.test(startDate) && /T23:59:59/.test(endDate);
-  let description = decodeEntities(document, decodeEntities(document, node.description));
+  // the event's own description text (the JSON-LD copy is a double-escaped excerpt)
+  const descEl = document.querySelector('.tribe-events-single-event-description');
+  let description = descEl ? clean(descEl.textContent) : '';
+  if (!description) {
+    description = decodeEntities(document, decodeEntities(document, node.description))
+      .replace(/\\(['"])/g, '$1').replace(/\\n/g, ' ').trim();
+  }
   if (!description) description = metaContent(document, 'og:description') || metaContent(document, 'description');
+  if (description.length > 160) {
+    const cut = description.slice(0, 157);
+    description = `${cut.slice(0, cut.lastIndexOf(' ') > 100 ? cut.lastIndexOf(' ') : 157)}...`;
+  }
   const featured = document.querySelector('.tribe-events-event-image img');
   const image = (featured && (featured.getAttribute('src') || featured.getAttribute('data-src'))) || '';
   return {
@@ -89,7 +99,7 @@ function afterMetadata(main, document, ev, templateName) {
   const out = {};
   out.Title = ev.title || base.Title;
   const description = ev.description || base.Description;
-  if (description) out.Description = description.length > 300 ? `${description.slice(0, 297)}...` : description;
+  if (description) out.Description = description;
   if (ev.image) {
     const img = document.createElement('img');
     img.src = ev.image;
@@ -123,8 +133,8 @@ export default function transform(hookName, element, payload) {
       if (ev) {
         params.beaconEvent = ev;
         // hidden duplicate of the footer prev/next bar
-        const header = document.querySelector('#tribe-events-header');
-        if (header) header.remove();
+        // and the AJAX 'Loading Events' spinner (display:none)
+        document.querySelectorAll('#tribe-events-header, .tribe-events-ajax-loading').forEach((n) => n.remove());
       }
     }
     return;

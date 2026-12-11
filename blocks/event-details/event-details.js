@@ -69,6 +69,24 @@ function arrowNav(row) {
   return result.prev || result.next ? result : null;
 }
 
+/** Google Maps query link (maps.google.com/maps?q=...) -> lazy embedded map iframe. */
+function mapEmbed(href) {
+  let url;
+  try {
+    url = new URL(href);
+  } catch (e) {
+    return null;
+  }
+  const q = url.searchParams.get('q');
+  if (!q || !/(^|\.)google\.[a-z.]+$/.test(url.hostname)) return null;
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&output=embed`;
+  iframe.title = `Map: ${q}`;
+  iframe.loading = 'lazy';
+  iframe.referrerPolicy = 'no-referrer-when-downgrade';
+  return iframe;
+}
+
 /**
  * Event details: date/time/venue/registration facts plus previous/next event links.
  * @param {Element} block The block element
@@ -165,6 +183,8 @@ export default function decorate(block) {
       a.target = '_blank';
       a.rel = 'noopener';
       a.textContent = 'View map';
+      const embed = mapEmbed(href);
+      if (embed) map.append(embed);
       map.append(a);
     }
     if (map.children.length) panels.append(map);
@@ -188,11 +208,11 @@ export default function decorate(block) {
   });
 
   // 'Add to calendar' links (Google Calendar, iCalendar, Outlook ...) as one labelled link row
-  const calendar = document.createElement('div');
+  const calendar = document.createElement('details');
   calendar.className = 'event-details-calendar';
   const calLinks = groups.calendar.flatMap(({ value }) => value.flatMap((v) => [...v.querySelectorAll('a[href]')]));
   if (calLinks.length) {
-    const label = document.createElement('p');
+    const label = document.createElement('summary');
     label.className = 'event-details-calendar-label';
     label.textContent = groups.calendar[0].label;
     const list = document.createElement('ul');

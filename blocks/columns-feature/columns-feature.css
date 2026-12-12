@@ -24,11 +24,14 @@
   padding: 24px 16px;
 }
 
-.columns-feature .columns-feature-item > :first-child {
+/* editor (DA quick-edit) twins: each text element sits in .prosemirror-editor > .ProseMirror */
+.columns-feature .columns-feature-item > :first-child,
+.columns-feature .columns-feature-item > .prosemirror-editor:first-child > * > * {
   margin-top: 0;
 }
 
-.columns-feature .columns-feature-item > :last-child {
+.columns-feature .columns-feature-item > :last-child,
+.columns-feature .columns-feature-item > .prosemirror-editor:last-child > * > * {
   margin-bottom: 0;
 }
 
@@ -70,6 +73,7 @@
   margin: 0;
 }
 
+/* stylelint-disable-next-line no-descending-specificity -- the editor twins above target other elements */
 .columns-feature .columns-feature-person-body > * {
   margin: 0;
 }
@@ -135,8 +139,8 @@
   line-height: var(--body-line-height);
 }
 
-.columns-feature.alt-3 .columns-feature-person-body p:first-child,
-.columns-feature.alt-3 .columns-feature-person-body .prosemirror-editor:first-child p {
+.columns-feature.alt-3 .columns-feature-person-body > p:first-child,
+.columns-feature.alt-3 .columns-feature-person-body > .prosemirror-editor:first-child p {
   padding: 0;
   font-style: normal;
   font-weight: 700;
@@ -158,8 +162,8 @@
     padding: 0;
   }
 
-  .columns-feature.alt-3 .columns-feature-person-body p:first-child,
-  .columns-feature.alt-3 .columns-feature-person-body .prosemirror-editor:first-child p {
+  .columns-feature.alt-3 .columns-feature-person-body > p:first-child,
+  .columns-feature.alt-3 .columns-feature-person-body > .prosemirror-editor:first-child p {
     min-height: 0;
   }
 }
@@ -174,7 +178,8 @@
   gap: 0;
 }
 
-.columns-feature:not(.alt-3) .columns-feature-item > :is(h2, h3, h4) {
+.columns-feature:not(.alt-3) .columns-feature-item > :is(h2, h3, h4),
+.columns-feature:not(.alt-3) .columns-feature-item > :where(.prosemirror-editor) :is(h2, h3, h4) {
   margin: 22px 0 12px;
   color: var(--beacon-purple);
   font-size: var(--heading-font-size-m);
@@ -182,20 +187,24 @@
   line-height: var(--heading-line-height-m);
 }
 
-.columns-feature:not(.alt-3) .columns-feature-item > h2 {
+.columns-feature:not(.alt-3) .columns-feature-item > h2,
+.columns-feature:not(.alt-3) .columns-feature-item > .prosemirror-editor h2 {
   font-size: var(--heading-font-size-l);
   line-height: var(--heading-line-height-l);
 }
 
-.columns-feature:not(.alt-3) .columns-feature-item > :is(h2, h3, h4):first-child {
+.columns-feature:not(.alt-3) .columns-feature-item > :is(h2, h3, h4):first-child,
+.columns-feature:not(.alt-3) .columns-feature-item > .prosemirror-editor:first-child :is(h2, h3, h4) {
   margin-top: 0;
 }
 
-.columns-feature:not(.alt-3) .columns-feature-item > p {
+.columns-feature:not(.alt-3) .columns-feature-item > p,
+.columns-feature:not(.alt-3) .columns-feature-item > .prosemirror-editor p {
   margin: 12px 0;
 }
 
-.columns-feature:not(.alt-3) .columns-feature-item > p.button-wrapper {
+.columns-feature:not(.alt-3) .columns-feature-item > p.button-wrapper,
+.columns-feature:not(.alt-3) .columns-feature-item > .prosemirror-editor p.button-wrapper {
   margin: 16px 0;
 }
 
@@ -220,7 +229,8 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='7'/%3E%3Cpath d='M4.5 8h6.5M8.5 5l3 3-3 3'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.columns-feature:not(.alt-3) .columns-feature-has-image p:has(> picture) {
+.columns-feature:not(.alt-3) .columns-feature-has-image p:has(> picture),
+.columns-feature:not(.alt-3) .columns-feature-has-image .prosemirror-editor p:has(> picture) {
   margin: 20px 0;
 }
 
@@ -232,7 +242,8 @@
   align-content: start;
 }
 
-.columns-feature:not(.alt-3) .columns-feature-stats > :is(h2, h3, h4) {
+.columns-feature:not(.alt-3) .columns-feature-stats > :is(h2, h3, h4),
+.columns-feature:not(.alt-3) .columns-feature-stats > :where(.prosemirror-editor) :is(h2, h3, h4) {
   grid-column: 1 / -1;
   margin: 0;
   padding: 20px 0;
@@ -240,16 +251,24 @@
   line-height: 36px;
 }
 
-.columns-feature .columns-feature-stats > p:has(> picture) {
+/* editor: the .prosemirror-editor boxes are the stats grid items */
+.columns-feature:not(.alt-3) .columns-feature-stats > .prosemirror-editor:has(:is(h2, h3, h4)) {
+  grid-column: 1 / -1;
+}
+
+.columns-feature .columns-feature-stats > p:has(> picture),
+.columns-feature .columns-feature-stats > .prosemirror-editor p:has(> picture) {
   margin: 20px 0 0;
 }
 
-.columns-feature .columns-feature-stats > p:has(> picture) img {
+.columns-feature .columns-feature-stats > p:has(> picture) img,
+.columns-feature .columns-feature-stats > .prosemirror-editor p:has(> picture) img {
   width: auto;
   height: 50px;
 }
 
-.columns-feature .columns-feature-stats > p:not(:has(> picture)) {
+.columns-feature .columns-feature-stats > p:not(:has(> picture)),
+.columns-feature .columns-feature-stats > .prosemirror-editor p:not(:has(> picture)) {
   margin: 12px 0;
   font-size: 24px;
   line-height: 26px;
@@ -266,37 +285,51 @@
     padding-left: 60px;
   }
 
-  .columns-feature:not(.alt-3) .columns-feature-stats > :is(h2, h3, h4) {
+  .columns-feature:not(.alt-3) .columns-feature-stats > :is(h2, h3, h4),
+  .columns-feature:not(.alt-3) .columns-feature-stats > :where(.prosemirror-editor) :is(h2, h3, h4) {
     grid-area: 1 / 1 / 3 / 2;
     font-size: 30px;
     line-height: 44.8px;
   }
 
-  .columns-feature .columns-feature-stats > p:nth-of-type(1) {
+  .columns-feature:not(.alt-3) .columns-feature-stats > .prosemirror-editor:has(:is(h2, h3, h4)) {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  /* figure slots: paragraphs are numbered in columns-feature.js; in the editor the
+     .prosemirror-editor box holding the paragraph is the grid item */
+  .columns-feature .columns-feature-stats > p.columns-feature-stat-1,
+  .columns-feature .columns-feature-stats > .prosemirror-editor:has(p.columns-feature-stat-1) {
     grid-area: 1 / 2;
   }
 
-  .columns-feature .columns-feature-stats > p:nth-of-type(2) {
+  .columns-feature .columns-feature-stats > p.columns-feature-stat-2,
+  .columns-feature .columns-feature-stats > .prosemirror-editor:has(p.columns-feature-stat-2) {
     grid-area: 2 / 2;
   }
 
-  .columns-feature .columns-feature-stats > p:nth-of-type(3) {
+  .columns-feature .columns-feature-stats > p.columns-feature-stat-3,
+  .columns-feature .columns-feature-stats > .prosemirror-editor:has(p.columns-feature-stat-3) {
     grid-area: 3 / 1;
   }
 
-  .columns-feature .columns-feature-stats > p:nth-of-type(4) {
+  .columns-feature .columns-feature-stats > p.columns-feature-stat-4,
+  .columns-feature .columns-feature-stats > .prosemirror-editor:has(p.columns-feature-stat-4) {
     grid-area: 4 / 1;
   }
 
-  .columns-feature .columns-feature-stats > p:nth-of-type(5) {
+  .columns-feature .columns-feature-stats > p.columns-feature-stat-5,
+  .columns-feature .columns-feature-stats > .prosemirror-editor:has(p.columns-feature-stat-5) {
     grid-area: 3 / 2;
   }
 
-  .columns-feature .columns-feature-stats > p:nth-of-type(6) {
+  .columns-feature .columns-feature-stats > p.columns-feature-stat-6,
+  .columns-feature .columns-feature-stats > .prosemirror-editor:has(p.columns-feature-stat-6) {
     grid-area: 4 / 2;
   }
 
-  .columns-feature:not(.alt-3) .columns-feature-item > h2 {
+  .columns-feature:not(.alt-3) .columns-feature-item > h2,
+  .columns-feature:not(.alt-3) .columns-feature-item > .prosemirror-editor h2 {
     font-size: 40px;
     line-height: 57.6px;
   }

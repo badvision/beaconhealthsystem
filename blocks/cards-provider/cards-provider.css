@@ -1,7 +1,10 @@
 /* stylelint-disable no-descending-specificity -- design-pass and option rules layer on the structural rules */
 
 /* cards-provider: structural layout only; brand styling comes from the design pass */
-.cards-provider > ul {
+
+/* editor (DA quick-edit) twins: the card list sits in .prosemirror-editor, the cards stay its items */
+.cards-provider > ul,
+.cards-provider > .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -97,13 +100,15 @@
 
 /* alt: two cards per row on wide screens */
 @media (width >= 900px) {
-  .cards-provider.alt > ul {
+  .cards-provider.alt > ul,
+  .cards-provider.alt > .prosemirror-editor ul {
     grid-template-columns: repeat(2, minmax(0, 440px));
   }
 }
 
 /* compact: photo + name/specialty/rating only, small tile */
-.cards-provider.compact > ul {
+.cards-provider.compact > ul,
+.cards-provider.compact > .prosemirror-editor ul {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
@@ -198,7 +203,8 @@ main .cards-provider .cards-provider-card-cta a:focus-visible {
 }
 
 /* source: providers show as a horizontal slider (one card on mobile, three on desktop) */
-main .cards-provider:not(.compact) > ul {
+main .cards-provider:not(.compact) > ul,
+main .cards-provider:not(.compact) > .prosemirror-editor ul {
   display: grid;
   grid-auto-columns: 85%;
   grid-auto-flow: column;
@@ -215,7 +221,24 @@ main .cards-provider:not(.compact) .cards-provider-card {
 }
 
 @media (width >= 900px) {
-  main .cards-provider:not(.compact) > ul {
+  main .cards-provider:not(.compact) > ul,
+  main .cards-provider:not(.compact) > .prosemirror-editor ul {
     grid-auto-columns: calc((100% - 40px) / 3);
   }
+}
+
+/* editor only: the list twins above also reach a list authored inside a card (it is not
+   wrapped separately); give it back its published look */
+main .cards-provider .prosemirror-editor li .cards-provider-card-body > ul {
+  display: block;
+  grid-auto-columns: auto;
+  grid-auto-flow: row;
+  grid-template-columns: none;
+  gap: normal;
+  overflow-x: visible;
+  scroll-snap-type: none;
+  scrollbar-width: auto;
+  margin: 0 0 8px;
+  padding: revert;
+  list-style: revert;
 }

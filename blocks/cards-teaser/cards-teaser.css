@@ -1,7 +1,10 @@
 /* stylelint-disable no-descending-specificity -- design-pass and option rules layer on the structural rules */
 
 /* cards-teaser: structural layout only; brand colour and type come from the design pass */
-.cards-teaser > ul {
+
+/* editor (DA quick-edit) twins: the card list sits in .prosemirror-editor, the cards stay its items */
+.cards-teaser > ul,
+.cards-teaser > .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -94,7 +97,8 @@
 }
 
 /* grey: pill links */
-.cards-teaser.grey > ul {
+.cards-teaser.grey > ul,
+.cards-teaser.grey > .prosemirror-editor ul {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 16px;
@@ -152,29 +156,40 @@
 
 /* cyan / yellow / magenta: featured single-column callout cards */
 .cards-teaser.cyan > ul,
+.cards-teaser.cyan > .prosemirror-editor ul,
 .cards-teaser.yellow > ul,
-.cards-teaser.magenta > ul {
+.cards-teaser.yellow > .prosemirror-editor ul,
+.cards-teaser.magenta > ul,
+.cards-teaser.magenta > .prosemirror-editor ul {
   grid-template-columns: 1fr;
 }
 
 @media (width >= 900px) {
   .cards-teaser.light > ul,
-  .cards-teaser.light-2 > ul {
+  .cards-teaser.light > .prosemirror-editor ul,
+  .cards-teaser.light-2 > ul,
+  .cards-teaser.light-2 > .prosemirror-editor ul {
     grid-template-columns: repeat(4, 1fr);
   }
 
   .cards-teaser.blue > ul,
-  .cards-teaser.image-red-light > ul {
+  .cards-teaser.blue > .prosemirror-editor ul,
+  .cards-teaser.image-red-light > ul,
+  .cards-teaser.image-red-light > .prosemirror-editor ul {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .cards-teaser.grey-2 > ul {
+  .cards-teaser.grey-2 > ul,
+  .cards-teaser.grey-2 > .prosemirror-editor ul {
     grid-template-columns: repeat(2, minmax(0, 420px));
   }
 
   .cards-teaser.cyan > ul,
+  .cards-teaser.cyan > .prosemirror-editor ul,
   .cards-teaser.yellow > ul,
-  .cards-teaser.magenta > ul {
+  .cards-teaser.yellow > .prosemirror-editor ul,
+  .cards-teaser.magenta > ul,
+  .cards-teaser.magenta > .prosemirror-editor ul {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 }
@@ -200,7 +215,8 @@ main .section.pale-blue .cards-teaser .cards-teaser-card {
 }
 
 @media (width >= 900px) {
-  main .cards-teaser:not(.cyan, .grey, .light) > ul {
+  main .cards-teaser:not(.cyan, .grey, .light) > ul,
+  main .cards-teaser:not(.cyan, .grey, .light) > .prosemirror-editor ul {
     grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   }
 }
@@ -244,4 +260,28 @@ main .section.pale-blue .cards-teaser .cards-teaser-card-body :is(h3, h4, h5) {
 main .section.pale-blue .cards-teaser .cards-teaser-card-body p {
   font-size: 14px;
   line-height: normal;
+}
+
+/* editor only: the list twins above also reach lists authored inside a card (they are not
+   wrapped separately); give those back their published look */
+main .cards-teaser .prosemirror-editor .cards-teaser-card ul {
+  display: block;
+  gap: normal;
+  grid-template-columns: none;
+  margin: 12px 0;
+  padding: revert;
+  list-style: revert;
+}
+
+main .cards-teaser .prosemirror-editor li .cards-teaser-card-body > ul:first-child {
+  margin-top: 0;
+}
+
+main .cards-teaser .prosemirror-editor li .cards-teaser-card-body > ul:last-child {
+  margin-bottom: 0;
+}
+
+main .cards-teaser.alt .prosemirror-editor .cards-teaser-card-body ul {
+  list-style: none;
+  padding: 0;
 }

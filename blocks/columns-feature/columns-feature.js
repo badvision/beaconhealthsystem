@@ -39,7 +39,12 @@ function buildFeature(els) {
   const pictures = item.querySelectorAll(':scope > picture, :scope > p > picture');
   if (pictures.length) item.classList.add('columns-feature-has-image');
   // several icon + figure pairs under one heading: a key-figures (stats) feature
-  if (pictures.length > 1) item.classList.add('columns-feature-stats');
+  if (pictures.length > 1) {
+    item.classList.add('columns-feature-stats');
+    // number the figure paragraphs for their grid slots; position selectors (nth-of-type) do
+    // not survive the DA quick-edit canvas, which wraps each paragraph in its own box
+    item.querySelectorAll(':scope > p').forEach((p, i) => p.classList.add(`columns-feature-stat-${i + 1}`));
+  }
   return item;
 }
 

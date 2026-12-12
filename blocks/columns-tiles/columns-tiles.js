@@ -59,6 +59,16 @@ function buildTile(cell) {
     if (/\.mp4$/i.test(a.href) || /youtu\.?be|vimeo\.com/i.test(a.href)) decorateVideo(a);
   });
 
+  // a heading right under the tile's media (picture paragraph or video): tagged here so the
+  // style does not depend on sibling adjacency, which the DA quick-edit canvas breaks
+  [...tile.children].forEach((el) => {
+    const prev = el.previousElementSibling;
+    if (!prev || !el.matches('h2, h3')) return;
+    if (prev.matches('.columns-tiles-video') || (prev.matches('p') && prev.querySelector(':scope > picture'))) {
+      el.classList.add('columns-tiles-media-heading');
+    }
+  });
+
   if (tile.querySelector('picture, .columns-tiles-video')) tile.classList.add('columns-tiles-has-media');
   if (tile.querySelector(':scope > hr')) tile.classList.add('columns-tiles-ruled');
   return tile;

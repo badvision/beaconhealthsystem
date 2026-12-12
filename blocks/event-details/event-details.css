@@ -36,7 +36,8 @@
   overflow-wrap: anywhere;
 }
 
-.event-details dd > p {
+.event-details dd > p,
+.event-details dd > .prosemirror-editor p {
   margin: 0;
 }
 
@@ -172,7 +173,9 @@ main .event-details .event-details-nav a:hover {
   transform: rotate(-135deg);
 }
 
-.event-details .event-details-calendar > ul {
+/* editor (DA quick-edit) twins reach the link list inside its .prosemirror-editor box */
+.event-details .event-details-calendar > ul,
+.event-details .event-details-calendar > .prosemirror-editor ul {
   position: absolute;
   z-index: 2;
   top: 100%;
@@ -187,7 +190,8 @@ main .event-details .event-details-nav a:hover {
   list-style: none;
 }
 
-.event-details .event-details-calendar > ul a:any-link {
+.event-details .event-details-calendar > ul a:any-link,
+.event-details .event-details-calendar > .prosemirror-editor ul a:any-link {
   display: block;
   padding: 6px 16px;
   color: #141827;
@@ -197,7 +201,9 @@ main .event-details .event-details-nav a:hover {
 }
 
 .event-details .event-details-calendar > ul a:hover,
-.event-details .event-details-calendar > ul a:focus-visible {
+.event-details .event-details-calendar > .prosemirror-editor ul a:hover,
+.event-details .event-details-calendar > ul a:focus-visible,
+.event-details .event-details-calendar > .prosemirror-editor ul a:focus-visible {
   color: var(--event-details-accent, #334aff);
   text-decoration: underline;
 }

@@ -185,10 +185,8 @@
   line-height: var(--body-line-height);
 }
 
-.columns-tiles.mosaic .columns-tiles-tile .columns-tiles-video + h2,
-.columns-tiles.mosaic .columns-tiles-tile .columns-tiles-video + h3,
-.columns-tiles.mosaic .columns-tiles-tile p:has(> picture) + h2,
-.columns-tiles.mosaic .columns-tiles-tile p:has(> picture) + h3 {
+/* heading under the tile's media (tagged in columns-tiles.js) */
+.columns-tiles.mosaic .columns-tiles-tile :is(h2, h3).columns-tiles-media-heading {
   padding-top: 16px;
 }
 

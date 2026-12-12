@@ -216,7 +216,8 @@
   content: '\1F5D3';
 }
 
-.event-list .event-list-empty > * {
+.event-list .event-list-empty > *,
+.event-list .event-list-empty > .prosemirror-editor > * > * {
   margin: 0;
 }
 
@@ -522,7 +523,8 @@ main .event-list:not(.related-cards) .event-list-item-description {
 }
 
 /* the /events/ archive's page title is visually hidden on the source (screen-reader h1) */
-main > .section.event-list-container > .default-content-wrapper:first-child:has(+ .event-list-wrapper) > h1:only-child {
+main > .section.event-list-container > .default-content-wrapper:first-child:has(+ .event-list-wrapper) > h1:only-child,
+main > .section.event-list-container > .default-content-wrapper:first-child:has(+ .event-list-wrapper) > .prosemirror-editor:only-child h1 {
   position: absolute;
   width: 1px;
   height: 1px;

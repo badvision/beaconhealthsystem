@@ -1,7 +1,34 @@
+/*
+ * Event list: native, dependency-free list of events from a query index or sheet.
+ *
+ * Two shapes:
+ *  - List (Wire Blocks; created from a /config/wiring.json binding, or Toolbar: off):
+ *    paging bar, month-grouped list and empty state. Filters come in over the bus:
+ *      input  `filterState` {q, facets:{category,venue,city,day,time}, past, from, to, page}
+ *             (from event-filter-<n>)
+ *      output `pageChange` {page}  the visitor paged (wire it back to the filter so `page`
+ *             is URL-synced)
+ *    Binding config `venue` / `organizer` / `series` / `category` / `city` are locked
+ *    pre-filters (venue, organizer and series pages: `venue: {meta:venue}`); event-filter
+ *    reads them from this block's binding to hide those filters.
+ *  - Combined (DEPRECATED, authored block table without wiring): the original toolbar,
+ *    keyword search, filters and subscribe links inside the list, URL params
+ *    ?q ?category ?venue ?city ?past. Kept so authored pages render until they are
+ *    re-imported with event-filter + event-list bindings.
+ *  - related-cards option: a few upcoming events as cards (no toolbar, no ports used).
+ */
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { queryIndex, splitList, parseIndexDate } from '../../scripts/query-index.js';
+import { queryIndex } from '../../scripts/query-index.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import {
+  DEFAULT_EVENT_SOURCE, EVENT_LOCK_KEYS, normaliseEvent, zoned, sameDay, formatRange,
+  fmtDate, fmtMonth, fmtWeekday, fmtBadgeMonth, filterOptions, selectEvents,
+} from '../../scripts/events.js';
+import { pageOf, withLocked, normalizeState } from '../../scripts/filter-state.js';
 
-const DEFAULT_SOURCE = '/events/query-index.json';
+export const wiringPorts = { inputs: ['filterState'], outputs: ['pageChange'] };
+
+const DEFAULT_SOURCE = DEFAULT_EVENT_SOURCE;
 
 /* config row keys (first cell, normalised) -> config name */
 const CONFIG_KEYS = {
@@ -31,110 +58,13 @@ const CONFIG_KEYS = {
   'more-link': 'more',
   more: 'more',
   'view-all': 'more',
-};
-
-/* index column aliases, first match wins */
-const FIELDS = {
-  title: ['title', 'eventTitle', 'name'],
-  path: ['path', 'url'],
-  start: ['startDate', 'start', 'eventStart', 'date', 'eventDate'],
-  end: ['endDate', 'end', 'eventEnd'],
-  allDay: ['allDay', 'all-day'],
-  venue: ['venue', 'location', 'eventVenue'],
-  organizer: ['organizer', 'eventOrganizer'],
-  series: ['series', 'eventSeries'],
-  city: ['city', 'venueCity'],
-  category: ['category', 'categories', 'eventCategory', 'tags'],
-  image: ['image', 'thumbnail'],
-  description: ['description', 'excerpt', 'summary'],
+  toolbar: 'toolbar',
 };
 
 const SUBSCRIBE_RE = /\.ics(\?|$)|^webcal:|calendar\.google\.com|outlook\.(live|office)\.com|subscribe|add to calendar|export/i;
 
 function toKey(text) {
   return text.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-function pick(row, names) {
-  const name = names.find((n) => row[n] !== undefined && row[n] !== '');
-  return name ? row[name] : '';
-}
-
-function normalise(row) {
-  const start = parseIndexDate(pick(row, FIELDS.start));
-  const end = parseIndexDate(pick(row, FIELDS.end)) || start;
-  const allDayRaw = `${pick(row, FIELDS.allDay)}`.toLowerCase();
-  return {
-    title: `${pick(row, FIELDS.title)}`.trim(),
-    path: `${pick(row, FIELDS.path)}`.trim(),
-    start,
-    end,
-    allDay: allDayRaw === 'true' || allDayRaw === 'yes' || allDayRaw === '1',
-    venue: `${pick(row, FIELDS.venue)}`.trim(),
-    organizer: `${pick(row, FIELDS.organizer)}`.trim(),
-    series: `${pick(row, FIELDS.series)}`.trim(),
-    city: `${pick(row, FIELDS.city)}`.trim(),
-    categories: splitList(pick(row, FIELDS.category)),
-    image: `${pick(row, FIELDS.image)}`.trim(),
-    description: `${pick(row, FIELDS.description)}`.trim(),
-  };
-}
-
-// Events are shown in the site's local time (Beacon: northern Indiana / southwest Michigan,
-// US Eastern), like the source calendar, whatever the visitor's own time zone.
-const TIME_ZONE = 'America/Indiana/Indianapolis';
-const fmt = (opts) => new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, ...opts });
-const fmtDate = fmt({ month: 'long', day: 'numeric', year: 'numeric' });
-const fmtDayMonth = fmt({ month: 'long', day: 'numeric' });
-const fmtTime = fmt({ hour: 'numeric', minute: '2-digit' });
-const fmtMonth = fmt({ month: 'long', year: 'numeric' });
-const fmtWeekday = fmt({ weekday: 'long' });
-const fmtBadgeMonth = fmt({ month: 'short' });
-const fmtParts = fmt({
-  year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23',
-});
-
-/** Calendar fields of a date in the site time zone. */
-function zoned(d) {
-  const parts = Object.fromEntries(fmtParts.formatToParts(d).map((x) => [x.type, x.value]));
-  return {
-    year: Number(parts.year),
-    month: Number(parts.month),
-    day: Number(parts.day),
-    hour: Number(parts.hour) % 24,
-  };
-}
-
-function sameDay(a, b) {
-  const x = zoned(a);
-  const y = zoned(b);
-  return x.year === y.year && x.month === y.month && x.day === y.day;
-}
-
-function formatDay(d) {
-  return zoned(d).year === zoned(new Date()).year ? fmtDayMonth.format(d) : fmtDate.format(d);
-}
-
-/** "December 7 @ 6:30 pm - 9:00 pm" style range */
-function formatRange(ev) {
-  const { start, end, allDay } = ev;
-  if (!start) return '';
-  const time = (d) => fmtTime.format(d).toLowerCase();
-  if (allDay) {
-    return sameDay(start, end) ? formatDay(start) : `${formatDay(start)} - ${formatDay(end)}`;
-  }
-  if (sameDay(start, end)) {
-    const endTime = end.getTime() !== start.getTime() ? ` - ${time(end)}` : '';
-    return `${formatDay(start)} @ ${time(start)}${endTime}`;
-  }
-  return `${formatDay(start)} @ ${time(start)} - ${formatDay(end)} @ ${time(end)}`;
-}
-
-function timeOfDay(d) {
-  const h = zoned(d).hour;
-  if (h < 12) return 'Morning';
-  if (h < 17) return 'Afternoon';
-  return 'Evening';
 }
 
 function buildImage(src, alt) {
@@ -307,10 +237,6 @@ function buildEmpty(config) {
   return empty;
 }
 
-function uniqueSorted(values) {
-  return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
-}
-
 function buildSelect(name, label, values) {
   const wrap = el('div', 'event-list-filter');
   const id = `event-list-${name}-${Math.random().toString(36).slice(2, 8)}`;
@@ -420,15 +346,7 @@ function renderList(block, events, config, intro, subscribe) {
   const filterTitle = el('h2', 'event-list-filters-title', 'Filters');
   filters.append(filterTitle);
   const selects = {};
-  const dims = [
-    ['category', 'Event Category', uniqueSorted(events.flatMap((e) => e.categories))],
-    ['venue', 'Venues', uniqueSorted(events.map((e) => e.venue))],
-    ['day', 'Day', ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-      .filter((d) => events.some((e) => e.start && fmtWeekday.format(e.start) === d))],
-    ['time', 'Time', ['Morning', 'Afternoon', 'Evening']
-      .filter((t) => events.some((e) => e.start && !e.allDay && timeOfDay(e.start) === t))],
-    ['city', 'City', uniqueSorted(events.map((e) => e.city))],
-  ];
+  const dims = filterOptions(events);
   dims.forEach(([name, label, values]) => {
     if (!values.length) return;
     const { wrap, select } = buildSelect(name, label, values);
@@ -460,30 +378,16 @@ function renderList(block, events, config, intro, subscribe) {
     window.history.replaceState(null, '', url);
   };
 
-  const matches = (ev) => {
-    const cat = state.category.toLowerCase();
-    if (cat && !ev.categories.some((c) => c.toLowerCase() === cat)) return false;
-    if (state.venue && ev.venue.toLowerCase() !== state.venue.toLowerCase()) return false;
-    const org = state.organizer.toLowerCase();
-    if (org && !splitList(ev.organizer).some((o) => o.toLowerCase() === org)) return false;
-    if (state.series && ev.series.toLowerCase() !== state.series.toLowerCase()) return false;
-    if (state.city && ev.city.toLowerCase() !== state.city.toLowerCase()) return false;
-    if (state.day && (!ev.start || fmtWeekday.format(ev.start) !== state.day)) return false;
-    if (state.time && (!ev.start || ev.allDay || timeOfDay(ev.start) !== state.time)) return false;
-    if (state.q) {
-      const hay = [ev.title, ev.description, ev.venue, ev.city, ...ev.categories].join(' ').toLowerCase();
-      if (!state.q.toLowerCase().split(/\s+/).every((t) => hay.includes(t))) return false;
-    }
-    return true;
-  };
+  // legacy flat state → shared filterState (scripts/events.js does the matching)
+  const asFilterState = () => ({
+    q: state.q,
+    facets: Object.fromEntries(['category', 'venue', 'organizer', 'series', 'city', 'day', 'time']
+      .map((k) => [k, state[k] ? [state[k]] : []])),
+    past: state.past ? '1' : '',
+  });
 
   const render = () => {
-    const now = new Date();
-    const pool = events
-      .filter((e) => e.start)
-      .filter((e) => (state.past ? e.end < now : e.end >= now))
-      .filter(matches)
-      .sort((a, b) => (state.past ? b.start - a.start : a.start - b.start));
+    const pool = selectEvents(events, asFilterState());
     const pages = Math.max(1, Math.ceil(pool.length / pageSize));
     state.page = Math.min(Math.max(state.page, 0), pages - 1);
     const slice = pool.slice(state.page * pageSize, (state.page + 1) * pageSize);
@@ -561,13 +465,107 @@ function renderList(block, events, config, intro, subscribe) {
 }
 
 /**
+ * List shape (Wire Blocks): paging bar + month-grouped results + empty state; filters
+ * arrive as `filterState` from event-filter. Binding pre-filters are locked.
+ */
+function renderListOnly(block, events, config, intro, wire) {
+  const pageSize = parseInt(config.limit, 10) || 10;
+  const locked = Object.fromEntries(EVENT_LOCK_KEYS
+    .filter((k) => config[k]).map((k) => [k, config[k]]));
+  let state = withLocked({}, locked);
+
+  const nav = el('div', 'event-list-nav');
+  const prevBtn = el('button', 'event-list-prev', '');
+  prevBtn.type = 'button';
+  prevBtn.setAttribute('aria-label', 'Previous events');
+  const nextBtn = el('button', 'event-list-next', '');
+  nextBtn.type = 'button';
+  nextBtn.setAttribute('aria-label', 'Next events');
+  const todayBtn = el('button', 'event-list-today', 'Today');
+  todayBtn.type = 'button';
+  const range = el('h2', 'event-list-range');
+  range.setAttribute('aria-live', 'polite');
+  nav.append(prevBtn, nextBtn, todayBtn, range);
+  const results = el('div', 'event-list-results');
+
+  const render = () => {
+    const past = state.past === '1';
+    const pool = selectEvents(events, state);
+    const pages = Math.max(1, Math.ceil(pool.length / pageSize));
+    const page = Math.min(pageOf(state), pages);
+    const slice = pool.slice((page - 1) * pageSize, page * pageSize);
+    block.dataset.page = page;
+    block.dataset.count = pool.length;
+
+    prevBtn.disabled = page <= 1;
+    nextBtn.disabled = page >= pages;
+    todayBtn.disabled = page <= 1;
+
+    if (slice.length) {
+      const first = slice[0].start;
+      const last = slice[slice.length - 1].start;
+      const [from, to] = past ? [last, first] : [first, last];
+      const now = !past && page === 1 && !state.from && !state.to;
+      const fromLabel = now ? 'Now' : fmtDate.format(from);
+      range.textContent = sameDay(from, to) && !now ? fromLabel : `${fromLabel} - ${fmtDate.format(to)}`;
+    } else {
+      range.textContent = past ? 'Past events' : 'Upcoming events';
+    }
+
+    if (!slice.length) {
+      results.replaceChildren(buildEmpty(config));
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    let currentMonth = '';
+    let ul;
+    slice.forEach((ev) => {
+      const month = fmtMonth.format(ev.start);
+      if (month !== currentMonth) {
+        currentMonth = month;
+        frag.append(el('h3', 'event-list-month', month));
+        ul = el('ul', 'event-list-items');
+        frag.append(ul);
+      }
+      ul.append(buildCard(ev, { cards: false }));
+    });
+    results.replaceChildren(frag);
+  };
+
+  const goTo = (page) => {
+    state = { ...state, page: page > 1 ? page : '' };
+    render();
+    block.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    wire.emit('pageChange', { page: page > 1 ? page : '' });
+  };
+  prevBtn.addEventListener('click', () => goTo(pageOf(state) - 1));
+  nextBtn.addEventListener('click', () => goTo(pageOf(state) + 1));
+  todayBtn.addEventListener('click', () => goTo(1));
+
+  const children = [];
+  if (intro.childNodes.length) children.push(intro);
+  children.push(nav, results);
+  block.replaceChildren(...children);
+  render();
+
+  wire.on('filterState', (value) => {
+    state = withLocked(normalizeState(value || {}), locked);
+    render();
+  });
+}
+
+/**
  * Event list: native, dependency-free list of events from a query index or sheet.
  * @param {Element} block The block element
  */
 export default async function decorate(block) {
+  // created from a wiring binding (before registration stamps the id) → list shape
+  const fromWiring = block.hasAttribute('data-wiring-block-id');
+  const wire = wiringHandle(block, 'event-list', wiringPorts);
   const { config, subscribeLinks, intro } = readAuthoring(block);
   const cards = block.classList.contains('related-cards');
-  const subscribe = cards ? null : buildSubscribe(subscribeLinks);
+  const listOnly = !cards && (fromWiring || /^(off|no|false)$/i.test(config.toolbar || ''));
+  const subscribe = cards || listOnly ? null : buildSubscribe(subscribeLinks);
   if (cards && subscribeLinks.length) {
     const p = el('p', 'event-list-subscribe');
     p.append(...subscribeLinks);
@@ -580,13 +578,14 @@ export default async function decorate(block) {
   let events = [];
   try {
     const rows = await queryIndex(config.source || DEFAULT_SOURCE, { sheet: config.sheet });
-    events = rows.map(normalise).filter((e) => e.title || e.path);
+    events = rows.map(normaliseEvent).filter((e) => e.title || e.path);
   } catch (e) {
     // eslint-disable-next-line no-console
     console.warn('event-list: could not load events', e);
   }
 
   if (cards) renderCards(block, events, config, intro);
+  else if (listOnly) renderListOnly(block, events, config, intro, wire);
   else renderList(block, events, config, intro, subscribe);
   block.removeAttribute('aria-busy');
 }

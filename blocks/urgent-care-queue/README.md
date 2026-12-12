@@ -12,6 +12,17 @@ Single block table. Content: Optional config rows (key | value): Wait Endpoint (
 
 No variations.
 
+## Wire Blocks
+
+| Direction | Port | Value |
+| --- | --- | --- |
+| in | `location` | `{ zip }` from `header-1`: clinics re-ordered nearest-first |
+
+Registers as `urgent-care-queue-<n>` (scripts/wiring.js `wiringHandle`; authored blocks get their final id after the wiring blocks exist, so ids owned by binding rows are skipped).
+
+Each clinic's ZIP is read from its Directions (Google Maps) link, else its text; ordering as in
+location-cards (ZIP proximity). Wait times (ClockwiseMD) are unchanged.
+
 ## Universal Editor fields
 
 N/A (Document Authoring project)

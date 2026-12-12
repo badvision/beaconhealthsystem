@@ -1,12 +1,34 @@
 // Header: reads the nav fragment (content/nav.plain.html) and renders it.
 // Fragment sections, in order: brand, search, tools, navigation links, location prompt copy.
 // All copy, links and images come from the fragment; this file only adds structure and behaviour.
+//
+// Wire Blocks: the header registers as `header-1` and is the page's location hub.
+//   outputs `location` {zip}   the visitor ZIP (Set My Location), restored from localStorage
+//                              `beacon-location-zip` on load and emitted once, then on change
+//           `searchQuery` {q}  the search form, when this page wires it (else it submits to
+//                              the external search as before)
+//           `submitted`        {form: 'search', q} | {form: 'location', zip}
+//   inputs  `location` {zip}   a ZIP set elsewhere (location-personalize): persisted, shown in
+//                              the label and re-emitted to the header's own consumers
+//           `prefill`          {q} fills the search box, {zip} the location dialog
+import { wiringHandle } from '../../scripts/wiring.js';
+import {
+  readStoredZip, storeZip, zipOf, ZIP_RE,
+} from '../../scripts/location.js';
+
+export const wiringPorts = {
+  inputs: ['location', 'prefill'],
+  outputs: ['location', 'searchQuery', 'submitted'],
+};
 
 const DESKTOP = window.matchMedia('(min-width: 900px)');
-// Shared with the location-personalize block (same key and event).
-const LOCATION_STORAGE_KEY = 'beacon-location-zip';
-const LOCATION_EVENT = 'beacon:location-change';
-const ZIP_RE = /^\d{5}$/;
+
+/** Page-level header state shared by the search form, the location dialog and labels. */
+const ctx = {
+  wire: null,
+  zip: '',
+  zipListeners: [],
+};
 
 async function fetchNav() {
   // metadata-independent: /content first (local preview), then the site root (DA/EDS)
@@ -26,20 +48,23 @@ async function fetchNav() {
 }
 
 function readZip() {
-  try {
-    const zip = window.localStorage.getItem(LOCATION_STORAGE_KEY);
-    return zip && ZIP_RE.test(zip) ? zip : '';
-  } catch (e) {
-    return '';
-  }
+  return ctx.zip;
 }
 
-function writeZip(zip) {
-  try {
-    if (zip) window.localStorage.setItem(LOCATION_STORAGE_KEY, zip);
-    else window.localStorage.removeItem(LOCATION_STORAGE_KEY);
-  } catch (e) { /* storage unavailable */ }
-  window.dispatchEvent(new CustomEvent(LOCATION_EVENT, { detail: { zip } }));
+/**
+ * Sets the ZIP: persists it, refreshes the labels and emits `location` when it changed.
+ * @param {string} zip 5-digit ZIP or ''
+ * @param {boolean} [fromUser] the visitor submitted the location dialog
+ */
+function writeZip(zip, fromUser = false) {
+  const changed = zip !== ctx.zip;
+  ctx.zip = zip;
+  storeZip(zip);
+  ctx.zipListeners.forEach((fn) => fn(zip));
+  if (ctx.wire) {
+    if (changed || fromUser) ctx.wire.emit('location', { zip });
+    if (fromUser) ctx.wire.emit('submitted', { form: 'location', zip });
+  }
 }
 
 /** Search: the section's link gives the form action, its text the placeholder. */
@@ -76,6 +101,12 @@ function buildSearch(section) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = input.value.trim();
+    // a search box/results pair on this page takes the query over the bus
+    if (q && ctx.wire && ctx.wire.wiresFrom('searchQuery').length) {
+      ctx.wire.emit('searchQuery', { q });
+      ctx.wire.emit('submitted', { form: 'search', q });
+      return;
+    }
     const url = new URL(form.action);
     if (q) url.searchParams.set('query', q);
     window.location.href = url.href;
@@ -136,7 +167,10 @@ function buildLocationDialog(section) {
       return;
     }
     input.setCustomValidity('');
-    writeZip(zip);
+    writeZip(zip, true);
+  });
+  ctx.zipListeners.push((zip) => {
+    if (!dialog.open) input.value = zip;
   });
   return dialog;
 }
@@ -159,7 +193,7 @@ function toLocationButton(li, dialog) {
     label.textContent = zip ? `${defaultLabel}: ${zip}` : defaultLabel;
   };
   update();
-  window.addEventListener(LOCATION_EVENT, update);
+  ctx.zipListeners.push(update);
   button.addEventListener('click', () => {
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
@@ -202,6 +236,8 @@ function setMenuState(nav, toggle, open) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
+  ctx.wire = wiringHandle(block, 'header', wiringPorts);
+  ctx.zip = readStoredZip();
   const fragment = await fetchNav();
   block.textContent = '';
   if (!fragment) return;
@@ -262,7 +298,7 @@ export default async function decorate(block) {
     const cloneLabel = clone.querySelector('.nav-location-label');
     const original = locationItem.querySelector('.nav-location-label');
     const syncLabel = () => { cloneLabel.textContent = original.textContent; };
-    window.addEventListener(LOCATION_EVENT, syncLabel);
+    ctx.zipListeners.push(syncLabel);
     menu.append(mobileLocation);
   }
 
@@ -282,4 +318,22 @@ export default async function decorate(block) {
   });
   // crossing the breakpoint closes the mobile menu and resets the toggle
   DESKTOP.addEventListener('change', () => setMenuState(nav, toggle, false));
+
+  if (ctx.wire) {
+    // a ZIP set by another block (location-personalize) becomes the page's location
+    ctx.wire.on('location', (value) => {
+      const zip = zipOf(value);
+      if (zip !== ctx.zip) writeZip(zip);
+    });
+    ctx.wire.on('prefill', (value) => {
+      if (!value || typeof value !== 'object') return;
+      const q = value.q ?? value.query;
+      const searchInput = block.querySelector('.nav-search input');
+      if (q !== undefined && searchInput) searchInput.value = `${q}`;
+      const zipInput = block.querySelector('.nav-location-input');
+      if (value.zip !== undefined && zipInput) zipInput.value = zipOf(value.zip);
+    });
+    // restored state: emitted once (the bus replays it to wired consumers on start)
+    ctx.wire.emit('location', { zip: ctx.zip });
+  }
 }

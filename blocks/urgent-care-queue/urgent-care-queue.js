@@ -1,4 +1,21 @@
 import { readKeyValueRows } from '../../scripts/query-index.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import { sortByZip, zipFromText, zipOf } from '../../scripts/location.js';
+
+/*
+ * Wire Blocks (registers as `urgent-care-queue-<n>`):
+ *   input `location` {zip}: clinics are re-ordered nearest-first. Each clinic's ZIP comes
+ *   from its Directions link (or address text); ZIP proximity is an approximation (see
+ *   scripts/location.js). An empty ZIP restores the authored order.
+ */
+export const wiringPorts = { inputs: ['location'], outputs: [] };
+
+/** A clinic card's ZIP: Directions/maps link first, then the card text. */
+export function clinicZip(slide) {
+  const maps = [...slide.querySelectorAll('a[href]')]
+    .find((a) => /maps|direction/i.test(`${a.getAttribute('href')} ${a.textContent}`));
+  return (maps && zipFromText(maps.getAttribute('href'))) || zipFromText(slide.textContent);
+}
 
 const DEFAULT_ENDPOINT = 'https://api.clockwisemd.com/v1/hospitals/{id}/waits';
 let instance = 0;
@@ -184,6 +201,8 @@ function setupCarousel(block, slidesList, id) {
 
 export default function decorate(block) {
   instance += 1;
+  const wire = wiringHandle(block, 'urgent-care-queue', wiringPorts);
+  const bus = window.hlx && window.hlx.blockBus;
   const { config, rest } = readKeyValueRows(block);
   const id = `urgent-care-queue-${instance}`;
   block.setAttribute('role', 'region');
@@ -218,4 +237,15 @@ export default function decorate(block) {
 
   // wait-time data layer is non-blocking
   pending.forEach(([slide, clinicId]) => loadWait(slide, clinicId, config));
+
+  const authored = [...slidesList.children];
+  authored.forEach((slide) => { slide.dataset.zip = clinicZip(slide); });
+  if (bus) {
+    wire.on('location', (value) => {
+      const ordered = sortByZip(authored, zipOf(value), (slide) => slide.dataset.zip);
+      if (ordered.every((slide, i) => slide === slidesList.children[i])) return;
+      slidesList.append(...ordered);
+      slidesList.scrollTo({ left: 0 });
+    });
+  }
 }

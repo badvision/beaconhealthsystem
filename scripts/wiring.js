@@ -286,6 +286,83 @@ export function registerWiringBlock(
   return id;
 }
 
+/* ------------------------------------------------------------------ *
+ * Wiring handles (Beacon): bus access for blocks that decorate before  *
+ * the wiring sheet is known                                           *
+ * ------------------------------------------------------------------ */
+
+/** Authored blocks waiting for their final id: block -> finish(). */
+const pendingHandles = new Map();
+let authoredSwept = false;
+
+/**
+ * A block's bus handle. Authored blocks decorate before the wiring sheet is fetched, so
+ * their `<name>-<n>` id is only final once the wiring blocks exist (ids taken by binding
+ * rows are skipped). The handle queues subscriptions and emits until then:
+ * `registerAuthoredBlocks` (before `bus.start`) assigns the id, registers the block,
+ * attaches the handlers and flushes the latest queued value per port (the bus replays
+ * them along the wires on start). Blocks created from a binding row, or decorated after
+ * that sweep, register at once.
+ *
+ *   const wire = wiringHandle(block, 'event-filter', wiringPorts);
+ *   wire.on('pageChange', (v) => ...);
+ *   wire.emit('filterState', state);
+ *
+ * @returns {{id: ?string, bus: ?object, ready: boolean, on: Function, emit: Function,
+ *   urlState: Function, wiresFrom: Function, binding: Function}}
+ */
+export function wiringHandle(block, name, ports, bus = globalThis.window?.hlx?.blockBus) {
+  let id = null;
+  const subs = [];
+  const emits = new Map();
+  let reader = null;
+  const handle = {
+    get id() { return id; },
+    get bus() { return bus; },
+    get ready() { return id !== null; },
+    on(port, fn) {
+      if (id && bus) bus.on(id, port, fn);
+      else subs.push([port, fn]);
+    },
+    emit(port, value) {
+      if (id && bus) bus.emit(id, port, value);
+      else {
+        emits.delete(port);
+        emits.set(port, value);
+      }
+    },
+    urlState(fn) {
+      if (id && bus) bus.urlState(id, fn);
+      else reader = fn;
+    },
+    wiresFrom(port) {
+      return id && bus && bus.wiresFrom ? bus.wiresFrom(id, port) : [];
+    },
+    binding() {
+      return id && bus ? bus.binding(id) : null;
+    },
+  };
+  const finish = () => {
+    pendingHandles.delete(block);
+    id = registerWiringBlock(block, name, ports, bus);
+    if (!bus) return;
+    if (reader) bus.urlState(id, reader);
+    subs.forEach(([port, fn]) => bus.on(id, port, fn));
+    emits.forEach((value, port) => bus.emit(id, port, value));
+    subs.length = 0;
+    emits.clear();
+  };
+  if (block.hasAttribute('data-wiring-block-id') || authoredSwept) finish();
+  else pendingHandles.set(block, finish);
+  return handle;
+}
+
+/** Test hook: forget pending handles and the sweep flag. */
+export function resetWiringHandles() {
+  pendingHandles.clear();
+  authoredSwept = false;
+}
+
 /**
  * Register every block on the page whose module exports `wiringPorts`
  * (and that did not register itself). Modules are the ones aem.js already
@@ -300,6 +377,14 @@ export async function registerAuthoredBlocks(doc, deps = {}) {
   const loadModule = deps.loadModule || ((name) => import(`${base}/blocks/${name}/${name}.js`));
   const blocks = assignWiringIds(doc);
   const registered = [];
+  // blocks holding a wiring handle get their final id now (document order)
+  blocks.filter((b) => pendingHandles.has(b)).forEach((b) => {
+    pendingHandles.get(b)();
+    registered.push(b.dataset.wiringBlockId);
+  });
+  // handles of blocks no longer in the document (or outside the sweep) still resolve
+  [...pendingHandles.values()].forEach((finish) => finish());
+  authoredSwept = true;
   const modules = new Map();
   await Promise.all(blocks.map(async (block) => {
     const name = block.dataset.blockName;

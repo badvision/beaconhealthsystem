@@ -330,10 +330,13 @@ export function createBlockBus(opts = {}) {
   const handlers = Object.create(null); // blockId -> port -> fn(value)
   const bindingHandlers = Object.create(null); // blockId -> fn(bindingRow|null)
   const last = Object.create(null); // "blockId:port" -> last emitted/delivered value
+  const urlReaders = Object.create(null); // blockId -> (URLSearchParams, bindingRow) => filterState
   let wires = [];
   let bindingRows = [];
   let applied = null; // the wiring payload currently applied (null = none yet)
   let started = false;
+  let markStarted;
+  const startedPromise = new Promise((resolve) => { markStarted = resolve; });
 
   /** The current page context used for row matching. */
   function context() {
@@ -367,8 +370,18 @@ export function createBlockBus(opts = {}) {
   function hydrateBlock(b) {
     if (!b.ports.outputs.includes('filterState') || b.ports.inputs.includes('filterState')) return;
     const params = new URLSearchParams(location.search);
-    const state = { q: params.get('q') || '', facets: {}, sort: '' };
     const row = binding(b.id);
+    if (typeof urlReaders[b.id] === 'function') {
+      // Beacon: the block parses its own params (legacy aliases, paging, dates)
+      const own = urlReaders[b.id](params, row);
+      if (own && typeof own === 'object') {
+        deliver(b.id, 'filterState', own);
+        // eslint-disable-next-line no-use-before-define
+        emit(b.id, 'filterState', own);
+      }
+      return;
+    }
+    const state = { q: params.get('q') || '', facets: {}, sort: '' };
     if (row && row.facetColumns) {
       String(row.facetColumns).split(',').map((s) => s.trim()).filter(Boolean)
         .forEach((col) => {
@@ -396,6 +409,27 @@ export function createBlockBus(opts = {}) {
     blocks[id] = entry;
     if (started) hydrateBlock(entry);
     return entry;
+  }
+
+  /**
+   * Beacon: register a block's URL reader, used by `hydrateFromUrl` instead of
+   * the default `{ q, facets, sort }` rebuild. `reader(params, bindingRow)`
+   * returns the block's full `filterState` (or null to skip). When the bus has
+   * already started, the block is hydrated right away.
+   */
+  function urlState(blockId, reader) {
+    urlReaders[blockId] = reader;
+    if (started && blocks[blockId]) hydrateBlock(blocks[blockId]);
+  }
+
+  /** Beacon: the page's wires leaving a source port (e.g. to decide on a fallback). */
+  function wiresFrom(blockId, port) {
+    return wires.filter((w) => w.sourceBlock === blockId && (!port || w.sourcePort === port));
+  }
+
+  /** Beacon: the page's wires arriving at a target port. */
+  function wiresTo(blockId, port) {
+    return wires.filter((w) => w.targetBlock === blockId && (!port || w.targetPort === port));
   }
 
   /**
@@ -477,10 +511,11 @@ export function createBlockBus(opts = {}) {
   async function start(options = {}) {
     let { wiring } = options;
     if (wiring === undefined) {
-      if (!hasDynamicBlocks()) return;
+      if (!hasDynamicBlocks()) { markStarted(); return; }
       wiring = await fetchWiring({ fetch: opts.fetch, location });
     }
     started = true;
+    markStarted();
     if (!wiring) return;
     if (wiring !== applied) {
       applyWiring(wiring);
@@ -511,6 +546,12 @@ export function createBlockBus(opts = {}) {
     start,
     reload,
     context,
+    urlState,
+    wiresFrom,
+    wiresTo,
+    /** Beacon: resolves once `start()` ran (the wiring, if any, is applied). */
+    whenStarted: () => startedPromise,
+    get started() { return started; },
     get wiring() { return applied; },
   };
 }

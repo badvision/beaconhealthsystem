@@ -1,11 +1,23 @@
 import { createOptimizedPicture, loadScript } from '../../scripts/aem.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import { consentGate } from '../../scripts/consent.js';
 
 /*
  * Embed Form
  * Embeds a third-party hosted form (iframe) referenced by a link, with an optional
  * image and heading/intro text. Default layout: image beside heading + form.
  * Options: alt (form-only layout: single narrow column, any image stacks above).
+ *
+ * Wire Blocks (registers as `embed-form-<n>`):
+ *   input  `consentState`  consent gate (scripts/consent.js): Blackbaud and Google forms are
+ *                          marketing content and wait behind "Load content" after an explicit
+ *                          decline; other hosts are functional. No decision loads as before.
+ *   output `embedLoaded` {url} once the form script/iframe has loaded.
+ * Third-party hosted forms cannot be prefilled or observed, so this block has no
+ * `prefill` / `submitted` ports (see the README).
  */
+
+export const wiringPorts = { inputs: ['consentState'], outputs: ['embedLoaded'] };
 
 function toUrl(href) {
   try {
@@ -47,7 +59,7 @@ function blackbaudForm(url) {
   return { script: `${url.origin}${url.pathname}`, formId };
 }
 
-function renderBlackbaud(frame, { script, formId }) {
+function renderBlackbaud(frame, { script, formId }, onLoad) {
   if (document.getElementById('bbox-root')) return; // one Blackbaud form per page
   const root = document.createElement('div');
   root.id = 'bbox-root';
@@ -55,7 +67,7 @@ function renderBlackbaud(frame, { script, formId }) {
   window.bboxInit = () => {
     if (window.bbox && typeof window.bbox.showForm === 'function') window.bbox.showForm(formId);
   };
-  loadScript(script, { async: '' }).catch(() => {
+  loadScript(script, { async: '' }).then(onLoad).catch(() => {
     root.remove();
   });
 }
@@ -109,19 +121,36 @@ export default function decorate(block) {
     content.append(frame);
 
     const blackbaud = blackbaudForm(url);
+    const wire = wiringHandle(block, 'embed-form', wiringPorts);
+    const loaded = () => { wire.emit('embedLoaded', { url: url.href }); };
+    // the consent placeholder goes above the fallback link, which always stays
+    const slot = document.createElement('div');
+    slot.className = 'embed-form-consent';
+    frame.prepend(slot);
+    const gate = consentGate({
+      wire,
+      frame: slot,
+      url: url.href,
+      label: title || 'Embedded form',
+      load: () => {
+        slot.remove();
+        if (blackbaud) {
+          renderBlackbaud(frame, blackbaud, loaded);
+          return;
+        }
+        const iframe = document.createElement('iframe');
+        iframe.src = url.href;
+        iframe.title = title || `Form from ${url.hostname.replace(/^www\./, '')}`;
+        iframe.loading = 'lazy';
+        iframe.setAttribute('allow', 'payment');
+        iframe.addEventListener('load', loaded, { once: true });
+        frame.prepend(iframe);
+      },
+    });
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       observer.disconnect();
-      if (blackbaud) {
-        renderBlackbaud(frame, blackbaud);
-        return;
-      }
-      const iframe = document.createElement('iframe');
-      iframe.src = url.href;
-      iframe.title = title || `Form from ${url.hostname.replace(/^www\./, '')}`;
-      iframe.loading = 'lazy';
-      iframe.setAttribute('allow', 'payment');
-      frame.prepend(iframe);
+      gate.request();
     }, { rootMargin: '200px' });
     observer.observe(frame);
   }

@@ -12,6 +12,19 @@ Single block table. Content: Optional config rows (two cells: key | value): API 
 
 No variations.
 
+## Wire Blocks
+
+| Direction | Port | Value |
+| --- | --- | --- |
+| in | `location` | `{ zip }` from `header-1`: cards re-ordered nearest-first |
+
+Registers as `location-cards-<n>` (scripts/wiring.js `wiringHandle`; authored blocks get their final id after the wiring blocks exist, so ids owned by binding rows are skipped).
+
+Each card's ZIP comes from its Yext `address.postalCode` or the authored address text. Ordering
+is a ZIP-proximity approximation (`scripts/location.js`: same ZIP, same 3-digit sectional
+centre, numeric distance; no geocoder); an empty ZIP restores the authored/Yext order. The Yext
+data source is unchanged.
+
 ## Universal Editor fields
 
 N/A (Document Authoring project)

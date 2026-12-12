@@ -1,4 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import { consentGate, embedPorts } from '../../scripts/consent.js';
 
 const VIDEO_HOSTS = /(?:^|\.)(youtube\.com|youtu\.be|vimeo\.com)$/i;
 
@@ -21,16 +23,29 @@ function videoEmbedUrl(href) {
   return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
 }
 
-function lazyEmbed(container, src, title) {
-  const load = () => {
-    const iframe = document.createElement('iframe');
-    iframe.src = src;
-    iframe.title = title || 'Venue video';
-    iframe.loading = 'lazy';
-    iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    container.replaceChildren(iframe);
-  };
+function lazyEmbed(container, src, title, block) {
+  // YouTube/Vimeo are marketing embeds: consent gate (scripts/consent.js); the block
+  // registers as venue-details-<n> (input consentState) only when it holds a video
+  const wire = block ? wiringHandle(block, 'venue-details', embedPorts) : null;
+  const gate = consentGate({
+    wire,
+    frame: container,
+    url: src,
+    label: title || 'Venue video',
+    load: () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = title || 'Venue video';
+      iframe.loading = 'lazy';
+      iframe.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.addEventListener('load', () => {
+        if (wire) wire.emit('embedLoaded', { url: src });
+      }, { once: true });
+      container.replaceChildren(iframe);
+    },
+  });
+  const load = () => gate.request();
   if (!('IntersectionObserver' in window)) {
     load();
     return;
@@ -91,7 +106,7 @@ export default function decorate(block) {
             const wrap = document.createElement('div');
             wrap.className = 'venue-details-video';
             wrap.append(a);
-            lazyEmbed(wrap, embed, a.textContent.trim());
+            lazyEmbed(wrap, embed, a.textContent.trim(), block);
             media.append(wrap);
             return;
           }

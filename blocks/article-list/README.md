@@ -17,6 +17,25 @@ Single block table. Content: Optional key/value config rows (two cells): Index (
 | Date Badge Excerpt | `date-badge-excerpt` |
 | Featured Sidebar | `featured-sidebar` |
 
+## Wire Blocks
+
+| Direction | Port | Value |
+| --- | --- | --- |
+| in | `filterState` | from `news-filter-<n>`: `{ q, facets: {category, tag, author}, page }` |
+| out | `pageChange` | `{ page }` when the visitor pages (wire back to the filter for URL sync) |
+
+Registers as `article-list-<n>` (scripts/wiring.js `wiringHandle`; authored blocks get their final id after the wiring blocks exist, so ids owned by binding rows are skipped).
+
+- Without wiring (the standalone strips such as "Recent news and inspiring stories", archives,
+  tag/category/author pages) the block behaves as before: config first, URL params `?category
+  ?tag ?author ?q ?page` override, paging uses its own `?page=` links. The URL-param filtering is
+  **deprecated** as a filter UI (kept for back-compat); new filter UIs use news-filter.
+- Once a `filterState` arrives it follows the filter (and stops reading the URL itself); its
+  config `category` / `tag` / `author` stay locked pre-filters. Paging emits `pageChange` when
+  that port is wired, else keeps its own `?page=` links.
+- Binding rows have no content rows: `heading` (+ `headingLevel`, default 3) adds the intro
+  heading and `moreLink` + `moreLabel` the footer link (e.g. "View Archive").
+
 ## Universal Editor fields
 
 N/A (Document Authoring project)

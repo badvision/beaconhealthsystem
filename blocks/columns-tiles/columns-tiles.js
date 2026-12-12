@@ -1,4 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import { gateInlineEmbed } from '../../scripts/consent.js';
 
 /**
  * Converts a paragraph that holds only a YouTube/Vimeo/mp4 link into a lazy player.
@@ -29,12 +31,29 @@ function decorateVideo(link) {
       if (/^\d+$/.test(id || '')) src = `https://player.vimeo.com/video/${id}`;
     }
     if (!src) return;
-    el = document.createElement('iframe');
-    el.src = src;
-    el.loading = 'lazy';
-    el.title = link.textContent.trim() || 'Video';
-    el.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-    el.allowFullscreen = true;
+    const title = link.textContent.trim() || 'Video';
+    const wrap = document.createElement('div');
+    wrap.className = 'columns-tiles-video';
+    // YouTube/Vimeo are marketing embeds: consent gate (scripts/consent.js)
+    gateInlineEmbed({
+      block: link.closest('.block') || link.parentElement,
+      name: 'columns-tiles',
+      frame: wrap,
+      url: src,
+      label: title,
+      register: wiringHandle,
+      build: () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.loading = 'lazy';
+        iframe.title = title;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        iframe.allowFullscreen = true;
+        return iframe;
+      },
+    });
+    (link.closest('p') || link).replaceWith(wrap);
+    return;
   }
   const wrap = document.createElement('div');
   wrap.className = 'columns-tiles-video';

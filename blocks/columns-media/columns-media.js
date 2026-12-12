@@ -1,4 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import { gateInlineEmbed } from '../../scripts/consent.js';
 
 const SIDEBAR_OPTIONS = ['sidebar', 'sidebar-light', 'sidebar-2', 'sidebar-3', 'sidebar-4', 'sidebar-cyan', 'sidebar-red'];
 const COLLAGE_OPTIONS = ['collage', 'collage-red'];
@@ -44,13 +46,26 @@ function decorateVideoLink(link) {
   } else {
     const src = embedUrl(url);
     if (!src) return;
-    const iframe = document.createElement('iframe');
-    iframe.src = src;
-    iframe.loading = 'lazy';
-    iframe.title = link.textContent.trim() || 'Video';
-    iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-    iframe.allowFullscreen = true;
-    wrapper.append(iframe);
+    const title = link.textContent.trim() || 'Video';
+    // YouTube/Vimeo are marketing embeds: consent gate (scripts/consent.js); the block
+    // registers as columns-media-<n> (input consentState) only when it holds one
+    gateInlineEmbed({
+      block: link.closest('.block') || link.parentElement,
+      name: 'columns-media',
+      frame: wrapper,
+      url: src,
+      label: title,
+      register: wiringHandle,
+      build: () => {
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.loading = 'lazy';
+        iframe.title = title;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        iframe.allowFullscreen = true;
+        return iframe;
+      },
+    });
   }
   const holder = link.closest('p') || link;
   holder.replaceWith(wrapper);

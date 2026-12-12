@@ -3,6 +3,15 @@ import { readKeyValueRows } from '../../scripts/query-index.js';
 import {
   yextSettings, yextQuery, formatAddress, entityUrl,
 } from '../../scripts/yext.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import { sortByZip, zipFromText, zipOf } from '../../scripts/location.js';
+
+/*
+ * Wire Blocks (registers as `location-cards-<n>`):
+ *   input `location` {zip}: cards are re-ordered nearest-first (ZIP proximity, see
+ *   scripts/location.js); an empty ZIP restores the authored / Yext order.
+ */
+export const wiringPorts = { inputs: ['location'], outputs: [] };
 
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
@@ -126,7 +135,18 @@ function cardFromEntity(result, labels) {
     body.append(p);
   }
   li.append(body);
+  li.dataset.zip = data.address?.postalCode || '';
   return li;
+}
+
+/** Re-orders the cards nearest-first to a ZIP (authored order when there is none). */
+function orderCards(track, zip) {
+  const cards = [...track.children];
+  const original = [...cards].sort((a, b) => Number(a.dataset.order) - Number(b.dataset.order));
+  const ordered = sortByZip(original, zip, (card) => card.dataset.zip);
+  if (ordered.every((card, i) => card === cards[i])) return;
+  track.append(...ordered);
+  track.scrollTo({ left: 0 });
 }
 
 function setupScroller(block, track) {
@@ -156,6 +176,8 @@ function setupScroller(block, track) {
 }
 
 export default async function decorate(block) {
+  const wire = wiringHandle(block, 'location-cards', wiringPorts);
+  const bus = window.hlx && window.hlx.blockBus;
   const { config, rest } = readKeyValueRows(block);
   const settings = yextSettings(config, { verticalKey: 'locations', limit: 12 });
   const labels = { learnMore: config['learn-more-label'] || 'Learn More' };
@@ -189,5 +211,10 @@ export default async function decorate(block) {
   if (!track.children.length) {
     block.append(el('p', 'location-cards-empty', config['empty-message'] || 'No locations found.'));
   }
+  [...track.children].forEach((card, i) => {
+    card.dataset.order = i;
+    if (!card.dataset.zip) card.dataset.zip = zipFromText(card.textContent);
+  });
   setupScroller(block, track);
+  if (bus) wire.on('location', (value) => orderCards(track, zipOf(value)));
 }

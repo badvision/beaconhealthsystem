@@ -3,7 +3,16 @@
  * Plays a self-hosted video file (mp4/webm/mov) with native browser controls.
  * Content: a link to the video file, optional poster picture, optional caption text.
  * YouTube/Vimeo links are embedded as an iframe as a fallback.
+ *
+ * Wire Blocks (registers as `video-native-<n>`):
+ *   input  `consentState`  the YouTube/Vimeo fallback iframe is a marketing embed (consent
+ *                          gate, scripts/consent.js); self-hosted video always plays.
+ *   output `embedLoaded` {url} once the player has loaded.
  */
+import { wiringHandle } from '../../scripts/wiring.js';
+import { consentGate } from '../../scripts/consent.js';
+
+export const wiringPorts = { inputs: ['consentState'], outputs: ['embedLoaded'] };
 
 const VIDEO_TYPES = {
   mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg', ogg: 'video/ogg', mov: 'video/quicktime',
@@ -111,10 +120,26 @@ export default function decorate(block) {
   if (caption.textContent.trim()) children.push(caption);
   block.replaceChildren(...children);
 
+  const wire = wiringHandle(block, 'video-native', wiringPorts);
+  const gate = consentGate({
+    wire,
+    frame: media,
+    url: url.href,
+    // self-hosted files are first-party; only the hosted (YouTube/Vimeo) fallback is gated
+    category: isHosted(url) ? '' : 'functional',
+    label,
+    load: () => {
+      const player = buildPlayer(url, posterSrc, label);
+      player.addEventListener(player.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', () => {
+        wire.emit('embedLoaded', { url: url.href });
+      }, { once: true });
+      media.replaceChildren(player);
+    },
+  });
   const observer = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     observer.disconnect();
-    media.append(buildPlayer(url, posterSrc, label));
+    gate.request();
   }, { rootMargin: '200px' });
   observer.observe(media);
 }

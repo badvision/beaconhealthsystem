@@ -1,5 +1,12 @@
 import { readKeyValueRows } from '../../scripts/query-index.js';
-import { yextSettings, yextQuery, entityUrl } from '../../scripts/yext.js';
+/*
+ * DEPRECATED (Wire Blocks Phase B): the combined box + results block. New pages use
+ * search-box + search-results wired by `filterState` (urlSync `q`; `?query=` still read).
+ * Kept so authored pages render until they are re-imported.
+ */
+import {
+  yextSettings, yextQuery, resultTitle, resultSnippet, resultUrl,
+} from '../../scripts/yext.js';
 
 const PARAM = 'query';
 let instance = 0;
@@ -11,23 +18,10 @@ function el(tag, className, text) {
   return node;
 }
 
-function resultTitle(data) {
-  return data.name || data.question || data.title || '';
-}
-
-function resultSnippet(result) {
-  const data = result.data || {};
-  const fields = result.highlightedFields || {};
-  const hl = fields.s_snippet?.value || fields.description?.value;
-  const text = hl || data.s_snippet || data.description || data.answer || data.richTextDescription || '';
-  const plain = `${text}`.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  return plain.length > 240 ? `${plain.slice(0, 237)}...` : plain;
-}
-
 function renderResult(result) {
   const data = result.data || {};
   const li = el('li', 'site-search-result');
-  const url = entityUrl(data) || data.c_url || data.url || '';
+  const url = resultUrl(data);
   const title = el('h3', 'site-search-result-title');
   if (url) {
     const a = el('a', '', resultTitle(data));

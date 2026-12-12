@@ -20,6 +20,8 @@ import {
   registerAuthoredBlocks,
   listenForWiringToggle,
   placementOf,
+  wiringHandle,
+  resetWiringHandles,
 } from '../scripts/wiring.js';
 import { createBlockBus } from '../scripts/block-bus.js';
 
@@ -436,4 +438,56 @@ test('Wire Blocks toggle reaches the overlay on every click, with no aem-sidekic
   registered[0].fn();
   await new Promise((resolve) => { setTimeout(resolve, 0); });
   assert.equal(opened, 2);
+});
+
+/* ------------------------- wiring handles (Phase B) ------------------------- */
+
+test('wiringHandle: authored blocks queue on/emit until the sweep, then get ids that skip binding ids', async () => {
+  resetWiringHandles();
+  const p = decoratedPage();
+  const bus = createBlockBus({ location: { pathname: '/' }, history: { replaceState() {} } });
+  // decorated before the wiring is known: no id yet, nothing reaches the bus
+  const header = wiringHandle(p.header, 'header', { outputs: ['location'] }, bus);
+  const cards = wiringHandle(p.cards1, 'location-cards', { inputs: ['location'] }, bus);
+  const got = [];
+  cards.on('location', (v) => got.push(v.zip));
+  header.emit('location', { zip: '11111' });
+  header.emit('location', { zip: '46514' }); // latest value per port wins
+  assert.equal(header.id, null);
+  assert.equal(header.ready, false);
+  assert.deepEqual(header.wiresFrom('location'), []);
+  assert.equal(Object.keys(bus.blocks).length, 0);
+  bus.setWiring({
+    wires: {
+      data: [{
+        sourceBlock: 'header-1', sourcePort: 'location', targetBlock: 'location-cards-2', targetPort: 'location',
+      }],
+    },
+    bindings: { data: [] },
+  });
+  await registerAuthoredBlocks(p.doc, { bus, loadModule: async () => ({}) });
+  assert.equal(header.id, 'header-1');
+  assert.equal(cards.id, 'location-cards-2', 'location-cards-1 belongs to the wiring block');
+  assert.equal(p.cards1.getAttribute('data-wiring-block-id'), 'location-cards-2');
+  assert.deepEqual(got, ['46514'], 'the queued value is flushed once, along the wire');
+  assert.equal(header.wiresFrom('location').length, 1);
+  // after the sweep, new handles register at once
+  const late = wiringHandle(p.cards2, 'location-cards', { inputs: ['location'] }, bus);
+  assert.equal(late.id, 'location-cards-3');
+  resetWiringHandles();
+});
+
+test('wiringHandle: blocks created from a binding row register immediately; urlState is forwarded', () => {
+  resetWiringHandles();
+  const p = decoratedPage();
+  const bus = createBlockBus({ location: { pathname: '/', search: '?q=x' }, history: { replaceState() {} } });
+  const h = wiringHandle(p.wired, 'location-cards', { outputs: ['filterState'] }, bus);
+  assert.equal(h.id, 'location-cards-1');
+  assert.ok(bus.blocks['location-cards-1']);
+  const seen = [];
+  h.on('filterState', (v) => seen.push(v.q));
+  h.urlState((params) => ({ q: params.get('q').toUpperCase(), facets: {} }));
+  bus.start({ wiring: { wires: { data: [] }, bindings: { data: [] } } });
+  assert.deepEqual(seen.slice(-1), ['X']);
+  resetWiringHandles();
 });

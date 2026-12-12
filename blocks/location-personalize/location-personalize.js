@@ -1,30 +1,42 @@
+/*
+ * Location personalize: "Set My Location" panel with a ZIP form.
+ *
+ * Wire Blocks (registers as `location-personalize-<n>`):
+ *   outputs `location` {zip}  the ZIP the visitor saved or cleared (wire it to `header-1`,
+ *                             which persists it and forwards it to the page's consumers)
+ *           `submitted` {zip} the ZIP form was submitted (or cleared: zip '')
+ *   inputs  `location` {zip}  the page ZIP (from `header-1`) shown as "Your location"
+ *           `prefill` {zip}   fills the ZIP field
+ * The ZIP is also persisted in localStorage `beacon-location-zip` (state), so the panel
+ * shows the saved ZIP on load even when nothing is wired.
+ */
 import { readKeyValueRows } from '../../scripts/query-index.js';
+import { wiringHandle } from '../../scripts/wiring.js';
+import {
+  LOCATION_STORAGE_KEY, ZIP_RE, readStoredZip, storeZip, zipOf,
+} from '../../scripts/location.js';
 
-export const LOCATION_STORAGE_KEY = 'beacon-location-zip';
-export const LOCATION_EVENT = 'beacon:location-change';
-const ZIP_RE = /^\d{5}$/;
+export { LOCATION_STORAGE_KEY };
 
-function readZip(key) {
-  try {
-    const zip = window.localStorage.getItem(key);
-    return zip && ZIP_RE.test(zip) ? zip : '';
-  } catch (e) {
-    return '';
-  }
-}
-
-function writeZip(key, zip) {
-  try {
-    if (zip) window.localStorage.setItem(key, zip);
-    else window.localStorage.removeItem(key);
-  } catch (e) { /* storage unavailable: keep in-page state only */ }
-  window.dispatchEvent(new CustomEvent(LOCATION_EVENT, { detail: { zip } }));
-}
+export const wiringPorts = {
+  inputs: ['location', 'prefill'],
+  outputs: ['location', 'submitted'],
+};
 
 let instance = 0;
 
 export default function decorate(block) {
   instance += 1;
+  const wire = wiringHandle(block, 'location-personalize', wiringPorts);
+  const bus = window.hlx && window.hlx.blockBus;
+  const readZip = (key) => readStoredZip(key);
+  const writeZip = (key, zip) => {
+    storeZip(zip, key);
+    if (bus) {
+      wire.emit('location', { zip });
+      wire.emit('submitted', { zip });
+    }
+  };
   const { config, rest } = readKeyValueRows(block);
   const storageKey = config['storage-key'] || LOCATION_STORAGE_KEY;
   const labels = {
@@ -114,9 +126,15 @@ export default function decorate(block) {
     render('');
     input.focus();
   });
-  window.addEventListener(LOCATION_EVENT, (e) => {
-    if (!form.contains(document.activeElement)) render(e.detail?.zip || '');
-  });
+  if (bus) {
+    wire.on('location', (value) => {
+      if (!form.contains(document.activeElement)) render(zipOf(value));
+    });
+    wire.on('prefill', (value) => {
+      const zip = zipOf(value);
+      if (zip) input.value = zip;
+    });
+  }
 
   const controls = document.createElement('div');
   controls.className = 'location-personalize-controls';

@@ -2,9 +2,9 @@
 
 Runtime, overlay and Studio adapted from
 [badvision/smb-eds-template](https://github.com/badvision/smb-eds-template) (its `AGENTS.md` §2–§6).
-This page covers what is different on Beacon and how to operate it. It describes the code as of
-Phase A: the runtime and tooling are in place, but no existing block uses the bus yet (that is
-Phase B) and the wiring sheet is empty (Phase C fills it).
+This page covers what is different on Beacon and how to operate it. Phase A built the runtime
+and tooling; Phase B put the interacting blocks on the bus (see [Blocks on the bus](#blocks-on-the-bus-phase-b)).
+The wiring sheet is still empty: Phase C fills it (see [What Phase C must emit](#what-phase-c-must-emit)).
 
 ## Files
 
@@ -123,8 +123,10 @@ venue page.
   `fragment` are never numbered.
 - An authored block becomes wireable, and is shown in the overlay, when it registers. There are
   two ways:
-  - It calls `registerWiringBlock(block, name, wiringPorts)` from `/scripts/wiring.js` in its
-    `decorate`. This stamps `data-wiring-block-id` and calls `bus.register`.
+  - It takes a `wiringHandle(block, name, wiringPorts)` from `/scripts/wiring.js` in its
+    `decorate` (Phase B; see [Writing a wired block](#writing-a-wired-block)). The handle
+    registers the block (`registerWiringBlock`: stamps `data-wiring-block-id`, calls
+    `bus.register`) once its id is final.
   - Its module exports `wiringPorts`. After the sections load, `registerAuthoredBlocks` picks it
     up from the module aem.js already imported, so there is no extra request.
 
@@ -142,9 +144,14 @@ venue page.
   has wired blocks.
 - **`applyWiring(json)`** is the Studio save hook. It re-announces bindings, replays values and
   re-hydrates. **`reload()`** fetches the sheet again (repo copy first on localhost).
-- `hydrateFromUrl` is unchanged from the template: it rebuilds `filterState` (`q` plus
-  `facetColumns`) for blocks that output `filterState` and do not consume it. It also runs for
-  blocks that register after `start`.
+- `hydrateFromUrl` rebuilds `filterState` for blocks that output `filterState` and do not
+  consume it, also for blocks that register after `start`. Default (template): `q` plus
+  `facetColumns`. **Beacon:** a block can register its own URL reader with
+  `bus.urlState(id, (params, bindingRow) => state)`; the split filter blocks use it to read
+  paging, dates and legacy param names.
+- **`wiresFrom(id, port)` / `wiresTo(id, port)`** list the page's wires (e.g. the header
+  submits to the external search unless `searchQuery` is wired). **`whenStarted()`** resolves
+  once `start()` ran; **`started`** tells whether it did.
 
 ## Page lifecycle
 
@@ -272,30 +279,151 @@ consequences follow:
 Keep the repo copy (`content/config/wiring.json`) in step for local work. It is not uploaded
 automatically. Uploading, previewing and publishing need an explicit request.
 
-## Writing a wired block (Phase B)
+## Writing a wired block
 
 ```js
 import { readBlockConfig } from '../../scripts/aem.js';
-import { registerWiringBlock } from '../../scripts/wiring.js';
+import { wiringHandle } from '../../scripts/wiring.js';
 
-export const wiringPorts = { inputs: ['location'], outputs: ['filterState'] };
+export const wiringPorts = { inputs: ['pageChange'], outputs: ['filterState'] };
 
 export default function decorate(block) {
-  const id = registerWiringBlock(block, 'event-filter', wiringPorts);
+  const wire = wiringHandle(block, 'event-filter', wiringPorts);
   const config = readBlockConfig(block); // binding config rows, or authored rows
-  const bus = window.hlx.blockBus;
-  bus.onBinding(id, (row) => { /* optional: react to Studio edits */ });
-  bus.on(id, 'location', ({ zip }) => { /* … */ });
-  // bus.emit(id, 'filterState', { q, facets, sort });
+  wire.on('pageChange', ({ page }) => { /* … */ });
+  wire.urlState((params) => stateFromParams(params, EVENT_SCHEMA));
+  wire.emit('filterState', { q: '', facets: {}, page: '' });
 }
 ```
 
 Guidelines:
 
-- Keep the pure logic in exported functions and unit-test it under `test/`.
+- Use `wiringHandle`, not `registerWiringBlock`, in `decorate`. Authored blocks decorate before
+  the wiring sheet is fetched, so their `<name>-<n>` id is only final once the wiring blocks
+  exist (ids owned by binding rows are skipped). The handle queues `on`/`emit`/`urlState` until
+  `registerAuthoredBlocks` (before `bus.start`) assigns the id; the bus then replays the latest
+  values along the wires. Blocks created from a binding row, or decorated after that sweep,
+  register at once. (Registering in `decorate` with `registerWiringBlock` gave an authored
+  event-list the id `event-list-1` of the binding row on the same page.)
+- Keep the pure logic in exported functions or `/scripts/` modules and unit-test it under `test/`.
 - Never import other blocks; shared code goes in `/scripts/`.
-- Export `wiringPorts` even for blocks that call `registerWiringBlock`, because the palette reads
-  them.
+- Export `wiringPorts` even for blocks that use a handle, because the palette reads them.
+  Exception: content blocks that only sometimes hold an embed (columns-media, columns-tiles,
+  venue-details) register through the consent gate when they do, and do not export it.
+
+## Blocks on the bus (Phase B)
+
+### Ports
+
+| Block | Id | Inputs | Outputs |
+| --- | --- | --- | --- |
+| header | `header-1` | `location` {zip}, `prefill` {q, zip} | `location` {zip}, `searchQuery` {q}, `submitted` |
+| consent source (`scripts/consent.js`, drawn on `<footer>`) | `consent-1` | — | `consentState` {consented, decided, categories, source} |
+| location-personalize | `location-personalize-<n>` | `location`, `prefill` {zip} | `location` {zip}, `submitted` {zip} |
+| location-cards | `location-cards-<n>` | `location` | — |
+| urgent-care-queue | `urgent-care-queue-<n>` | `location` | — |
+| search-box (new) | `search-box-<n>` | `searchQuery` {q}, `prefill` {q}, `pageChange` | `filterState` |
+| search-results (new) | `search-results-<n>` | `filterState` | `selectedItem` {id, title, url, record}, `pageChange` |
+| event-filter (new) | `event-filter-<n>` | `pageChange`, `prefill` | `filterState` |
+| event-list | `event-list-<n>` | `filterState` | `pageChange` {page} |
+| news-filter (new) | `news-filter-<n>` | `pageChange`, `prefill` | `filterState` |
+| article-list | `article-list-<n>` | `filterState` | `pageChange` {page} |
+| newsletter-signup | `newsletter-signup-<n>` | `prefill` {first_name, last_name, email, zip} | `submitted` {status: 'handoff', action, data} |
+| embed-video, embed-form, video-native | `<name>-<n>` | `consentState` | `embedLoaded` {url} |
+| columns-media, columns-tiles, venue-details (only with a video) | `<name>-<n>` | `consentState` | `embedLoaded` {url} |
+
+`filterState` is `{ q, facets: { <name>: string[] }, sort, page: n|'' , ...extra }`
+(`scripts/filter-state.js`). The filter blocks own it; the lists treat their binding
+pre-filters as locks; paging goes list → `pageChange` → filter → `filterState`, so `page` is in
+the URL.
+
+### urlSync params and legacy deep links
+
+| Wire | urlSync | Legacy params mapped (then dropped from the URL) |
+| --- | --- | --- |
+| `search-box-n.filterState → search-results-n` | `q,page` | `query` |
+| `event-filter-n.filterState → event-list-n` | `q,category,venue,city,day,time,from,to,past,page` | `tribe-bar-search`→q, `eventDisplay=past`→past=1, `tribe-bar-date`→from, `tribe_eventcategory`/`tribe-events-cat`→category, `tribe_venue`→venue (the combined list's `q category venue city past` are canonical) |
+| `news-filter-n.filterState → article-list-n` | `q,category,tag,author,page` | `s`→q, `paged`→page, `category_name`→category, `author_name`→author |
+
+### Decisions
+
+- **Location.** The header is the hub: it restores the ZIP from localStorage
+  `beacon-location-zip` (state) and emits it once; location-personalize sends a new ZIP to the
+  header, which persists it and re-emits it. The `beacon:location-change` window event is
+  gone. Consumers order nearest-first by ZIP proximity (no geocoder: same ZIP, same 3-digit
+  sectional centre, numeric distance), from the Yext postal code, the authored address or the
+  Directions link. cards-provider is **not** ZIP-aware (no location data in its cards), so it has
+  no port.
+- **Consent.** `consent.update` is replaced by `consent-1.consentState`, emitted before the bus
+  starts (scripts.js) and again by `consent-check.js`. The stand-in check declines by default,
+  but that default is **not a visitor decision** (`decided: false`): gated embeds load as
+  before. An explicit decision (`?consent=decline`, `?consent=marketing,analytics`, or a future
+  CMP calling `publishConsent(bus, state)`) gates them. Marketing: YouTube, Vimeo, Facebook,
+  Blackbaud, Google Docs/Sheets/Drive/Calendar. Functional (always load): Google Maps, same-site
+  and other hosts, self-hosted video. A marketing embed waits for the bus (max 3 s) before
+  deciding, so a decision always arrives first; an embed without the consent wire loads as before.
+- **Header search.** Emits `searchQuery` only when this page wires it; otherwise it submits to
+  the external search (`?query=`) as before.
+- **Forms.** The forms plugin `form` block (vendored, blocks/form) renders the newsletter
+  (definition migrated from the SFMC page). SFMC is Web-to-Lead with reCAPTCHA, so submit hands
+  off to the SFMC page (GET with the values), and the fallback link stays. Blackbaud / iframe
+  forms (embed-form) cannot expose `prefill`/`submitted`. The ZIP form (location-personalize) and
+  header search are small native forms with `prefill`/`submitted`.
+- **Back-compat until Phase C.** Authored site-search, combined event-list (toolbar inside) and
+  article-list (URL-param filters) keep working without wiring and are marked deprecated in their
+  READMEs. Without the Phase C wires, a ZIP change reaches the other blocks on the next page load.
+
+### What Phase C must emit
+
+Rows below use the sheet columns (`placement`, `section`, config columns in camelCase).
+
+**`wires` (global rows, `page: *`):**
+
+| sourceBlock | sourcePort | targetBlock | targetPort |
+| --- | --- | --- | --- |
+| header-1 | location | location-personalize-1 | location |
+| location-personalize-1 | location | header-1 | location |
+| header-1 | location | location-cards-1 (and -2 where a page has two) | location |
+| header-1 | location | urgent-care-queue-1 | location |
+| header-1 | location | newsletter-signup-1 | prefill |
+| consent-1 | consentState | embed-video-1 … embed-video-3, embed-form-1, video-native-1, columns-media-1/-2, columns-tiles-1, venue-details-1 | consentState |
+
+**Events calendar (`/events`):** remove the authored event-list; bindings
+`event-filter-1` and `event-list-1` with the **same** `placement` and `section` (filters left,
+list right). `event-filter-1`: `subscribe` = the four calendar links as `Label|url; …`.
+`event-list-1`: `pageSize: 10`. Wires (page `/events`): `event-filter-1 filterState →
+event-list-1 filterState`, urlSync `q,category,venue,city,day,time,from,to,past,page`;
+`event-list-1 pageChange → event-filter-1 pageChange`.
+
+**Venue / organizer / series pages (47 + 12 + series):** these pages carry no `template` or
+`venue`/`organizer`/`series` metadata today, so either Phase C adds `Template` plus `Venue` /
+`Organizer` / `Series` metadata and emits one glob/template row per type (e.g. `page: /venue/*`,
+`blockId: event-list-1`, `venue: {meta:venue}`), or it emits per-page rows. Each page gets the
+same `event-filter-1` + `event-list-1` pair and wires as /events; the lock (`venue` /
+`organizer` / `series`) goes on the **event-list** row (event-filter reads it and hides that
+filter), the page's subscribe links on the event-filter row. Related-cards lists on event pages:
+`event-list-1`, `classes: related-cards`, `limit: 3`, `category`, `moreLink` (unchanged shape,
+no wires).
+
+**News landing (`/news`) and archive (`/news-archive`):** `news-filter-1` + `article-list-1`
+(`classes: featured-sidebar` / `date-badge-excerpt`, `path: /news/`, `pageSize`, `showAuthor`,
+`excerpt`), news-filter `facets: category,tag,author`. Wires: `news-filter-1 filterState →
+article-list-1 filterState`, urlSync `q,category,tag,author,page`; `article-list-1 pageChange →
+news-filter-1 pageChange`. Standalone strips ("Recent news and inspiring stories", 1 800+
+pages): one template row `template: news-article`, `blockId: article-list-1`,
+`heading: Recent news and inspiring stories`, `path: /news/`, `pageSize: 6`,
+`pagination: off`, `section: light-gray`, placement `before:pale-blue`; no wires.
+
+**Search:** `/elkhart-general-emergency-department`: `search-box-1` with
+`resultsPage: https://search.beaconhealthsystem.org/`, `placeholder: How can we help? Ask Beacon.`,
+`section: blue, location-search`. A results page on this site: `search-box-1` +
+`search-results-1` (`apiKey`, `experienceKey`, optional `verticalKey`), wires
+`header-1 searchQuery → search-box-1 searchQuery`, `search-box-1 filterState →
+search-results-1 filterState` (urlSync `q,page`), `search-results-1 pageChange →
+search-box-1 pageChange`.
+
+**Newsletter:** publish `tools/importer/forms/newsletter-signup.json` as the DA sheet
+`/forms/newsletter-signup`; bindings `newsletter-signup-1` where the source shows the signup.
 
 ## Testing
 
@@ -303,6 +431,10 @@ Guidelines:
   `"type": "module"`, so the ESLint config is `.eslintrc.cjs`). At the end of Phase A: **121
   tests, 121 pass**, across `block-bus`, `wiring` (page glue), `wiring-control`,
   `wiring-overlay`, `wiring-palette`, `wiring-studio`, `wiring-auth` and `wiring-fields`.
+  Phase B adds `filter-state` (URL schemas, legacy params, urlSync round trip),
+  `events-news` (event/news matching), `location-consent` (ZIP parsing and ordering, consent
+  state/categories/gate, bus `urlState`/`wiresFrom`/`whenStarted`, block helpers) and the
+  wiring-handle cases in `wiring`: **148 tests, 148 pass**.
 - `npm run lint`: ESLint (with overrides for the ported tools and the tests) and Stylelint.
 - Local checks with `npx -y @adobe/aem-cli up`:
   - `/content/<page>`: the pill appears, the overlay opens and shows `Wiring Mode · <path>`, and
@@ -311,4 +443,13 @@ Guidelines:
     Studio.
   - To check wiring blocks, add a binding row to `content/config/wiring.json` and reload. The
     block should be loaded (`data-block-status="loaded"`), have its CSS, and sit at the expected
-    placement.
+    placement. Restore the empty Phase A sheet afterwards.
+  - Phase B checks (temporary bindings; the query indexes are not served locally, so a temporary
+    `/content/tmp-b/*.json` index built from the content metadata was bound as `source`/`index`,
+    and Yext was mocked with a Playwright route): /events filter + list (filters, paging, past,
+    URL, reload, `tribe-bar-search`/`eventDisplay` mapping), /news filter + list, a search page
+    (`?query=` mapping, header → search box, paging), /index ZIP from the header and from
+    location-personalize re-ordering location-cards and urgent-care-queue, consent gate on
+    /beacon-careers (`?consent=decline` placeholder, Load content, `?consent=marketing`),
+    newsletter (plugin form, ZIP prefill, hand-off stubbed: nothing was sent to SFMC), and the
+    overlay showing the wired blocks and wires.

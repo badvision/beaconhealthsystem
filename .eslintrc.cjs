@@ -17,6 +17,11 @@ module.exports = {
   },
   overrides: [
     {
+      // Phase B shared helpers: DOM-free, Node-testable (globalThis instead of window)
+      files: ['scripts/consent.js', 'scripts/location.js', 'scripts/filter-state.js', 'scripts/events.js', 'scripts/news.js'],
+      env: { browser: true, es2020: true },
+    },
+    {
       // Wire Blocks runtime + tooling (adapted from badvision/smb-eds-template)
       files: [
         'scripts/block-bus.js', 'scripts/wiring*.js', 'tools/sidekick/**/*.js', 'tools/wiring-auth/**/*.js',

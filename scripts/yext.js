@@ -99,3 +99,35 @@ export function formatAddress(address) {
 export function entityUrl(data = {}) {
   return data.landingPageUrl || data.websiteUrl?.url || data.c_pagesURL || data.website || '';
 }
+
+/**
+ * Display title of a Yext Answers result.
+ * @param {object} data Result `data`
+ * @returns {string}
+ */
+export function resultTitle(data = {}) {
+  return data.name || data.question || data.title || '';
+}
+
+/**
+ * Plain-text snippet of a Yext Answers result (highlighted snippet first), max 240 chars.
+ * @param {object} result Yext result
+ * @returns {string}
+ */
+export function resultSnippet(result = {}) {
+  const data = result.data || {};
+  const fields = result.highlightedFields || {};
+  const hl = fields.s_snippet?.value || fields.description?.value;
+  const text = hl || data.s_snippet || data.description || data.answer || data.richTextDescription || '';
+  const plain = `${text}`.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return plain.length > 240 ? `${plain.slice(0, 237)}...` : plain;
+}
+
+/**
+ * Link of a Yext Answers result.
+ * @param {object} data Result `data`
+ * @returns {string}
+ */
+export function resultUrl(data = {}) {
+  return entityUrl(data) || data.c_url || data.url || '';
+}

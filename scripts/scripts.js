@@ -394,6 +394,14 @@ async function startWiringBus() {
   if (!runtime) return;
   try {
     await runtime.mod.registerAuthoredBlocks(document);
+    // the consent source (consent-1) emits before the bus starts, so consent-gated embeds
+    // get a decision with the first replay
+    try {
+      const { publishConsent } = await import('./consent.js');
+      publishConsent(window.hlx.blockBus);
+    } catch (error) {
+      // embeds without a consent decision load as before
+    }
     await window.hlx.blockBus.start({ wiring: runtime.wiring });
   } catch (error) {
     // eslint-disable-next-line no-console

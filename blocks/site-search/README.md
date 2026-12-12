@@ -12,6 +12,15 @@ Single block table. Content: Optional intro row (heading/text). Config rows (key
 
 No variations.
 
+## Wire Blocks
+
+**DEPRECATED** (Phase B). Replaced by `search-box` + `search-results` wired by `filterState`
+(urlSync `q,page`; `?query=` still restores the search). This block has no ports and is kept
+only so authored pages render until Phase C replaces it. The only authored instance, on
+`/elkhart-general-emergency-department`, submits to the external results page; Phase C emits a
+`search-box` with `resultsPage: https://search.beaconhealthsystem.org/` there. Retire the block
+after Phase C.
+
 ## Universal Editor fields
 
 N/A (Document Authoring project)

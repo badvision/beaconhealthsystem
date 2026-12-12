@@ -5,7 +5,17 @@
  * Rows before the media row render above it, rows after it render below.
  * An optional picture in the media cell becomes a click-to-play poster.
  * Options: boxed, background, boxed-grey (layout only).
+ *
+ * Wire Blocks (registers as `embed-video-<n>`):
+ *   input  `consentState`  consent gate (scripts/consent.js): YouTube/Vimeo/Google embeds are
+ *                          marketing content; after an explicit decline they wait behind a
+ *                          "Load content" placeholder. No decision (the default) loads as before.
+ *   output `embedLoaded` {url} once the iframe has loaded.
  */
+import { wiringHandle } from '../../scripts/wiring.js';
+import { consentGate } from '../../scripts/consent.js';
+
+export const wiringPorts = { inputs: ['consentState'], outputs: ['embedLoaded'] };
 
 const EMBED_HOSTS = [
   { type: 'youtube', test: (u) => /(^|\.)youtube(-nocookie)?\.com$/.test(u.hostname) || u.hostname === 'youtu.be' },
@@ -71,10 +81,12 @@ function buildIframe(url, type, autoplay) {
   return iframe;
 }
 
-function loadEmbed(frame, url, type, autoplay) {
+function loadEmbed(frame, url, type, autoplay, onLoad) {
   if (frame.dataset.loaded === 'true') return;
   frame.dataset.loaded = 'true';
-  frame.replaceChildren(buildIframe(url, type, autoplay));
+  const iframe = buildIframe(url, type, autoplay);
+  if (onLoad) iframe.addEventListener('load', onLoad, { once: true });
+  frame.replaceChildren(iframe);
 }
 
 export default function decorate(block) {
@@ -116,6 +128,18 @@ export default function decorate(block) {
   const frame = document.createElement('div');
   frame.className = `embed-video-frame embed-video-${type}`;
 
+  const wire = wiringHandle(block, 'embed-video', wiringPorts);
+  let autoplay = false;
+  const gate = consentGate({
+    wire,
+    frame,
+    url: url.href,
+    label: block.querySelector('h1, h2, h3, h4, h5, h6')?.textContent.trim() || 'Embedded video',
+    load: () => loadEmbed(frame, url, type, autoplay, () => {
+      wire.emit('embedLoaded', { url: url.href });
+    }),
+  });
+
   if (poster) {
     const placeholder = document.createElement('button');
     placeholder.type = 'button';
@@ -126,13 +150,16 @@ export default function decorate(block) {
     play.className = 'embed-video-play';
     play.setAttribute('aria-hidden', 'true');
     placeholder.append(play);
-    placeholder.addEventListener('click', () => loadEmbed(frame, url, type, true));
+    placeholder.addEventListener('click', () => {
+      autoplay = true;
+      gate.request();
+    });
     frame.append(placeholder);
   } else {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
         observer.disconnect();
-        loadEmbed(frame, url, type, false);
+        gate.request();
       }
     }, { rootMargin: '200px' });
     observer.observe(frame);

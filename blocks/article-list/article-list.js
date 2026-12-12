@@ -1,11 +1,29 @@
+/*
+ * Article list: query-index driven news listing with pagination.
+ *
+ * Wire Blocks (registers as `article-list-<n>`):
+ *   input  `filterState` {q, facets: {category, tag, author}, page}  from news-filter-<n>;
+ *          once it arrives the list follows it (URL params are then the filter's job)
+ *   output `pageChange` {page}  the visitor paged; wire it back to the filter so `page`
+ *          is URL-synced. Without that wire, paging keeps its own ?page= links.
+ * Binding/authored config `category` / `tag` / `author` are locked pre-filters (merged
+ * into every filterState); news-filter reads them to hide those filters.
+ * Without wiring (authored strips such as "Recent news and inspiring stories", archive
+ * pages) the block works as before: config first, URL params ?category ?tag ?author ?q
+ * ?page override.
+ */
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { queryIndex, splitList, readKeyValueRows } from '../../scripts/query-index.js';
+import { wiringHandle } from '../../scripts/wiring.js';
 import {
-  queryIndex, splitList, parseIndexDate, readKeyValueRows,
-} from '../../scripts/query-index.js';
+  NEWS_DEFAULTS, NEWS_LOCK_KEYS, toArticle, slug, filterArticles,
+} from '../../scripts/news.js';
+import { pageOf, withLocked, normalizeState } from '../../scripts/filter-state.js';
+
+export const wiringPorts = { inputs: ['filterState'], outputs: ['pageChange'] };
 
 const DEFAULTS = {
-  index: '/query-index.json',
-  path: '/news/',
+  ...NEWS_DEFAULTS,
   'page-size': 12,
 };
 
@@ -13,43 +31,6 @@ const OPTION_PAGE_SIZE = {
   tabs: 4,
   'featured-sidebar': 11,
 };
-
-/** Returns the first non-empty value among candidate keys of an index row. */
-function pick(row, ...keys) {
-  const key = keys.find((k) => row[k] !== undefined && `${row[k]}`.trim() !== '' && `${row[k]}` !== '0');
-  return key ? `${row[key]}`.trim() : '';
-}
-
-function slug(value) {
-  return `${value || ''}`.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-/** Normalises an index row into an article record. */
-function toArticle(row) {
-  const date = parseIndexDate(pick(row, 'date', 'publicationDate', 'publication-date', 'published', 'publishDate', 'lastModified'));
-  return {
-    path: pick(row, 'path'),
-    title: pick(row, 'title', 'og:title') || pick(row, 'path'),
-    description: pick(row, 'description', 'excerpt'),
-    image: pick(row, 'image', 'og:image'),
-    author: pick(row, 'author'),
-    template: pick(row, 'template'),
-    categories: splitList(pick(row, 'category', 'categories')),
-    tags: splitList(pick(row, 'tags', 'tag')),
-    date,
-  };
-}
-
-function formatDate(date) {
-  if (!date) return '';
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' });
-}
-
-function matchesList(values, wanted) {
-  if (!wanted.length) return true;
-  const have = values.map(slug);
-  return wanted.some((w) => have.includes(slug(w)));
-}
 
 /** Reads the active filters: block config first, URL params override. */
 function readFilters(config) {
@@ -64,21 +45,9 @@ function readFilters(config) {
   };
 }
 
-function filterArticles(articles, filters, config) {
-  const prefixes = splitList(config.path === undefined ? DEFAULTS.path : config.path)
-    .map((p) => (p.endsWith('/') ? p : `${p}/`));
-  const templates = splitList(config.template).map(slug);
-  const exclude = new Set([window.location.pathname]);
-  const q = filters.q.toLowerCase();
-  return articles
-    .filter((a) => a.path && !exclude.has(a.path))
-    .filter((a) => !prefixes.length || prefixes.some((p) => p === '/' || (a.path.startsWith(p) && a.path !== p)))
-    .filter((a) => !templates.length || templates.includes(slug(a.template)))
-    .filter((a) => matchesList(a.categories, splitList(filters.category)))
-    .filter((a) => matchesList(a.tags, splitList(filters.tag)))
-    .filter((a) => !filters.author || slug(a.author) === slug(filters.author))
-    .filter((a) => !q || `${a.title} ${a.description}`.toLowerCase().includes(q))
-    .sort((a, b) => (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0));
+function formatDate(date) {
+  if (!date) return '';
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: '2-digit' });
 }
 
 function buildPicture(src, alt, eager) {
@@ -271,8 +240,29 @@ function collectAuthored(rows) {
 }
 
 export default async function decorate(block) {
+  const wire = wiringHandle(block, 'article-list', wiringPorts);
+  const bus = window.hlx && window.hlx.blockBus;
   const { config, rest } = readKeyValueRows(block);
+  const here = window.location.pathname;
   const { intro, footer } = collectAuthored(rest);
+  // binding rows have no content rows: `heading` (and `heading-level`, default 3) adds the
+  // intro heading, `more-link` + `more-label` the footer link
+  if (config.heading && !intro.length) {
+    const level = Math.min(6, Math.max(2, parseInt(config['heading-level'], 10) || 3));
+    const h = document.createElement(`h${level}`);
+    h.textContent = config.heading;
+    const holder = document.createElement('div');
+    holder.append(h);
+    intro.push(holder);
+  }
+  if (config['more-link'] && !footer.length) {
+    const a = document.createElement('a');
+    a.href = config['more-link'];
+    a.textContent = config['more-label'] || 'View all';
+    const holder = document.createElement('div');
+    holder.append(a);
+    footer.push(holder);
+  }
   const has = (cls) => block.classList.contains(cls);
 
   const optionSize = Object.keys(OPTION_PAGE_SIZE).find((cls) => has(cls));
@@ -334,7 +324,7 @@ export default async function decorate(block) {
   if (has('tabs')) {
     const tabCats = config.tabs
       ? splitList(config.tabs)
-      : [...new Set(filterArticles(articles, { ...state, category: '' }, config).flatMap((a) => a.categories))].slice(0, 6);
+      : [...new Set(filterArticles(articles, { ...state, category: '' }, config, here).flatMap((a) => a.categories))].slice(0, 6);
     if (tabCats.length) {
       tabs = buildTabs(tabCats, state.category);
       main.prepend(tabs);
@@ -342,7 +332,7 @@ export default async function decorate(block) {
   }
 
   const render = () => {
-    const list = filterArticles(articles, state, config);
+    const list = filterArticles(articles, state, config, here);
     const totalPages = paginate ? Math.max(1, Math.ceil(list.length / pageSize)) : 1;
     state.page = Math.min(state.page, totalPages);
     const start = paginate ? (state.page - 1) * pageSize : 0;
@@ -372,12 +362,17 @@ export default async function decorate(block) {
     }
   };
 
+  let wired = false; // true once a filterState arrived (news-filter owns the URL then)
   results.addEventListener('click', (e) => {
     const a = e.target.closest('.article-list-pagination a[data-page]');
     if (!a) return;
     e.preventDefault();
     state.page = parseInt(a.dataset.page, 10) || 1;
-    window.history.pushState({}, '', a.getAttribute('href'));
+    if (wired && bus && wire.wiresFrom('pageChange').length) {
+      wire.emit('pageChange', { page: state.page > 1 ? state.page : '' });
+    } else {
+      window.history.pushState({}, '', a.getAttribute('href'));
+    }
     render();
     block.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -393,9 +388,27 @@ export default async function decorate(block) {
   }
 
   window.addEventListener('popstate', () => {
+    if (wired) return;
     Object.assign(state, readFilters(config));
     render();
   });
 
   render();
+
+  if (bus) {
+    const locked = Object.fromEntries(NEWS_LOCK_KEYS
+      .filter((k) => config[k]).map((k) => [k, config[k]]));
+    wire.on('filterState', (value) => {
+      wired = true;
+      const next = withLocked(normalizeState(value || {}), locked);
+      Object.assign(state, {
+        q: next.q,
+        category: next.facets.category || [],
+        tag: next.facets.tag || [],
+        author: next.facets.author || [],
+        page: pageOf(next),
+      });
+      render();
+    });
+  }
 }

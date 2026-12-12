@@ -469,7 +469,9 @@ search-box-1 pageChange`.
   Phase B adds `filter-state` (URL schemas, legacy params, urlSync round trip),
   `events-news` (event/news matching), `location-consent` (ZIP parsing and ordering, consent
   state/categories/gate, bus `urlState`/`wiresFrom`/`whenStarted`, block helpers) and the
-  wiring-handle cases in `wiring`: **148 tests, 148 pass**.
+  wiring-handle cases in `wiring`, then the dedupe rule (`dedupeBindingRows`, roles,
+  `describeAuthoredBlock`, `authoredBlocksIn`, instantiation skip + `?wiring-dedupe=off`):
+  **156 tests, 156 pass**.
 - `npm run lint`: ESLint (with overrides for the ported tools and the tests) and Stylelint.
 - Local checks with `npx -y @adobe/aem-cli up`:
   - `/content/<page>`: the pill appears, the overlay opens and shows `Wiring Mode · <path>`, and
@@ -488,3 +490,17 @@ search-box-1 pageChange`.
     /beacon-careers (`?consent=decline` placeholder, Load content, `?consent=marketing`),
     newsletter (plugin form, ZIP prefill, hand-off stubbed: nothing was sent to SFMC), and the
     overlay showing the wired blocks and wires.
+  - Phase B final checks (the split pairs on copies of /events and /news without their legacy
+    block; temporary pages and indexes removed afterwards): event-filter + event-list in one
+    calendar section (224px filters left, list right), keyword → `?q=`, category → `?category=`
+    with paging reset, Next → `?page=2`, reload restores, `?tribe-bar-search=…&eventDisplay=past`
+    → `?q=…&past=1`; news-filter + article-list (`?q`, `?category`, paging, `?s=&paged=` →
+    `?q=&page=`); search-box + search-results (`?query=flu` → `?q=flu`, paging, header search
+    stays on the page); dedupe on /events and /news (legacy block only, stamped
+    `data-wiring-covers`, `?wiring-dedupe=off` shows both); ZIP from header and from
+    location-personalize re-orders location-cards and urgent-care-queue and survives reload;
+    consent gate default / decline / Load content / marketing; newsletter required-field
+    validation with SFMC requests blocked (none made).
+  - No-wiring regression: /index, /neurological-care, a news post, /events, /colonoscopy,
+    /news and /beacon-careers compared with the Phase A commit on a second dev server: same
+    blocks and statuses, sections, `main` text, page height, iframes, header and footer.

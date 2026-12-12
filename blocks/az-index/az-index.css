@@ -1,0 +1,88 @@
+/* az-index — Beacon design (source #filter-by-alphabet-container on /services/) */
+
+/* full-bleed orange band behind the letter filter */
+.az-index {
+  margin: 20px 0;
+  padding: 0 0 40px;
+  background-color: var(--beacon-orange);
+  box-shadow: 0 0 0 100vmax var(--beacon-orange);
+  clip-path: inset(0 -100vmax);
+  color: var(--on-color-text);
+}
+
+.az-index .az-index-heading {
+  margin: 0;
+  padding: 20px 0;
+  color: var(--on-color-text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 34px;
+}
+
+.az-index .az-index-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 2px;
+}
+
+.az-index .az-index-letters button {
+  box-sizing: border-box;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  border: 0;
+  border-radius: 3px;
+  padding: 10px;
+  background-color: #fff;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.az-index .az-index-letters button:hover {
+  background-color: var(--beacon-relief);
+}
+
+.az-index .az-index-letters button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.az-index .az-index-letters button[aria-pressed='true'] {
+  background-color: var(--beacon-gold);
+  color: #fff;
+}
+
+.az-index .az-index-letters button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.az-index .az-index-status {
+  margin: 16px 0 0;
+}
+
+.az-index .az-index-status:empty {
+  display: none;
+}
+
+.az-index .az-index-list {
+  columns: 3 220px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.az-index .az-index-list li {
+  break-inside: avoid;
+  margin-bottom: 8px;
+}
+
+.az-index .az-index-list a:any-link {
+  color: #fff;
+}

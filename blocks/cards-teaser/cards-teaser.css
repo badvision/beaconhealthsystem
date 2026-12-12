@@ -1,0 +1,287 @@
+/* stylelint-disable no-descending-specificity -- design-pass and option rules layer on the structural rules */
+
+/* cards-teaser: structural layout only; brand colour and type come from the design pass */
+
+/* editor (DA quick-edit) twins: the card list sits in .prosemirror-editor, the cards stay its items */
+.cards-teaser > ul,
+.cards-teaser > .prosemirror-editor ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.cards-teaser .cards-teaser-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--background-color);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
+}
+
+.cards-teaser .cards-teaser-card-linked {
+  cursor: pointer;
+}
+
+.cards-teaser .cards-teaser-card-image {
+  line-height: 0;
+}
+
+.cards-teaser .cards-teaser-card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cards-teaser .cards-teaser-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.cards-teaser .cards-teaser-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards-teaser .cards-teaser-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cards-teaser .cards-teaser-card-icon {
+  line-height: 0;
+}
+
+.cards-teaser .cards-teaser-card-icon img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.cards-teaser .cards-teaser-card-cta {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* light / light-2 / blue: text cards without images */
+.cards-teaser.light .cards-teaser-card,
+.cards-teaser.light-2 .cards-teaser-card {
+  border-radius: 8px;
+}
+
+.cards-teaser.light-2 .cards-teaser-card {
+  border-radius: 2px;
+  border-top: 4px solid currentcolor;
+  box-shadow: none;
+  outline: 1px solid rgb(0 0 0 / 12%);
+}
+
+/* blue: icon sits inline before the heading */
+.cards-teaser.blue .cards-teaser-card-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-content: start;
+}
+
+.cards-teaser.blue .cards-teaser-card-body > :not(.cards-teaser-card-icon) {
+  grid-column: 1 / -1;
+}
+
+.cards-teaser.blue .cards-teaser-card-body > .cards-teaser-card-icon + * {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+/* grey: pill links */
+.cards-teaser.grey > ul,
+.cards-teaser.grey > .prosemirror-editor ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.cards-teaser.grey .cards-teaser-pill {
+  border-radius: 12px;
+  box-shadow: none;
+  border: 1px solid rgb(0 0 0 / 30%);
+  overflow: visible;
+}
+
+.cards-teaser.grey .cards-teaser-pill a {
+  display: block;
+  padding: 6px 12px;
+}
+
+/* grey-2: image-only document cover tiles */
+.cards-teaser.grey-2 .cards-teaser-card {
+  border-radius: 0;
+  box-shadow: none;
+  outline: 1px solid rgb(0 0 0 / 30%);
+}
+
+.cards-teaser.grey-2 .cards-teaser-card-image img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* image-red-light: image, heading, bullet list, full-width CTA footer */
+.cards-teaser.image-red-light .cards-teaser-card {
+  border-radius: 4px;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-image img {
+  aspect-ratio: 3 / 1;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-body {
+  padding-bottom: 0;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-cta {
+  margin: auto -20px 0;
+  padding: 0;
+  text-align: center;
+}
+
+.cards-teaser.image-red-light .cards-teaser-card-cta a {
+  display: block;
+  margin: 0;
+  padding: 12px;
+  border-radius: 0;
+}
+
+/* cyan / yellow / magenta: featured single-column callout cards */
+.cards-teaser.cyan > ul,
+.cards-teaser.cyan > .prosemirror-editor ul,
+.cards-teaser.yellow > ul,
+.cards-teaser.yellow > .prosemirror-editor ul,
+.cards-teaser.magenta > ul,
+.cards-teaser.magenta > .prosemirror-editor ul {
+  grid-template-columns: 1fr;
+}
+
+@media (width >= 900px) {
+  .cards-teaser.light > ul,
+  .cards-teaser.light > .prosemirror-editor ul,
+  .cards-teaser.light-2 > ul,
+  .cards-teaser.light-2 > .prosemirror-editor ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards-teaser.blue > ul,
+  .cards-teaser.blue > .prosemirror-editor ul,
+  .cards-teaser.image-red-light > ul,
+  .cards-teaser.image-red-light > .prosemirror-editor ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cards-teaser.grey-2 > ul,
+  .cards-teaser.grey-2 > .prosemirror-editor ul {
+    grid-template-columns: repeat(2, minmax(0, 420px));
+  }
+
+  .cards-teaser.cyan > ul,
+  .cards-teaser.cyan > .prosemirror-editor ul,
+  .cards-teaser.yellow > ul,
+  .cards-teaser.yellow > .prosemirror-editor ul,
+  .cards-teaser.magenta > ul,
+  .cards-teaser.magenta > .prosemirror-editor ul {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+/* alt: location-style cards with taller body and contact list */
+.cards-teaser.alt .cards-teaser-card-body ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---- Beacon design pass (source: "Related Information" be-related-link cards) ---- */
+main .cards-teaser .cards-teaser-card {
+  color: var(--text-color);
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px 0 rgb(0 0 0 / 15%);
+}
+
+/* the "Related Information" teasers (pale-blue band) carry a blue outline on the source */
+main .section.pale-blue .cards-teaser .cards-teaser-card {
+  border: 2px solid var(--beacon-blue);
+  box-shadow: 0 5px 5px 0 rgb(0 0 0 / 25%);
+}
+
+@media (width >= 900px) {
+  main .cards-teaser:not(.cyan, .grey, .light) > ul,
+  main .cards-teaser:not(.cyan, .grey, .light) > .prosemirror-editor ul {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  }
+}
+
+main .cards-teaser .cards-teaser-card-body {
+  padding: 20px;
+}
+
+main .cards-teaser .cards-teaser-card-body :is(h3, h4, h5) {
+  margin: 0 0 8px;
+  color: rgb(241 109 0);
+  font-size: 20.8px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+main .cards-teaser .cards-teaser-card-body :is(h3, h4, h5) a:any-link {
+  color: inherit;
+}
+
+main .cards-teaser .cards-teaser-card-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* "Related Information" band (source .be-ix-link-block, measured at 1440): black 16px capitalised
+   card titles, 14px descriptions, 24px card padding, soft drop shadow */
+main .section.pale-blue .cards-teaser .cards-teaser-card-body {
+  padding: 24px;
+}
+
+main .section.pale-blue .cards-teaser .cards-teaser-card-body :is(h3, h4, h5) {
+  margin: 0 0 9.6px;
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 28px;
+  text-transform: capitalize;
+}
+
+main .section.pale-blue .cards-teaser .cards-teaser-card-body p {
+  font-size: 14px;
+  line-height: normal;
+}
+
+/* editor only: the list twins above also reach lists authored inside a card (they are not
+   wrapped separately); give those back their published look */
+main .cards-teaser .prosemirror-editor .cards-teaser-card ul {
+  display: block;
+  gap: normal;
+  grid-template-columns: none;
+  margin: 12px 0;
+  padding: revert;
+  list-style: revert;
+}
+
+main .cards-teaser .prosemirror-editor li .cards-teaser-card-body > ul:first-child {
+  margin-top: 0;
+}
+
+main .cards-teaser .prosemirror-editor li .cards-teaser-card-body > ul:last-child {
+  margin-bottom: 0;
+}
+
+main .cards-teaser.alt .prosemirror-editor .cards-teaser-card-body ul {
+  list-style: none;
+  padding: 0;
+}

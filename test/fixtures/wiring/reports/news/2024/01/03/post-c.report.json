@@ -1,0 +1,25 @@
+{
+  "status": "success",
+  "path": "news/2024/01/03/post-c",
+  "template": "news-article",
+  "wiringVersion": 1,
+  "wiring": [
+    {
+      "at": 1,
+      "side": "gap",
+      "style": "light-gray",
+      "blocks": [
+        {
+          "name": "article-list",
+          "classes": "",
+          "config": {
+            "heading": "Recent news and inspiring stories",
+            "path": "/news/",
+            "pageSize": "6",
+            "pagination": "off"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "success",
+  "path": "events",
+  "template": "event-calendar",
+  "wiringVersion": 1,
+  "wiring": [
+    {
+      "at": 1,
+      "side": "after",
+      "style": "",
+      "blocks": [
+        {
+          "name": "event-filter",
+          "classes": "",
+          "config": {
+            "subscribe": "Google Calendar|https://g.example/all; iCalendar|webcal://x"
+          }
+        },
+        {
+          "name": "event-list",
+          "classes": "",
+          "config": {
+            "pageSize": "10"
+          }
+        }
+      ]
+    }
+  ]
+}

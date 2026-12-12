@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-callout",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + image + link",
+    "purpose": "Row of callout cards: each cell is a card with leading image or icon, heading, short text or date and link; the red option is an icon/heading/text panel beside images and a quote."
+  },
+  "contentPattern": {
+    "structure": "One or more rows; every cell is one card. Inside a cell: optional picture(s) first, then heading, text and link(s). Rows may have 1-4 cells; empty cells are skipped."
+  },
+  "options": [
+    {
+      "class": "red",
+      "label": "Red"
+    }
+  ],
+  "memberVariantIds": [
+    "v_692657a8f07d",
+    "v_692657a8f07d-1"
+  ],
+  "usage": "Event teaser rows (calendar image + title + date) and testimonial/screening callouts mixing icon, text, photos and a quote.",
+  "reuseGuidance": "Use for 2-4 equal cards with an image on top. For full image+text splits use columns-media; for stacked headed features use columns-feature."
+}

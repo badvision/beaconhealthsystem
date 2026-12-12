@@ -1,0 +1,111 @@
+.organizer-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--organizer-details-border, #ddd);
+}
+
+.organizer-details .organizer-details-header > :first-child {
+  margin-top: 0;
+}
+
+.organizer-details .organizer-details-header > :last-child {
+  margin-bottom: 0;
+}
+
+.organizer-details .organizer-details-header img {
+  max-width: 200px;
+  height: auto;
+}
+
+.organizer-details .organizer-details-contacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.organizer-details .organizer-details-contacts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.organizer-details .organizer-details-label {
+  font-weight: 700;
+}
+
+.organizer-details .organizer-details-value {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.organizer-details .organizer-details-contacts li::before {
+  content: '';
+  flex: 0 0 16px;
+  align-self: center;
+  height: 16px;
+  background-color: var(--organizer-details-icon, #334aff);
+  mask: var(--organizer-details-icon-shape) no-repeat center / contain;
+}
+
+/* original outline icons drawn as CSS masks (no icon font) */
+.organizer-details .organizer-details-email {
+  --organizer-details-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Crect x='1' y='3' width='14' height='10' rx='1'/%3E%3Cpath d='M1.5 3.5 8 9l6.5-5.5'/%3E%3C/svg%3E");
+}
+
+.organizer-details .organizer-details-phone {
+  --organizer-details-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M3 1.5h3l1.2 3.3-1.8 1.2a8 8 0 0 0 4.6 4.6l1.2-1.8 3.3 1.2v3a1.5 1.5 0 0 1-1.5 1.5A12.5 12.5 0 0 1 1.5 3 1.5 1.5 0 0 1 3 1.5z'/%3E%3C/svg%3E");
+}
+
+.organizer-details .organizer-details-website {
+  --organizer-details-icon-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6.5'/%3E%3Cpath d='M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5C6 12.5 5.2 10.3 5.2 8S6 3.5 8 1.5z'/%3E%3C/svg%3E");
+}
+
+/* ---- Beacon design pass (source: The Events Calendar organizer meta box) ---- */
+main .organizer-details {
+  padding: 24px;
+  border-color: #d5d5d5;
+  color: #141827;
+  font-size: 14px;
+  line-height: 22.68px;
+}
+
+main .organizer-details .organizer-details-contacts {
+  gap: 8px;
+}
+
+main .organizer-details .organizer-details-contacts li {
+  gap: 8px;
+
+  /* the global li type scale (16px / 26px) must not override the meta box's 14px / 22.68px */
+  font-size: inherit;
+  line-height: inherit;
+}
+
+main .organizer-details .organizer-details-contacts a:any-link {
+  color: #141827;
+  text-decoration: none;
+}
+
+main .organizer-details .organizer-details-contacts a:hover {
+  text-decoration: underline;
+}
+
+@media (width >= 900px) {
+  .organizer-details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  /* contacts sit in the right column (source x=781 of a 1176px box) */
+  .organizer-details .organizer-details-contacts:only-child {
+    grid-column: 2;
+    padding-left: 5px;
+  }
+}

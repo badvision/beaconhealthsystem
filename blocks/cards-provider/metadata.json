@@ -1,0 +1,40 @@
+{
+  "variantName": "cards-provider",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "image + heading + link + list + button",
+    "purpose": "Doctor/provider cards with round photo, name, specialty, practice, star rating, accepting-patients status, address with directions/insurance links and a Request Appointment footer button"
+  },
+  "contentPattern": {
+    "structure": "One row per provider. Cell 1: photo. Cell 2: heading with name (link to profile), specialty paragraph, bold practice name, optional rating paragraph \"4.9 (7202)\", status paragraph(s) (\"Accepting New Patients\", \"Not Accepting New Patients\", \"Video visit\"), address paragraph, paragraph with \"Get Directions | Insurance\" links. Cell 3 (optional): Request Appointment link"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "compact",
+      "label": "Compact"
+    }
+  ],
+  "memberVariantIds": [
+    "v_13545bb6f925",
+    "v_13545bb6f925-1",
+    "v_7a097f9c4b2e",
+    "v_112fffc6ec01",
+    "v_13545bb6f925-2",
+    "v_7a097f9c4b2e-1",
+    "v_d151350142d0",
+    "v_13545bb6f925-3",
+    "v_7a097f9c4b2e-2",
+    "v_5cccdf42dd99"
+  ],
+  "usage": "Provider listings on service-line and location pages (3-up default, 2-up alt, small compact tiles).",
+  "reuseGuidance": "Use for people/provider listings with appointment CTA. Not for generic teaser cards."
+}

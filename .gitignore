@@ -11,3 +11,11 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+# Site scope catalog (large screenshots; local planning data)
+catalog/
+migration-work/
+migration-work/navigation-validation/
+migration-work/footer-validation/
+tools/importer/reports/
+tools/importer/*.bundle.js

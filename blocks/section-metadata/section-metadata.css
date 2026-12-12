@@ -1,0 +1,4 @@
+/* section-metadata renders nothing; it only styles its parent section */
+.section-metadata {
+  display: none;
+}

@@ -1,0 +1,113 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link + image",
+    "purpose": "Image/video and text split layout (hero-like intros, sidebars, quotes, collages, award logos, stat lists) with many colour/layout options."
+  },
+  "contentPattern": {
+    "structure": "One or more rows, each with 2+ cells. A cell holding only picture(s) or a lone video link (YouTube, Vimeo, .mp4) becomes the media column; other cells are text columns. Several pictures in one cell form a collage grid. Sidebar options make the first cell wide and the last a narrow aside."
+  },
+  "options": [
+    {
+      "class": "dark",
+      "label": "Dark"
+    },
+    {
+      "class": "intro",
+      "label": "Intro"
+    },
+    {
+      "class": "sidebar",
+      "label": "Sidebar"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "red",
+      "label": "Red"
+    },
+    {
+      "class": "shadow",
+      "label": "Shadow"
+    },
+    {
+      "class": "collage",
+      "label": "Collage"
+    },
+    {
+      "class": "sidebar-light",
+      "label": "Sidebar Light"
+    },
+    {
+      "class": "image",
+      "label": "Image"
+    },
+    {
+      "class": "sidebar-2",
+      "label": "Sidebar 2"
+    },
+    {
+      "class": "outlined",
+      "label": "Outlined"
+    },
+    {
+      "class": "background",
+      "label": "Background"
+    },
+    {
+      "class": "sidebar-cyan",
+      "label": "Sidebar Cyan"
+    },
+    {
+      "class": "sidebar-3",
+      "label": "Sidebar 3"
+    },
+    {
+      "class": "sidebar-4",
+      "label": "Sidebar 4"
+    },
+    {
+      "class": "collage-red",
+      "label": "Collage Red"
+    },
+    {
+      "class": "sidebar-red",
+      "label": "Sidebar Red"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2f8c9607af14",
+    "v_341e3c4a1099",
+    "v_c0a6798c4dce",
+    "v_2f8c9607af14-1",
+    "v_19c2c6c3ccc7",
+    "v_4cebcbbbbf4d",
+    "v_05323b8d007f",
+    "v_390b718772f9",
+    "v_5cccdf42dd99",
+    "v_19c2c6c3ccc7-1",
+    "v_460522b1512b",
+    "v_ecf91ee2837b",
+    "v_2369980099f3",
+    "v_4cebcbbbbf4d-1",
+    "v_66dd785f0c9e",
+    "v_6d75d52693d8",
+    "v_8aeb0dfc24d2",
+    "v_8bf7d31650d7",
+    "v_a8c9e995dbda",
+    "v_a8c9e995dbda-1",
+    "v_a8c9e995dbda-2",
+    "v_f4a428c058c4",
+    "v_fe8d9f16a47b"
+  ],
+  "usage": "Service page intros (heading + text + photo on a coloured band), story pages with a side image or video, award/stat panels, sidebar callouts (crisis text line, On My Way), app download promo.",
+  "reuseGuidance": "Default choice for a two-column text + media section. Pick the sidebar-* options for main content + narrow aside, collage/collage-red for multi-photo cells, shadow for small round avatar cards."
+}

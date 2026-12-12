@@ -1,3 +1,5 @@
+@import url('brand.css');
+
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -11,63 +13,21 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav height */
-  --nav-height: 64px;
-}
-
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
+  /* nav height: header upper row + search (mobile); upper + nav bar (desktop) */
+  --nav-height: 186px;
 }
 
 @media (width >= 900px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    --nav-height: 185px;
   }
+}
+
+/* fallback font */
+@font-face {
+  font-family: lato-fallback;
+  size-adjust: 97.4%;
+  src: local('Arial');
 }
 
 body {
@@ -77,7 +37,7 @@ body {
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  line-height: 1.6;
+  line-height: var(--body-line-height);
 }
 
 body.appear {
@@ -98,26 +58,64 @@ footer .footer[data-block-status="loaded"] {
   visibility: visible;
 }
 
+/* default content typography (source: Lato, weight 700 headings) */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 0.4em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
   scroll-margin: 40px;
+  overflow-wrap: break-word;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: var(--heading-line-height-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+}
+
+h4 {
+  color: var(--beacon-orange);
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+}
+
+h5 {
+  color: var(--beacon-blue);
+  font-size: var(--heading-font-size-s);
+  line-height: var(--heading-line-height-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+}
+
+/* content h2/h3 (source theme: 20px top/bottom padding, no margin), in default content of every
+   section but the sidebar navigation; template and section rules below layer on top */
+main :where(.section:not(.sidebar)) .default-content-wrapper :where(h2, h3) {
+  margin: 0;
+  padding: var(--content-heading-padding) 0;
+}
+
+/* news posts: each subhead starts a new WPBakery text column whose previous paragraph loses its
+   bottom margin, so the paragraph's 22px margin stands in for the heading's top padding */
+.news-article main :where(.section) .default-content-wrapper :where(h2, h3) {
+  padding-top: 0;
+}
 
 p,
 dl,
@@ -125,8 +123,13 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+li {
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
 }
 
 code,
@@ -140,10 +143,6 @@ pre {
   background-color: var(--light-color);
   overflow-x: auto;
   white-space: pre;
-}
-
-main > div {
-  margin: 40px 16px;
 }
 
 input,
@@ -162,120 +161,108 @@ a:any-link {
 
 a:hover {
   color: var(--link-hover-color);
-  text-decoration: underline;
 }
 
-/* buttons */
+a:focus-visible {
+  outline: 2px solid var(--beacon-sky);
+  outline-offset: 2px;
+}
+
+/* body-copy links: underlined in paragraphs (source `p a`); in plain WPBakery rows (section style
+   `dark-links`, source `.section-beacon`) black, and light-gray rows underline list links too.
+   Buttons, cards, navigation and breadcrumbs keep their own styles. */
+main :where(.section:not(.sidebar)) :where(.default-content-wrapper, .columns-media-text-col, .accordion-faq-item-body, .table) p a:any-link:not(.button) {
+  text-decoration: var(--body-link-decoration);
+}
+
+main :where(.section.dark-links:not(.sidebar)) :where(.default-content-wrapper, .columns-media-text-col, .accordion-faq-item-body, .table) :is(p, li) a:any-link:not(.button) {
+  color: var(--body-link-dark-color);
+}
+
+main :where(.section.dark-links.light-gray) :where(.default-content-wrapper, .columns-media-text-col, .accordion-faq-item-body, .table) li a:any-link:not(.button) {
+  text-decoration: var(--body-link-decoration);
+}
+
+/* buttons — EDS reset, then Beacon looks */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  white-space: normal;
+}
+
 p.button-wrapper {
   margin: 12px 0;
 }
 
-a.button:any-link,
+main a.button.primary:any-link,
+main a.button.secondary:any-link,
+main a.button.accent:any-link,
 button.button {
   box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   max-width: 100%;
-  margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1.25;
+  border: none;
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
+  box-shadow: var(--button-shadow);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: 400;
+  line-height: var(--body-line-height);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+}
+
+/* primary: orange (source a.button.button-primary) */
+main a.button.primary:any-link,
+main a.button.accent:any-link,
+button.button.primary {
+  background-color: var(--beacon-orange);
+  color: var(--on-color-text);
+}
+
+main a.button.primary:hover,
+main a.button.primary:focus-visible,
+main a.button.accent:hover,
+main a.button.accent:focus-visible,
+button.button.primary:hover,
+button.button.primary:focus-visible {
+  background-color: var(--beacon-gold);
+  color: var(--on-color-text);
+}
+
+/* secondary: white with brand text (source a.button.button-white) */
+main a.button.secondary:any-link,
+button.button.secondary {
+  background-color: #fff;
+  color: var(--section-accent, var(--beacon-blue));
+}
+
+main a.button.secondary:hover,
+main a.button.secondary:focus-visible,
+button.button.secondary:hover,
+button.button.secondary:focus-visible {
+  background-color: var(--beacon-sky);
+  color: var(--on-color-text);
 }
 
 a.button[aria-disabled="true"],
 button.button:disabled {
   cursor: not-allowed;
   pointer-events: none;
-}
-
-a.button.primary,
-button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
-}
-
-a.button.primary:hover,
-a.button.primary:focus-visible,
-button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
-}
-
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary,
-button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
-  color: var(--text-color);
-}
-
-a.button.secondary:hover,
-a.button.secondary:focus-visible,
-button.button.secondary:hover,
-button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-/* high-impact call-to-action */
-a.button.accent,
-button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
-}
-
-a.button.accent:hover,
-a.button.accent:focus-visible,
-button.button.accent:hover,
-button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
-}
-
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  opacity: 0.6;
 }
 
 main img {
@@ -301,25 +288,1399 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: 1200px;
+  box-sizing: border-box;
+  max-width: calc(var(--content-max-width) + (2 * var(--content-gutter)));
   margin: auto;
-  padding: 0 24px;
+  padding: 0 var(--content-gutter);
+}
+
+/* site notice strip: the page's first section, moved above <header> by scripts.js (source
+   section.header-notice), full-bleed and flush like the other page-top strips. Its one-line
+   height is reserved until the strip has loaded. */
+.site-notice > .section {
+  margin: 0;
+}
+
+.site-notice > .section > div {
+  max-width: none;
+  padding: 0;
+}
+
+.site-notice:has(> .section:not([data-section-status="loaded"])) {
+  min-height: 46px;
+}
+
+@media (width < 900px) {
+  .site-notice:has(> .section:not([data-section-status="loaded"])) {
+    min-height: 72px;
+  }
 }
 
 main > .section:first-of-type {
   margin-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+
+/* news posts: the post column (header, body, author box) is the theme container on the source
+   (1100px at 1280, 1300px from 1400) */
+main > .section.article-header-container > div {
+  max-width: calc(var(--container-width) + (2 * var(--content-gutter)));
+}
+
+/* news posts: WordPress left/right aligned images float beside the paragraph text */
+.news-article main .default-content-wrapper {
+  display: flow-root;
+}
+
+/* news post body paragraphs: source .post_text p margin 12px 0 22px */
+.news-article main .default-content-wrapper p {
+  margin-bottom: 22px;
+}
+
+.news-article main .default-content-wrapper .inline-image {
+  display: block;
+  max-width: 300px;
+  margin: 0 0 15px;
+}
+
+.news-article main .default-content-wrapper .inline-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 600px) {
+  .news-article main .default-content-wrapper .inline-image {
+    max-width: min(300px, 40%);
+  }
+
+  .news-article main .default-content-wrapper .inline-image-left {
+    float: left;
+    clear: left;
+    margin: 5px 25px 15px 0;
+  }
+
+  .news-article main .default-content-wrapper .inline-image-right {
+    float: right;
+    clear: right;
+    margin: 5px 0 15px 25px;
   }
 }
 
-/* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--light-color);
+/* section metadata styles (Beacon coloured bands) */
+main > .section.blue,
+main > .section.purple,
+main > .section.berry,
+main > .section.orange,
+main > .section.red,
+main > .section.pale-blue,
+main > .section.relief,
+main > .section.light,
+main > .section.highlight {
   margin: 0;
-  padding: 40px 0;
+  padding: var(--section-padding) 0;
 }
+
+main > .section.blue,
+main > .section.purple,
+main > .section.berry,
+main > .section.orange,
+main > .section.red {
+  color: var(--on-color-text);
+}
+
+main > .section.blue {
+  --section-accent: var(--beacon-blue);
+
+  background-color: var(--beacon-blue);
+}
+
+main > .section.purple {
+  --section-accent: var(--beacon-purple);
+
+  background-color: var(--beacon-purple);
+}
+
+main > .section.berry {
+  --section-accent: var(--beacon-berry);
+
+  background-color: var(--beacon-berry);
+}
+
+main > .section.orange {
+  --section-accent: var(--beacon-orange);
+
+  background-color: var(--beacon-orange);
+}
+
+/* emergency red hero band (WPBakery design-options background #cf333a) */
+main > .section.red {
+  --section-accent: var(--beacon-red);
+
+  background-color: var(--beacon-red);
+}
+
+/* text that sits directly on a coloured band turns white; cards keep their own dark text */
+main > .section:is(.blue, .purple, .berry, .orange, .red) .default-content-wrapper :is(h1, h2, h3, h4, h5, h6, p, li),
+main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-media-text-col :is(h1, h2, h3, h4, h5, h6, p, li),
+main > .section:is(.blue, .purple, .berry, .orange, .red) .hero-banner-panel :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--on-color-text);
+}
+
+main > .section.blue .default-content-wrapper a:any-link:not(.button),
+main > .section.purple .default-content-wrapper a:any-link:not(.button),
+main > .section.berry .default-content-wrapper a:any-link:not(.button),
+main > .section.orange .default-content-wrapper a:any-link:not(.button),
+main > .section.red .default-content-wrapper a:any-link:not(.button),
+main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-media-text-col a:any-link:not(.button) {
+  color: var(--on-color-text);
+  text-decoration: underline;
+}
+
+/* light-gray on the source renders on white; keep the band neutral */
+main > .section.light-gray {
+  background-color: transparent;
+}
+
+main > .section.pale-blue,
+main > .section.light,
+main > .section.highlight {
+  background-color: var(--beacon-pale-blue);
+}
+
+main > .section.relief {
+  background-color: var(--beacon-relief);
+}
+
+/* blue-grey: landing-page story panel (source WPBakery row #d6e4e7, margin-top 2%, padding 3% 5%,
+   full-bleed; 'Your Cancer Care Team', 'TAVR – Lifesaving Treatment') */
+main > .section.blue-grey {
+  margin: 2% 0 0;
+  padding: 3% 5%;
+  background-color: #d6e4e7;
+}
+
+main > .section.blue-grey > div {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section.blue-grey .columns-media-img-col img {
+  border-radius: 0;
+}
+
+/* its call-to-action buttons sit side by side: square, 18px, 10px 25px, drop shadow */
+main > .section.blue-grey .columns-media-text-col p.button-wrapper {
+  display: inline-block;
+  margin: 4px 12px 0 0;
+}
+
+main > .section.blue-grey .columns-media-text-col a.button:any-link {
+  padding: 10px 25px;
+  border-radius: 0;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 50%);
+  font-size: 18px;
+}
+
+/* consecutive coloured bands sit flush, like the source WPBakery rows */
+main > .section.blue + .section,
+main > .section.purple + .section,
+main > .section.berry + .section,
+main > .section.orange + .section,
+main > .section.red + .section {
+  margin-top: 0;
+}
+
+/* page-top strips (site notice, breadcrumb bar) run full-bleed and flush, like the source */
+main > .section.alert-banner-container,
+main > .section.breadcrumbs-container {
+  margin: 0;
+}
+
+main > .section > .alert-banner-wrapper,
+main > .section > .breadcrumbs-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+
+main > .section.breadcrumbs-container + .section {
+  margin-top: 0;
+}
+
+/* sidebar layout (section style `sidebar`, paired with the following main-column sections by
+   scripts.js): section navigation in a left 25% column; stacked above the content on mobile */
+main > .section.sidebar > .default-content-wrapper ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main > .section.sidebar > .default-content-wrapper li {
+  margin: 0;
+  padding: 7px 0;
+}
+
+main > .section.sidebar > .default-content-wrapper li > p {
+  margin: 0;
+}
+
+main > .section.sidebar > .default-content-wrapper a:any-link:not(.button) {
+  display: block;
+  color: var(--link-color);
+  line-height: 26px;
+  text-decoration: none;
+}
+
+main > .section.sidebar > .default-content-wrapper a[aria-current='page'] {
+  font-weight: 700;
+}
+
+main > .section.sidebar > .default-content-wrapper a[aria-current='page']::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 8px 2px -14px;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+main > .section.sidebar > .default-content-wrapper ul ul {
+  margin: 5px 0 8px;
+  padding-left: 15px;
+}
+
+main > .section.sidebar > .default-content-wrapper ul ul a:any-link:not(.button) {
+  color: #777;
+  font-size: 0.95em;
+  line-height: 1.3;
+}
+
+main > .section.sidebar > .default-content-wrapper a:any-link:not(.button):hover {
+  font-weight: 700;
+}
+
+main > .section.sidebar > .default-content-wrapper > :is(h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  font-size: var(--heading-font-size-xs, 18px);
+}
+
+/* the sidebar page body sits in the theme container (source .container_inner: 950 / 1100 / 1300) */
+@media (width >= 900px) {
+  main.has-sidebar {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--content-gutter), 1fr)
+      minmax(0, calc(var(--container-width) * 0.25))
+      minmax(0, calc(var(--container-width) * 0.75))
+      minmax(var(--content-gutter), 1fr);
+    align-content: start;
+  }
+
+  main.has-sidebar > .section {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  /* grid items do not collapse margins: keep only the bottom gap between sections */
+  main.has-sidebar > .section.sidebar,
+  main.has-sidebar > .section.sidebar-main {
+    margin-top: 0;
+  }
+
+  main.has-sidebar > .section.sidebar {
+    grid-column: 2;
+    align-self: start;
+    padding: 40px 50px 35px 30px;
+  }
+
+  main.has-sidebar > .section.sidebar-main {
+    grid-column: 3;
+  }
+
+  main.has-sidebar > .section:is(.sidebar, .sidebar-main) > div {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* source main column (column2 > .column_inner) has 40px padding on both sides */
+  main.has-sidebar > .section.sidebar-main > div {
+    padding: 0 40px;
+  }
+
+  main.has-sidebar > .section.sidebar + .section.sidebar-main {
+    padding-top: 40px;
+  }
+
+  /* main-column default content uses the source's inner-page heading scale */
+  main.has-sidebar > .section.sidebar-main > .default-content-wrapper h1 {
+    margin: 0 0 15px;
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  main.has-sidebar > .section.sidebar-main > .default-content-wrapper h2 {
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+  main.has-sidebar > .section.sidebar-main > .default-content-wrapper h3 {
+    font-size: 24px;
+    line-height: 26px;
+  }
+
+  main.has-sidebar > .section.sidebar-main > .default-content-wrapper h4 {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+/* hero + picture-band rules target different elements; their order is not an override chain */
+/* stylelint-disable no-descending-specificity */
+
+/* full-bleed picture band (emergency red image row): no band padding, image spans the width */
+main > .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content-wrapper:only-child > p:only-child > picture:only-child) {
+  padding: 0;
+}
+
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child:has(> p:only-child > picture:only-child),
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child:has(.prosemirror-editor:only-child picture:only-child) {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child:has(> picture:only-child),
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > .prosemirror-editor:only-child p:has(> picture:only-child) {
+  margin: 0;
+}
+
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child > picture:only-child img,
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > .prosemirror-editor:only-child p > picture:only-child img {
+  display: block;
+  width: 100%;
+  max-height: 510px;
+  object-fit: cover;
+}
+
+/* page hero: the first coloured band under the breadcrumb bar (white h1 on a dark band) */
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) {
+  padding: 45px 0 50px;
+}
+
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1 {
+  margin: 0 0 20px;
+}
+
+/* a hero band laid out as text | image (columns-media): source h1 15px above the text */
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) .columns-media-text-col h1 {
+  margin-bottom: 15px;
+}
+
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1:last-child,
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) .prosemirror-editor:last-child h1 {
+  margin-bottom: 0;
+}
+
+/* heading-only hero (emergency red, scholarships orange box): a slim band */
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content-wrapper:only-child > h1:only-child),
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red):has(.default-content-wrapper:only-child > .prosemirror-editor:only-child h1) {
+  padding: 24px 0;
+}
+
+/* hero status badge: a lone icon paragraph followed by its label (neurosurgery "Accepting New Patients") */
+main > .section.breadcrumbs-container + .section .default-content-wrapper p:has(> picture:only-child):has(+ p),
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:not(:last-child):has(p > picture:only-child) {
+  display: inline-block;
+  margin: 0 5px 0 0;
+  vertical-align: middle;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) img,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor p:has(> picture:only-child) img {
+  width: 25px;
+  height: auto;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper p:where(.after-icon),
+main > .section.breadcrumbs-container + .section .default-content-wrapper .prosemirror-editor:has(p.after-icon) {
+  display: inline-block;
+  margin: 0;
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+/* DA quick-edit: icon and label sit in their own .prosemirror-editor boxes (laid out above) */
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:has(p > picture:only-child) p,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:has(p > picture:only-child) + .prosemirror-editor p {
+  margin: 0;
+}
+
+/* hero in-page anchor pills (a list of #links) */
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]),
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) > li,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) > li {
+  padding: 5px 12px;
+  border: 1px solid rgb(241 241 241 / 30%);
+  border-radius: 15px;
+  background-color: rgb(241 241 241 / 30%);
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:any-link,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) a:any-link {
+  color: var(--on-color-text);
+  text-decoration: none;
+}
+
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:hover,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) a:hover {
+  text-decoration: underline;
+}
+/* stylelint-enable no-descending-specificity */
+
+/* stylelint-disable no-descending-specificity -- template-scoped single-event rules */
+
+/* single events (The Events Calendar): a 1048px event column, the tribe title/description scale */
+.event-detail main > .section.event-details-container > div {
+  max-width: calc(1048px + (2 * var(--content-gutter)));
+}
+
+.event-detail main > .section.event-details-container {
+  margin-top: 40px;
+}
+
+.event-detail main > .section.event-details-container h1 {
+  margin: 32px 0 24px;
+  font-size: 42px;
+  line-height: 1.38;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:first-child a:any-link,
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > .prosemirror-editor:first-child p a:any-link {
+  color: #141827;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:nth-child(n + 2),
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > .prosemirror-editor:nth-child(n + 2) p {
+  font-size: 18px;
+  line-height: 27px;
+}
+
+/* .prosemirror-editor branches: DA quick-edit; :where() keeps them below the rule above, as published */
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child p:where(.after-h1) {
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child p:where(.after-h1-2) {
+  margin-top: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* event description links (source tribe single-event description: #141827, underlined) */
+.event-detail main > .section.event-details-container .default-content-wrapper p a:any-link:not(.button) {
+  color: #141827;
+}
+
+.event-detail main > .section.event-details-container .default-content-wrapper h2 {
+  margin: 0 0 24px;
+  padding: 32px 0 20px;
+  font-size: 28px;
+  line-height: 1.42;
+}
+/* stylelint-enable no-descending-specificity */
+
+/* right sidebar layout (section style `sidebar-right`, laid out by scripts.js): main column
+   ~68% (733px of the source's 1075px), sidebar ~30% (323px) with a 20px gap; stacked on mobile */
+@media (width >= 900px) {
+  main.has-sidebar-right {
+    display: grid;
+    grid-template-columns:
+      minmax(var(--content-gutter), 1fr)
+      minmax(0, 733px)
+      minmax(0, 343px)
+      minmax(var(--content-gutter), 1fr);
+    align-content: start;
+  }
+
+  main.has-sidebar-right > .section {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  main.has-sidebar-right > .section.sidebar-right,
+  main.has-sidebar-right > .section.sidebar-right-main {
+    margin-top: 0;
+  }
+
+  main.has-sidebar-right > .section.sidebar-right-main {
+    grid-column: 2;
+  }
+
+  main.has-sidebar-right > .section.sidebar-right {
+    grid-column: 3;
+    align-self: start;
+    padding: 20px 0 0 20px;
+  }
+
+  main.has-sidebar-right > .section:is(.sidebar-right, .sidebar-right-main) > div {
+    max-width: none;
+    padding: 0;
+  }
+
+  main.has-sidebar-right > .section.breadcrumbs-container + .section.sidebar-right-main {
+    padding-top: 20px;
+  }
+
+  main.has-sidebar-right > .section.sidebar-right-main > .default-content-wrapper h1 {
+    margin: 0 0 15px;
+  }
+}
+
+/* stylelint-disable no-descending-specificity -- right-sidebar content rules, not an override chain */
+
+/* sidebar content: 'View All ... Providers' as a purple rounded call-out, compact headings,
+   Services as shadowed cards */
+main > .section.sidebar-right .default-content-wrapper a.button:any-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0;
+  padding: 20px 40px;
+  border-radius: 15px;
+  background-color: var(--beacon-purple);
+  color: var(--on-color-text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 31px;
+  text-align: center;
+}
+
+main > .section.sidebar-right .default-content-wrapper a.button img {
+  width: 28px;
+  height: auto;
+}
+
+main > .section.sidebar-right .default-content-wrapper h4 {
+  margin: 22px 0;
+  color: var(--text-color);
+  font-size: 28px;
+  line-height: 40px;
+}
+
+main > .section.sidebar-right .default-content-wrapper h3 {
+  margin: 20px 0 0;
+  padding: 20px 20px 0;
+  border-radius: 15px 15px 0 0;
+  box-shadow: -1px -1px 6px -2px rgb(0 0 0 / 20%);
+  font-size: 22px;
+  line-height: 26px;
+}
+
+main > .section.sidebar-right .default-content-wrapper p:where(.after-h3) {
+  margin: 0 0 20px;
+  padding: 12px 20px 20px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: -1px 3px 8px 0 rgb(0 0 0 / 20%);
+  line-height: 20px;
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- facility-page (Yext Pages location page, e.g. /elkhart-general-emergency-department/) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+
+/* slim coloured strip (location notification banner) */
+main > .section.slim,
+main > .section.breadcrumbs-container + .section.slim {
+  padding: 16px 0;
+}
+
+main > .section.slim .default-content-wrapper p {
+  margin: 0;
+}
+
+/* location hero: name, geo line, status badge and location-info left; store photo right */
+main > .section.location-hero {
+  margin: 0;
+}
+
+main > .section.location-hero > .default-content-wrapper,
+main > .section.location-hero > .location-info-wrapper {
+  max-width: none;
+  padding: 0 24px;
+}
+
+main > .section.location-hero > .default-content-wrapper {
+  padding-top: 40px;
+}
+
+main > .section.location-hero > .default-content-wrapper h1 {
+  margin: 0;
+  color: var(--beacon-blue);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+main > .section.location-hero > .default-content-wrapper p:where(.after-h1) {
+  margin: 4px 0 0;
+  color: var(--beacon-blue);
+  font-size: 36px;
+  line-height: 44px;
+}
+
+main > .section.location-hero > .default-content-wrapper p:where(.after-h1-2) {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: #f3f3f3;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main > .section.location-hero > .location-info-wrapper {
+  margin-top: 32px;
+}
+
+main > .section.location-hero > .hero-banner-wrapper {
+  max-width: none;
+  margin-top: 32px;
+  padding: 0;
+}
+
+main > .section.location-hero .hero-banner {
+  min-height: 240px;
+}
+
+@media (width >= 900px) {
+  main > .section.location-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    min-height: 570px;
+  }
+
+  main > .section.location-hero > .default-content-wrapper,
+  main > .section.location-hero > .location-info-wrapper {
+    grid-column: 1;
+    width: 100%;
+    max-width: 652px;
+    margin-left: auto;
+  }
+
+  main > .section.location-hero > .default-content-wrapper {
+    padding-top: 64px;
+  }
+
+  main > .section.location-hero > .default-content-wrapper p:where(.after-h1) {
+    font-size: 50px;
+    line-height: 72px;
+  }
+
+  main > .section.location-hero > .location-info-wrapper {
+    padding-bottom: 64px;
+  }
+
+  main > .section.location-hero > .hero-banner-wrapper {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+
+  main > .section.location-hero .hero-banner {
+    height: 100%;
+  }
+}
+
+/* location bands: 944px column, 36px headings */
+main > .section:is(.location-about, .location-faq, .location-search, .location-nearby) {
+  margin: 0;
+  padding: 64px 0;
+}
+
+main > .section:is(.location-about, .location-nearby) > div {
+  max-width: calc(944px + (2 * var(--content-gutter)));
+}
+
+main > .section.location-faq > div {
+  max-width: calc(980px + (2 * var(--content-gutter)));
+}
+
+main > .section:is(.location-about, .location-faq, .location-search, .location-nearby) h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 40px;
+}
+
+main > .section:is(.location-faq, .location-nearby) h2 {
+  color: var(--beacon-blue);
+}
+
+main > .section:is(.location-faq, .location-search) .default-content-wrapper h2 {
+  text-align: center;
+}
+
+main > .section.location-faq .default-content-wrapper {
+  margin-bottom: 47px;
+}
+
+main > .section.location-search {
+  padding: 60px 0 64px;
+}
+
+main > .section.location-search .default-content-wrapper h2 {
+  margin-bottom: 24px;
+}
+
+/* nearby locations: grey band, white teaser cards, 'Find a Provider' button top right */
+main > .section.location-nearby {
+  position: relative;
+  background-color: #f3f3f3;
+}
+
+main > .section.location-nearby .location-cards-wrapper {
+  margin-top: 32px;
+}
+
+main > .section.location-nearby .default-content-wrapper:last-child {
+  margin-top: 24px;
+}
+
+@media (width >= 900px) {
+  main > .section.location-nearby .default-content-wrapper:last-child {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    width: min(100%, calc(944px + (2 * var(--content-gutter))));
+    margin: 0;
+    transform: translateX(-50%);
+    text-align: right;
+    pointer-events: none;
+  }
+
+  main > .section.location-nearby .default-content-wrapper:last-child p {
+    margin: 0;
+  }
+
+  main > .section.location-nearby .default-content-wrapper:last-child a {
+    pointer-events: auto;
+  }
+}
+
+/* FAQ: 980px list, ruled items, 18px bold questions */
+main > .section.location-faq .accordion-faq.divided .accordion-faq-item {
+  border-color: #cfcfcd;
+}
+
+main > .section.location-faq .accordion-faq-item-title,
+main > .section.location-faq .accordion-faq-item-label :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: #000;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+main > .section.location-faq .accordion-faq-item-label {
+  padding: 16px 0;
+}
+
+main > .section.location-faq .accordion-faq-item-icon {
+  color: var(--beacon-blue);
+}
+
+/* about band: text | map, two 460px columns */
+main > .section.location-about .columns-media .columns-media-text-col h2 {
+  margin-bottom: 24px;
+}
+
+main > .section.location-about .columns-media .columns-media-text-col p {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main > .section.location-about .columns-media .columns-media-map {
+  aspect-ratio: 460 / 420;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* nearby teaser cards: three 299px cards fill the 944px column (no carousel needed) */
+main > .section.location-nearby .location-cards .location-cards-card {
+  flex-basis: min(100%, 299px);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+main > .section.location-nearby .location-cards .location-cards-card-body {
+  gap: 0;
+  padding: 24px;
+}
+
+/* nearby teaser cards */
+main > .section.location-nearby .location-cards-card-body h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+main > .section.location-nearby .location-cards-card-body h3 a:any-link {
+  color: #000;
+  text-decoration: none;
+}
+
+main > .section.location-nearby .location-cards-card-body h4 {
+  margin: 0 0 16px;
+  color: var(--beacon-orange);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+}
+
+main > .section.location-nearby .location-cards-card-body p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+main > .section.location-nearby .location-cards-card-body p:last-child a:any-link,
+main > .section.location-nearby .location-cards-card-body .prosemirror-editor:last-child p a:any-link {
+  color: var(--beacon-orange);
+  font-size: 18px;
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- venue-detail / organizer-detail: The Events Calendar venue/organizer view ---- */
+
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+
+/* name h1 42/58 bold, back link 16px, meta box, 'Events at this venue' (source at 1280) */
+main > .section:is(.venue-view, .organizer-view) {
+  padding-top: 35px;
+}
+
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child h1 {
+  margin: 0 0 16px;
+  font-size: 42px;
+  line-height: 58px;
+}
+
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child p {
+  margin: 0 0 12px;
+}
+
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child p a:any-link {
+  color: #141827;
+  text-decoration: none;
+}
+
+main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child p a:hover {
+  text-decoration: underline;
+}
+
+@media (width < 900px) {
+  main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child h1 {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- homepage (values from source computed styles at 1280) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+
+/* hero: full-bleed photo, blue rounded call-out on the left; the h1 is visually hidden like the source */
+main > .section.home-hero .hero-banner h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+main > .section.home-hero .hero-banner .hero-banner-panel {
+  box-sizing: border-box;
+  border-radius: 18px;
+  padding: 30px 24px;
+  background-color: rgb(0 114 152 / 92%);
+}
+
+main > .section.home-hero .hero-banner .hero-banner-panel > p:first-child,
+main > .section.home-hero .hero-banner .hero-banner-panel > .prosemirror-editor:first-child p {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+main > .section.home-hero .hero-banner .hero-banner-panel .button-wrapper {
+  margin-top: 20px;
+}
+
+@media (width < 900px) {
+  main > .section.home-hero .hero-banner {
+    display: block;
+  }
+
+  main > .section.home-hero .hero-banner .hero-banner-media {
+    position: static;
+    aspect-ratio: 16 / 9;
+  }
+
+  main > .section.home-hero .hero-banner .hero-banner-content {
+    padding: 0;
+  }
+
+  main > .section.home-hero .hero-banner .hero-banner-panel {
+    width: 100%;
+    border-radius: 0;
+  }
+}
+
+@media (width >= 900px) {
+  main > .section.home-hero .hero-banner {
+    min-height: 550px;
+  }
+
+  main > .section.home-hero .hero-banner .hero-banner-content {
+    align-items: flex-start;
+    padding: 31px 55px 130px;
+  }
+
+  main > .section.home-hero .hero-banner .hero-banner-panel {
+    width: 730px;
+    padding: 40px;
+  }
+
+  main > .section.home-hero .hero-banner .hero-banner-panel > p:first-child,
+  main > .section.home-hero .hero-banner .hero-banner-panel > .prosemirror-editor:first-child p {
+    font-size: 56px;
+  }
+}
+
+/* personalize card overlaps the bottom of the hero (source: 100px) */
+main > .section.home-personalize {
+  position: relative;
+  z-index: 2;
+}
+
+@media (width >= 900px) {
+  main > .section.home-personalize {
+    margin-top: -100px;
+  }
+}
+
+/* blue promo bar: heading left, white button right */
+main > .section.home-promo {
+  padding: 20px 0;
+}
+
+main > .section.home-promo h2 {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+main > .section.home-promo .default-content-wrapper p {
+  margin: 12px 0 0;
+}
+
+@media (width >= 900px) {
+  main > .section.home-promo .default-content-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 40px;
+  }
+
+  main > .section.home-promo .default-content-wrapper p {
+    margin: 0;
+  }
+}
+
+/* wellness: four service cards across (258px, radius 15, 167px photo, orange 28px titles) */
+main > .section.home-wellness .cards-teaser .cards-teaser-card {
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: -1px 3px 8px 0 rgb(0 0 0 / 20%);
+}
+
+main > .section.home-wellness .cards-teaser .cards-teaser-card-image img {
+  height: 167px;
+  object-fit: cover;
+}
+
+main > .section.home-wellness .cards-teaser .cards-teaser-card-body h4 {
+  margin: 10px 0 22px;
+  font-size: 28.432px;
+  line-height: 40px;
+}
+
+main > .section.home-wellness .cards-teaser .cards-teaser-card-body h4 a:any-link {
+  color: var(--beacon-orange);
+  text-decoration: none;
+}
+
+main > .section.home-wellness a.button.secondary:any-link,
+main > .section.home-careers a.button.secondary:any-link {
+  color: var(--beacon-berry, #c21d4a);
+}
+
+@media (width >= 900px) {
+  main > .section.home-wellness .cards-teaser > ul,
+  main > .section.home-wellness .cards-teaser > .prosemirror-editor ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px;
+    padding: 0 18px;
+  }
+}
+
+/* content rows: 40px band padding like the source rows */
+main > .section:is(.home-wellness, .home-providers, .home-emergency, .home-news) {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+main > .section.home-news .article-list-intro h3 {
+  text-align: left;
+}
+
+/* careers: the two white buttons sit side by side */
+main > .section.home-careers .columns-media .button-wrapper {
+  display: inline-block;
+  margin-right: 16px;
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- centered-intro-page (centered h1/h2, image | text row, centred CTA + app badges) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+main > .section.centered-intro {
+  padding-top: 3%;
+}
+
+main > .section.centered-intro > .default-content-wrapper:first-child :is(h1, h2) {
+  text-align: center;
+}
+
+main > .section.centered-intro > .default-content-wrapper:first-child h1 {
+  margin: 0 0 15px;
+  line-height: 80px;
+}
+
+main > .section.centered-intro > .default-content-wrapper:first-child h2 {
+  margin: 0 0 7%;
+}
+
+main > .section.centered-intro .columns-media .columns-media-img-col img {
+  border-radius: 0;
+}
+
+/* CTA paragraph and app-badge table are centred like the source call-to-action row */
+main > .section.centered-intro > .default-content-wrapper:not(:first-child) {
+  padding: 30px 0;
+  text-align: center;
+}
+
+main > .section.centered-intro .table {
+  margin: 0 auto;
+}
+
+main > .section.centered-intro .table td {
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: bottom;
+}
+
+main > .section.centered-intro .table td:empty {
+  display: none;
+}
+
+main > .section.centered-intro .table tr:first-child td {
+  padding-bottom: 20px;
+}
+
+main > .section.centered-intro .table img {
+  width: auto;
+  max-width: 200px;
+  max-height: 77px;
+}
+
+main > .section.centered-intro .table tr + tr td:first-child img {
+  max-height: 52px;
+}
+
+@media (width >= 900px) {
+  main > .section.centered-intro .columns-media {
+    margin: 0 5%;
+  }
+
+  main > .section.centered-intro .columns-media > .columns-media-row {
+    align-items: flex-start;
+  }
+
+  main > .section.centered-intro .columns-media > .columns-media-row > .columns-media-img-col {
+    order: 0;
+  }
+
+  main > .section.centered-intro .columns-media > .columns-media-row > .columns-media-text-col {
+    padding-top: 17px;
+  }
+}
+
+@media (width < 900px) {
+  main > .section.centered-intro > .default-content-wrapper:first-child h1 {
+    line-height: 1.2;
+  }
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- split-intro-page (services-page header + Yext associate service cards) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+main > .section.split-intro {
+  padding: 50px 0;
+}
+
+main > .section.split-intro > div,
+main > .section.service-cards > div {
+  max-width: calc(1300px + (2 * var(--content-gutter)));
+}
+
+main > .section.split-intro .columns-media {
+  padding: 0;
+}
+
+main > .section.split-intro .columns-media h1 {
+  margin: 0 0 15px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 50px;
+}
+
+main > .section.split-intro .columns-media .columns-media-text-col p {
+  margin: 12px 0;
+  font-size: 17.6px;
+  line-height: 28.16px;
+}
+
+main > .section.split-intro .columns-media .columns-media-img-col img {
+  border-radius: 11px;
+}
+
+@media (width >= 900px) {
+  main > .section.split-intro .columns-media > .columns-media-row {
+    gap: 60px;
+  }
+
+  main > .section.split-intro .columns-media > .columns-media-row > .columns-media-text-col {
+    flex: 715 1 0;
+  }
+
+  main > .section.split-intro .columns-media > .columns-media-row > .columns-media-img-col {
+    flex: 525 1 0;
+  }
+}
+
+main > .section.service-cards {
+  margin: 20px 0;
+}
+
+main > .section.service-cards .cards-teaser .cards-teaser-card {
+  border: 0;
+  border-radius: 15px;
+  box-shadow: -1px 3px 8px 0 rgb(0 0 0 / 20%);
+}
+
+main > .section.service-cards .cards-teaser .cards-teaser-card-body {
+  padding: 20px;
+}
+
+main > .section.service-cards .cards-teaser h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+main > .section.service-cards .cards-teaser h3 a:any-link {
+  color: var(--beacon-orange);
+  text-decoration: none;
+}
+
+main > .section.service-cards .cards-teaser p {
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+@media (width >= 900px) {
+  main > .section.service-cards .cards-teaser > ul,
+  main > .section.service-cards .cards-teaser > .prosemirror-editor ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 25px;
+    padding: 0 15px;
+  }
+}
+
+/* orange heading bar between the card groups */
+main > .section.orange.slim:has(h3:only-child) {
+  margin: 20px 0;
+  padding: 20px 0;
+}
+
+main > .section.orange.slim .default-content-wrapper h3:only-child,
+main > .section.orange.slim .default-content-wrapper .prosemirror-editor:only-child h3 {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 24px;
+  line-height: 34px;
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- search-results-embed (/provider-results/ = Yext provider directory root) ---- */
+/* stylelint-disable no-descending-specificity -- template rules layer on the global section rules */
+main > .section.provider-hero {
+  position: relative;
+  margin: 0;
+  padding: 32px 0;
+  background-color: #fafafa;
+}
+
+main > .section.provider-hero h1 {
+  margin: 0 0 24px;
+  color: var(--beacon-blue);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+main > .section.provider-hero p {
+  max-width: 660px;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (width >= 992px) {
+  /* the source's 300px blue side panel (decorative star image dropped) */
+  main > .section.provider-hero {
+    min-height: 350px;
+    padding: 88px 0 32px 340px;
+    box-sizing: border-box;
+  }
+
+  main > .section.provider-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 350px;
+    background-color: var(--beacon-blue);
+  }
+
+  main > .section.provider-hero > .default-content-wrapper {
+    max-width: 680px;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.provider-hero h1 {
+    font-size: 36px;
+    line-height: 36px;
+  }
+}
+
+/* state directory: links with provider counts in four columns */
+main > .section.state-directory {
+  margin: 56px 0;
+}
+
+main > .section.state-directory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+}
+
+main > .section.state-directory li {
+  margin: 0 0 22px;
+  break-inside: avoid;
+}
+
+main > .section.state-directory li a:any-link {
+  margin-right: 6px;
+  text-decoration: underline;
+}
+
+@media (width >= 600px) {
+  main > .section.state-directory ul {
+    columns: 2;
+  }
+}
+
+@media (width >= 992px) {
+  main > .section.state-directory > div {
+    max-width: calc(1304px + (2 * var(--content-gutter)));
+  }
+
+  main > .section.state-directory ul {
+    columns: 4;
+    column-gap: 30px;
+  }
+}
+/* stylelint-enable no-descending-specificity */
+
+/* ---- content-page: grouped FAQ (/manage-your-care/): h3 group headings interleaved with boxed-2 accordions */
+main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-content-wrapper + .accordion-faq-wrapper > .accordion-faq.boxed-2) > div {
+  max-width: calc(800px + (2 * var(--content-gutter)));
+}
+
+main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-content-wrapper + .accordion-faq-wrapper > .accordion-faq.boxed-2) .default-content-wrapper h2 {
+  margin: 0 0 30px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+main > .section.accordion-faq-container:has(> .accordion-faq-wrapper + .default-content-wrapper + .accordion-faq-wrapper > .accordion-faq.boxed-2) .default-content-wrapper h3 {
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--beacon-orange);
+  padding: 20px 0 10px;
+}
+
+/* content-page: columns-feature text on a coloured band (about-us "By the Numbers") */
+main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-feature :is(h1, h2, h3, h4, h5, h6, p, li) {
+  color: var(--on-color-text);
+}
+
+/* "Related Information" band title (source div.be-block-header: Lato 28px, blue, 28px below) */
+/* stylelint-disable no-descending-specificity -- unrelated band rule above */
+main > .section.pale-blue > .default-content-wrapper:has(+ .cards-teaser-wrapper) > p:only-child,
+main > .section.pale-blue > .default-content-wrapper:has(+ .cards-teaser-wrapper) > .prosemirror-editor:only-child p {
+  margin: 0 0 28px;
+  color: var(--beacon-blue);
+  font-size: 28px;
+  line-height: 26px;
+}
+/* stylelint-enable no-descending-specificity */

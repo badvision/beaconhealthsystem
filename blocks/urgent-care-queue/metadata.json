@@ -1,0 +1,23 @@
+{
+  "variantName": "urgent-care-queue",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link + list + button",
+    "purpose": "Carousel of urgent care location cards (name, live walk-in queue from ClockwiseMD, today's hours, Save My Spot / Video Visit / Call / Directions buttons); hides the wait line when no data is available."
+  },
+  "contentPattern": {
+    "structure": "Optional config rows (key | value): Wait Endpoint (template with {id}, default https://api.clockwisemd.com/v1/hospitals/{id}/waits), Wait Label (with {count}), Label (carousel aria-label). Then one row per location: cell 1 name heading + hours list; cell 2 (optional) action links; optional cell with the ClockwiseMD clinic id (digits) — otherwise the id is read from a /hospitals/<id> link."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_485756bc6514",
+    "v_d0eefac1fa7c"
+  ],
+  "usage": "Urgent care / MedPoint pages and homepage wait-time strip.",
+  "reuseGuidance": "Use for queue-enabled urgent care clinics; use location-cards for general locations."
+}

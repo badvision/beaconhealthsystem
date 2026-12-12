@@ -1,0 +1,102 @@
+/* Beacon Health System design tokens (extracted from www.beaconhealthsystem.org computed styles) */
+:root {
+  /* brand colors */
+  --beacon-blue: #007298;
+  --beacon-purple: #870e54;
+  --beacon-berry: #c21d4a;
+  --beacon-orange: #e75301;
+  --beacon-red: #cf333a;
+  --beacon-gold: #ebaa00;
+  --beacon-sky: #00bce7;
+  --beacon-teal: #1abc9c;
+  --beacon-pale-blue: #f2f7fa;
+  --beacon-relief: #fff0e4;
+  --beacon-light-gray: #f5f5f5;
+
+  /* page colors */
+  --background-color: #fff;
+  --text-color: #000;
+  --link-color: var(--beacon-blue);
+  --link-hover-color: var(--beacon-teal);
+  --light-color: var(--beacon-pale-blue);
+  --dark-color: #3c3c3c;
+  --on-color-text: #fff;
+
+  /* fonts */
+  --body-font-family: lato, lato-fallback, sans-serif;
+  --heading-font-family: lato, lato-fallback, sans-serif;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 26px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 30px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 18px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+  --heading-line-height-xxl: 44px;
+  --heading-line-height-xl: 40px;
+  --heading-line-height-l: 34px;
+  --heading-line-height-m: 28px;
+  --heading-line-height-s: 28px;
+
+  /* content typography (source Qode theme: `h2, h3 { padding: 20px 0 }` on a margin reset;
+     `p a { text-decoration: underline }`; `.section-beacon a:not(.button) { color: #000 }`) */
+  --content-heading-padding: 20px;
+  --body-link-decoration: underline;
+  --body-link-dark-color: #000;
+
+  /* buttons */
+  --button-radius: 5px;
+  --button-padding: 16px;
+  --button-shadow: 0 5px 3px 0 rgb(0 0 0 / 25%);
+
+  /* layout: WPBakery rows (source .full_section_inner, 40px row inset + 15px column padding)
+     give a fluid text column of viewport - 110px, capped at 1510px (1540px row - 2 x 15px) */
+  --content-max-width: 1510px;
+  --content-gutter: 30px;
+  --section-padding: 40px;
+
+  /* fixed-step theme container (source Qode .container_inner: news posts, sidebar pages) */
+  --container-width: 950px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --content-gutter: 55px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --container-width: 1100px;
+  }
+}
+
+@media (width >= 1400px) {
+  :root {
+    --container-width: 1300px;
+  }
+}
+
+@media (width >= 900px) {
+  :root {
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 67.344px;
+    --heading-font-size-xl: 50.528px;
+    --heading-font-size-l: 37.904px;
+    --heading-font-size-m: 28.432px;
+    --heading-font-size-s: 18px;
+    --heading-font-size-xs: 16px;
+    --heading-line-height-xxl: 76px;
+    --heading-line-height-xl: 57.6px;
+    --heading-line-height-l: 44.8px;
+    --heading-line-height-m: 40px;
+    --heading-line-height-s: 28px;
+  }
+}

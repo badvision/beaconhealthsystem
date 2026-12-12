@@ -1,5 +1,6 @@
 /**
  * smart-form Fields editor (Wiring Studio) — config-driven field list.
+ * Adapted from badvision/smb-eds-template.
  * Runs with `node --test test/wiring-fields.test.js` on a minimal fake DOM:
  *   - createFieldsEditor: list / add / edit / remove mutations
  *   - createCanvas: the editor appears for smart-form nodes only, and its

@@ -1,5 +1,6 @@
 /**
  * Wiring Studio auth handoff + post-save publish tests.
+ * Adapted from badvision/smb-eds-template.
  *
  * Covers the fixed save path: the DA app token handoff (`requestDaToken`,
  * fully dependency-injectable), the live-page apply after a save

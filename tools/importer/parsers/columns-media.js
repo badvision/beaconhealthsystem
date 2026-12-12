@@ -46,6 +46,17 @@ function image(document, i) {
   return img;
 }
 
+/**
+ * An image-only link to a page (not a lightbox link to the image file, e.g. qode-prettyphoto).
+ */
+function linkedImage(a) {
+  const imgs = a.querySelectorAll('img[src]');
+  if (imgs.length !== 1) return false;
+  const href = a.getAttribute('href') || '';
+  if (!href || href.startsWith('#') || a.matches('.qode-prettyphoto, [rel^="prettyPhoto"], [data-rel^="prettyPhoto"]')) return false;
+  return !/\.(jpe?g|png|gif|webp|svg)(\?|$)/i.test(href);
+}
+
 /** Content of one leaf column in document order. */
 function columnContent(document, col) {
   const out = [];
@@ -94,6 +105,20 @@ function columnContent(document, col) {
           a.textContent = clean(el.textContent);
           p.append(a);
           out.push(p);
+        } else if (linkedImage(el)) {
+          // image-only link (app-store badges): keep the link; consecutive ones share a paragraph
+          const a = document.createElement('a');
+          a.href = el.getAttribute('href');
+          a.append(image(document, el.querySelector('img[src]')));
+          const last = out[out.length - 1];
+          if (last && last.matches && last.matches('p[data-linked-images]')) {
+            last.append(' ', a);
+          } else {
+            const p = document.createElement('p');
+            p.setAttribute('data-linked-images', '');
+            p.append(a);
+            out.push(p);
+          }
         } else {
           walk(el);
         }
@@ -110,6 +135,7 @@ function columnContent(document, col) {
     });
   };
   walk(col);
+  out.forEach((el) => el.removeAttribute && el.removeAttribute('data-linked-images'));
   return out;
 }
 
@@ -227,6 +253,41 @@ function smallImage(cols) {
   });
 }
 
+/**
+ * A media-only column whose one image is centred in its source cell: WPBakery single image
+ * aligned centre (vc_align_center), or centred by theme CSS (e.g. a vc_align_left image with a
+ * theme class, the access-patient-portals phone) as measured on the live page: the image is narrower
+ * than its column and its centre sits on the column's centre.
+ */
+function centredImage(cols) {
+  return cols.some((c) => {
+    if (c.querySelector('h1, h2, h3, h4, h5, h6, p:not(:empty), iframe, video')) return false;
+    const imgs = [...c.querySelectorAll('img[src]')];
+    if (imgs.length !== 1) return false;
+    const holder = imgs[0].closest('.wpb_single_image');
+    if (holder && holder.matches('.vc_align_center')) return true;
+    // theme CSS may still centre it: check the live layout (no live styles: not centred)
+    try {
+      const live = typeof window !== 'undefined' && window.document;
+      const src = imgs[0].getAttribute('src');
+      const li = live && [...live.querySelectorAll('img[src]')].find((i) => i.getAttribute('src') === src);
+      const box = li && (li.closest('.vc_column-inner') || li.parentElement);
+      if (!li || !box) return false;
+      const r = li.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
+      const cs = window.getComputedStyle(box);
+      const left = b.left + parseFloat(cs.paddingLeft || 0);
+      const right = b.right - parseFloat(cs.paddingRight || 0);
+      // centred on the column's content box or on its border box (asymmetric theme padding)
+      const mid = (r.left + r.right) / 2;
+      return r.width > 0 && r.width < (right - left) - 8
+        && Math.min(Math.abs(mid - (left + right) / 2), Math.abs(mid - (b.left + b.right) / 2)) <= 2;
+    } catch (e) {
+      return false;
+    }
+  });
+}
+
 export default function parse(element, { document }) {
   // services-page header (div.services-page-patient-header: .left-column h1 + excerpt |
   // .right-column linked ad image) -> intro: text | media
@@ -281,6 +342,7 @@ export default function parse(element, { document }) {
 
   let name = 'columns-media';
   const small = cols.length > 1 && smallImage(cols) ? ['small-image'] : [];
+  if (cols.length > 1 && centredImage(cols)) small.push('center-image');
   if (element.querySelector('.hero-box-outline')) name = `columns-media (${['sidebar-light', ...small].join(', ')})`;
   else if (element.matches('.section-beacon-relief') || element.closest('.section-beacon-relief')) name = `columns-media (${['light', ...small].join(', ')})`;
   else {

@@ -127,10 +127,19 @@ function resolveSections(document, template) {
   return flat;
 }
 
+// Plain WPBakery rows (`.section-beacon`, incl. the light-gray ones) colour their body-copy links
+// black on the source (`.section-beacon a:not(.button)`); other rows keep the blue theme link.
+// Appended as a layout token after the colour/mapped style.
+function withLinkStyle(el, style) {
+  if (!el || !el.classList || !el.classList.contains('section-beacon')) return style;
+  return style ? `${style}, dark-links` : 'dark-links';
+}
+
 function before(document, template) {
   const resolved = resolveSections(document, template);
   for (let i = resolved.length - 1; i >= 0; i -= 1) {
-    const { section, el, style } = resolved[i];
+    const { section, el } = resolved[i];
+    const style = withLinkStyle(el, resolved[i].style);
     const id = section.id || section.name || String(i);
     if (style) {
       const end = document.createElement('div');

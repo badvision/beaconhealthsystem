@@ -45,6 +45,12 @@
   --heading-line-height-m: 28px;
   --heading-line-height-s: 28px;
 
+  /* content typography (source Qode theme: `h2, h3 { padding: 20px 0 }` on a margin reset;
+     `p a { text-decoration: underline }`; `.section-beacon a:not(.button) { color: #000 }`) */
+  --content-heading-padding: 20px;
+  --body-link-decoration: underline;
+  --body-link-dark-color: #000;
+
   /* buttons */
   --button-radius: 5px;
   --button-padding: 16px;

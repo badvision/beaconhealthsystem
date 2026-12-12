@@ -397,15 +397,28 @@ header .nav-location-form button {
     display: none;
   }
 
+  /* source .responsive-hide-small (flex: 1 1 auto): the search bar takes the room between the
+     logo and the tools (760px at 1440, 600px at 1280, 253px at 900), 32px gaps throughout */
   header .nav-search {
-    flex: 0 1 600px;
+    flex: 1 1 auto;
+    min-width: 0;
     height: 55px;
     margin: 0;
   }
 
   header .nav-tools {
     margin-left: auto;
-    gap: 40px;
+    gap: 32px;
+  }
+
+  /* source location pill: 12px pin icon; its label wraps onto two lines when the row is tight */
+  header .nav-location-button {
+    white-space: normal;
+  }
+
+  header .nav-location-button img {
+    width: 12px;
+    margin-right: 4px;
   }
 
   header .nav-tools > li {

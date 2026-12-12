@@ -30,6 +30,9 @@ Single block table. Content: One or more rows, each with 2+ cells. A cell holdin
 | Collage Red | `collage-red` |
 | Sidebar Red | `sidebar-red` |
 | Yellow | `yellow` (light-green tint panel) |
+| Sidebar Left | `sidebar-left` (narrow media column first) |
+| Small Image | `small-image` (a lone small image keeps its own size) |
+| Center Image | `center-image` (a lone image narrower than its column is centred) |
 
 ## Universal Editor fields
 

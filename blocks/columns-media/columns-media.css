@@ -525,8 +525,8 @@ main .columns-media.sidebar-red > .columns-media-row > .columns-media-text-col:l
    swipeable scroll-snap strip, caption pinned below (source: slick image slider).
    The .prosemirror-editor branches apply only in DA quick-edit, where each paragraph is
    wrapped in its own editor box and those boxes become the grid items. */
-body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(> p:nth-of-type(4) > picture),
-body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) {
+body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(> p:nth-of-type(4) > picture):not(:has(h1, h2, h3, h4, h5, h6)),
+body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture):not(:has(h1, h2, h3, h4, h5, h6)) {
   display: grid;
   grid-template-rows: auto auto;
   grid-template-columns: 100%;
@@ -538,23 +538,23 @@ body:not(.news-article) .columns-media .columns-media-text-col.columns-media-col
   scrollbar-width: thin;
 }
 
-body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) p:has(> picture),
-body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) > .prosemirror-editor:has(picture),
-body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) .prosemirror-editor p:has(> picture) {
+body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture):not(:has(h1, h2, h3, h4, h5, h6)) p:has(> picture),
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture):not(:has(h1, h2, h3, h4, h5, h6)) > .prosemirror-editor:has(picture),
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture):not(:has(h1, h2, h3, h4, h5, h6)) .prosemirror-editor p:has(> picture) {
   grid-row: 1;
   margin: 0;
   scroll-snap-align: start;
 }
 
-body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) p:has(> picture) img,
-body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) .prosemirror-editor p:has(> picture) img {
+body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture):not(:has(h1, h2, h3, h4, h5, h6)) p:has(> picture) img,
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture):not(:has(h1, h2, h3, h4, h5, h6)) .prosemirror-editor p:has(> picture) img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) > :not(p:has(> picture)),
-body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) > :not(.prosemirror-editor:has(picture)) {
+body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture):not(:has(h1, h2, h3, h4, h5, h6)) > :not(p:has(> picture)),
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture):not(:has(h1, h2, h3, h4, h5, h6)) > :not(.prosemirror-editor:has(picture)) {
   position: sticky;
   left: 0;
   grid-row: 2;
@@ -569,6 +569,37 @@ body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirr
 .columns-media.small-image .columns-media-img-col img {
   width: auto;
   max-width: min(100%, 300px);
+  border-radius: 0;
+}
+
+/* center-image: a lone image centred in its source cell (WPBakery single image aligned centre, or
+   centred by theme CSS) keeps its intrinsic size, capped to the source column's content box
+   (WPBakery columns pad their content 15px on each side), and sits in the middle of the column */
+.columns-media.center-image .columns-media-img-col {
+  text-align: center;
+}
+
+.columns-media.center-image .columns-media-img-col img {
+  width: auto;
+  max-width: calc(100% - 30px);
+  margin-inline: auto;
+}
+
+.columns-media.center-image.small-image .columns-media-img-col img {
+  max-width: min(100%, 300px);
+}
+
+/* a text-cell paragraph of linked pictures only (app-store badges): inline badges at the
+   source's badge width (inline style width: 125px on the source) */
+.columns-media .columns-media-text-col p:has(> a > picture):not(:has(> :not(a))) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.columns-media .columns-media-text-col p:has(> a > picture):not(:has(> :not(a))) img {
+  width: 125px;
+  max-width: 100%;
   border-radius: 0;
 }
 

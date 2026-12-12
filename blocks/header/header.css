@@ -126,12 +126,16 @@ header .nav-search {
   grid-area: search;
   display: flex;
   align-items: stretch;
-  height: 51px;
+
+  /* source Yext search bar (.yxt-SearchBar-container): 45px on mobile, 55px x 600px on desktop,
+     #dcdcdc border, 6.4px radius, 0 3px 6px 50% shadow, 20px orange search icon */
+  box-sizing: border-box;
+  height: 45px;
   margin: 0 -22px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6.4px;
   background: #fff;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 50%);
   overflow: hidden;
 }
 
@@ -183,8 +187,8 @@ header .nav-search-submit {
 }
 
 header .nav-search-submit svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 /* tools: on mobile only Patient Login shows in the bar */
@@ -394,8 +398,8 @@ header .nav-location-form button {
   }
 
   header .nav-search {
-    flex: 1;
-    max-width: 760px;
+    flex: 0 1 600px;
+    height: 55px;
     margin: 0;
   }
 

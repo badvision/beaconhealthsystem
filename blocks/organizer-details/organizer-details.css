@@ -82,6 +82,10 @@ main .organizer-details .organizer-details-contacts {
 
 main .organizer-details .organizer-details-contacts li {
   gap: 8px;
+
+  /* the global li type scale (16px / 26px) must not override the meta box's 14px / 22.68px */
+  font-size: inherit;
+  line-height: inherit;
 }
 
 main .organizer-details .organizer-details-contacts a:any-link {

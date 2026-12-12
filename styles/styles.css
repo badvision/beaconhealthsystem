@@ -266,18 +266,47 @@ main > .section > div {
   padding: 0 var(--content-gutter);
 }
 
+/* site notice strip: the page's first section, moved above <header> by scripts.js (source
+   section.header-notice), full-bleed and flush like the other page-top strips. Its one-line
+   height is reserved until the strip has loaded. */
+.site-notice > .section {
+  margin: 0;
+}
+
+.site-notice > .section > div {
+  max-width: none;
+  padding: 0;
+}
+
+.site-notice:has(> .section:not([data-section-status="loaded"])) {
+  min-height: 46px;
+}
+
+@media (width < 900px) {
+  .site-notice:has(> .section:not([data-section-status="loaded"])) {
+    min-height: 72px;
+  }
+}
+
 main > .section:first-of-type {
   margin-top: 0;
 }
 
-/* news posts: the post column (header, body, author box) is 1300px on the source */
+
+/* news posts: the post column (header, body, author box) is the theme container on the source
+   (1100px at 1280, 1300px from 1400) */
 main > .section.article-header-container > div {
-  max-width: calc(1300px + (2 * var(--content-gutter)));
+  max-width: calc(var(--container-width) + (2 * var(--content-gutter)));
 }
 
 /* news posts: WordPress left/right aligned images float beside the paragraph text */
 .news-article main .default-content-wrapper {
   display: flow-root;
+}
+
+/* news post body paragraphs: source .post_text p margin 12px 0 22px */
+.news-article main .default-content-wrapper p {
+  margin-bottom: 22px;
 }
 
 .news-article main .default-content-wrapper .inline-image {
@@ -415,6 +444,7 @@ main > .section > .breadcrumbs-wrapper {
   padding: 0;
 }
 
+
 main > .section.breadcrumbs-container + .section {
   margin-top: 0;
 }
@@ -478,13 +508,14 @@ main > .section.sidebar > .default-content-wrapper > :is(h2, h3, h4, h5, h6) {
   font-size: var(--heading-font-size-xs, 18px);
 }
 
+/* the sidebar page body sits in the theme container (source .container_inner: 950 / 1100 / 1300) */
 @media (width >= 900px) {
   main.has-sidebar {
     display: grid;
     grid-template-columns:
       minmax(var(--content-gutter), 1fr)
-      minmax(0, calc(var(--content-max-width) * 0.25))
-      minmax(0, calc(var(--content-max-width) * 0.75))
+      minmax(0, calc(var(--container-width) * 0.25))
+      minmax(0, calc(var(--container-width) * 0.75))
       minmax(var(--content-gutter), 1fr);
     align-content: start;
   }

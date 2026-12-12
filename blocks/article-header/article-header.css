@@ -1,5 +1,7 @@
-/* article-header: news post title + byline/date (source: h1.entry_title + div.post_info) */
+/* article-header: news post title + byline/date (source: h1.entry_title + div.post_info,
+   23px below the breadcrumb bar: div.post_text_inner padding-top) */
 .article-header {
+  padding-top: 23px;
   color: var(--text-color);
 }
 

@@ -73,11 +73,13 @@
 
 /* ---- Beacon design pass (source: Yext Answers search bar, 'Have other questions?' band) ---- */
 main .site-search .site-search-form {
+  box-sizing: border-box;
   max-width: 468px;
   margin: 0 auto;
   border: 1px solid #dcdcdc;
   border-radius: 6.4px;
   background-color: #fff;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 10%);
   overflow: hidden;
 }
 
@@ -93,5 +95,6 @@ main .site-search .site-search-form input {
 }
 
 main .site-search .site-search-submit {
+  width: 48px;
   color: #757575;
 }

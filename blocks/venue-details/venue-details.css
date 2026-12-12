@@ -75,3 +75,41 @@
     align-items: start;
   }
 }
+
+/* ---- Beacon design pass (source: The Events Calendar venue meta box, .tec-events-c-view-box-border:
+   1px #d5d5d5, 24px padding; address and links 14px / 22.68px #141827, links not underlined and
+   indented under the address text; the free text below at 16px / 25.92px, 24px under the address) */
+main .venue-details {
+  padding: 24px;
+  border-color: #d5d5d5;
+}
+
+main .venue-details .venue-details-info {
+  color: #141827;
+}
+
+main .venue-details .venue-details-info address,
+main .venue-details .venue-details-links li {
+  font-size: 14px;
+  line-height: 22.68px;
+}
+
+main .venue-details .venue-details-links {
+  margin: 0;
+  padding-left: 22px;
+}
+
+main .venue-details .venue-details-links a:any-link {
+  color: #141827;
+  text-decoration: none;
+}
+
+main .venue-details .venue-details-links a:hover {
+  text-decoration: underline;
+}
+
+main .venue-details .venue-details-description {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 25.92px;
+}

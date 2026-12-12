@@ -48,6 +48,34 @@
   .breadcrumbs ol {
     max-width: 1238px;
     margin: 0 auto;
-    padding: 14.5px 0;
+    padding: 13px 0;
   }
+}
+
+/* dark: the story/landing pages' second trail band (source div.breadcrumb-bkgd >
+   .inspire-breadcrumb: #53565a band, white text and links, padding 1% 0 1% 5%) */
+.breadcrumbs.dark {
+  background-color: #53565a;
+  color: #fff;
+}
+
+.breadcrumbs.dark ol,
+.breadcrumbs.dark li + li::before,
+.breadcrumbs.dark a:any-link {
+  color: #fff;
+}
+
+.breadcrumbs.dark ol {
+  max-width: none;
+  margin: 0;
+  padding: 1% 0 1% 5%;
+}
+
+.breadcrumbs.dark a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.breadcrumbs.dark [aria-current='page'] {
+  font-weight: 400;
 }

@@ -8,7 +8,26 @@
  * kept as one cell: links separated by " > ", with the current page as trailing plain text.
  * Source shapes: #breadcrumbs (Yoast: a ... > strong.breadcrumb_last) and
  * div.beacon_breadcrumbs (links separated by fa-angle-right icons).
+ * A raw-HTML trail band (div.breadcrumb-bkgd > .inspire-breadcrumb, story/landing pages) takes
+ * its colour from the page's inline <style>: a dark band (#53565a, white links) becomes the
+ * `breadcrumbs (dark)` variant; the light grey band (#cfcfcd) is the default bar.
  */
+
+// variant of a raw-HTML trail band from the `.breadcrumb-bkgd { background-color }` page rule
+function bandVariant(element, document) {
+  const band = element.matches('.breadcrumb-bkgd') ? element
+    : element.closest('.breadcrumb-bkgd') || element.querySelector('.breadcrumb-bkgd');
+  if (!band) return '';
+  const css = [...document.querySelectorAll('style')].map((st) => st.textContent || '').join('\n');
+  const rule = css.match(/\.breadcrumb-bkgd\s*\{([^}]*)\}/i);
+  const hex = rule && (rule[1].match(/background(?:-color)?\s*:\s*#([0-9a-f]{6}|[0-9a-f]{3})\b/i) || [])[1];
+  if (!hex) return '';
+  const full = hex.length === 3 ? hex.split('').map((c) => c + c).join('') : hex;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+  // perceived brightness (0-255): #53565a ~ 85 (dark band), #cfcfcd ~ 207 (default grey bar)
+  return (0.299 * r + 0.587 * g + 0.114 * b) < 128 ? 'dark' : '';
+}
+
 export default function parse(element, { document }) {
   const p = document.createElement('p');
   const links = [...element.querySelectorAll('a[href]')];
@@ -39,6 +58,8 @@ export default function parse(element, { document }) {
   const cells = [];
   // empty block when there is no trail: the block builds it from the path
   cells.push([p.childNodes.length ? p : '']);
-  const block = WebImporter.Blocks.createBlock(document, { name: 'breadcrumbs', cells });
+  const variant = bandVariant(element, document);
+  const name = variant ? `breadcrumbs (${variant})` : 'breadcrumbs';
+  const block = WebImporter.Blocks.createBlock(document, { name, cells });
   element.replaceWith(block);
 }

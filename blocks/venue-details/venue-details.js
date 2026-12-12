@@ -56,6 +56,9 @@ export default function decorate(block) {
   links.className = 'venue-details-links';
   const media = document.createElement('div');
   media.className = 'venue-details-media';
+  // free text after the address (opening hours, notes): source venue meta-content
+  const description = document.createElement('div');
+  description.className = 'venue-details-description';
 
   [...block.children].forEach((row) => {
     [...row.children].forEach((cell) => {
@@ -113,17 +116,20 @@ export default function decorate(block) {
         info.append(address);
         return;
       }
-      info.append(...cell.childNodes);
+      description.append(...cell.childNodes);
     });
   });
 
-  // plain-text address lines: wrap loose text in an <address>
-  if (info.childNodes.length && !info.querySelector('h1, h2, h3, h4, h5, h6, p, ul, ol')) {
+  // no plain address cell: loose inline text (no headings, paragraphs or lists) is the address
+  if (!info.childNodes.length && description.childNodes.length
+    && !description.querySelector('h1, h2, h3, h4, h5, h6, p, ul, ol')) {
     const address = document.createElement('address');
-    address.append(...info.childNodes);
+    address.append(...description.childNodes);
     info.append(address);
   }
+  // source order: address, its directions/website/phone links, then the free text
   if (links.children.length) info.append(links);
+  if (description.childNodes.length) info.append(description);
 
   media.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);

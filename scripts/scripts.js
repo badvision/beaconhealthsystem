@@ -305,6 +305,26 @@ export function decorateMain(main) {
 }
 
 /**
+ * Site notice: on the source the notice strip (section.header-notice) sits above the site
+ * header. Authors keep it as the page's first section (a section holding only an alert-banner
+ * strip, not the orange in-content callout); it is moved into a `.site-notice` container just
+ * before <header>, so the header keeps its own reserved --nav-height box below it.
+ * @param {Element} main The main element (not yet decorated)
+ * @returns {Element|null} the notice container, or null when the page has no notice strip
+ */
+function extractSiteNotice(main) {
+  const header = document.querySelector('body > header');
+  const first = main.querySelector(':scope > div');
+  if (!header || !first || first.children.length !== 1) return null;
+  if (!first.firstElementChild.matches('div.alert-banner:not(.orange)')) return null;
+  const notice = document.createElement('div');
+  notice.className = 'site-notice';
+  notice.append(first);
+  header.before(notice);
+  return notice;
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
@@ -314,9 +334,15 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    const notice = extractSiteNotice(main);
     decorateMain(main);
+    if (notice) decorateMain(notice);
     document.body.classList.add('appear');
-    await loadSection(main.querySelector('.section'), waitForFirstImage);
+    // the notice (text only) loads alongside the first content section, not ahead of its LCP image
+    await Promise.all([
+      notice ? loadSection(notice.querySelector('.section')) : null,
+      main.querySelector('.section') ? loadSection(main.querySelector('.section'), waitForFirstImage) : null,
+    ]);
   }
 
   try {

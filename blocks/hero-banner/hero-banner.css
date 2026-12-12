@@ -196,3 +196,44 @@ main .hero-banner.light .hero-banner-panel a:any-link {
     line-height: 1.2;
   }
 }
+
+/* page-top photo hero (default variant with the page h1: landing pages bone-and-joint-care,
+   cancer-care, bright-future). Source .service-hero / .about-hdr-toparea: the text box is ~45% of
+   the row (.plumb-box 576px at 1280, 40px margin + 20px padding), h1 80px line height and 15px
+   below, white buttons with berry text; the row is at least 450px tall, text centred vertically */
+@media (width >= 900px) {
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) {
+    min-height: 450px;
+  }
+
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-content {
+    max-width: none;
+    padding: 60px;
+  }
+
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel {
+    /* 45% of the full block width: the content box is the block minus 2 x 60px padding */
+    max-width: calc(45% + 54px);
+  }
+
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2) .hero-banner-panel h1 {
+    margin-bottom: 15px;
+    line-height: 80px;
+  }
+
+  /* cancer-care: phone-number subheading (source h4 28.432px / 40px, 22px margins, white links) */
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel h4 {
+    margin: 22px 0;
+    padding-bottom: 0;
+    font-size: var(--heading-font-size-m);
+    line-height: 40px;
+  }
+}
+
+main .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel h4 a:any-link {
+  color: #fff;
+}
+
+main .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel a.button.secondary {
+  color: var(--beacon-berry);
+}

@@ -650,3 +650,41 @@ test('authoredBlocksIn: decorated sections use data-block-name (fragments includ
   main.append(s1, wired);
   assert.deepEqual(authoredBlocksIn(main).map((d) => d.name), ['newsletter-signup']);
 });
+
+test('authoredBlocksIn / dedupe: a legacy newsletter link (default content) covers one newsletter-signup row', () => {
+  const doc = fakeDocument();
+  const main = doc.createElement('main');
+  const s1 = doc.createElement('div');
+  s1.className = 'section';
+  const wrapper = doc.createElement('div');
+  wrapper.className = 'default-content-wrapper';
+  const p = doc.createElement('p');
+  const a = doc.createElement('a');
+  a.setAttribute('href', 'https://cloud.e.beaconhealthsystem.org/newsletter-signup');
+  p.append(a);
+  wrapper.append(p);
+  // the same link inside a block (hero) is block content, not a stand-in
+  const hero = doc.createElement('div');
+  hero.className = 'hero-banner block';
+  hero.dataset.blockName = 'hero-banner';
+  const a2 = doc.createElement('a');
+  a2.setAttribute('href', 'https://cloud.e.beaconhealthsystem.org/newsletter-signup');
+  hero.append(a2);
+  s1.append(wrapper, hero);
+  main.append(s1);
+  const found = authoredBlocksIn(main);
+  assert.deepEqual(found.map((d) => [d.name, d.shape || '']), [['hero-banner', ''], ['newsletter-signup', 'link']]);
+  const { rows, skipped } = dedupeBindingRows([{ blockId: 'newsletter-signup-1' }, { blockId: 'newsletter-signup-2' }], found);
+  assert.deepEqual(skipped.map((x) => x.row.blockId), ['newsletter-signup-1']);
+  assert.deepEqual(rows.map((r) => r.blockId), ['newsletter-signup-2']);
+  // undecorated section: same rule
+  const main2 = doc.createElement('main');
+  const s2 = doc.createElement('div');
+  const p2 = doc.createElement('p');
+  const a3 = doc.createElement('a');
+  a3.setAttribute('href', 'https://cloud.e.beaconhealthsystem.org/newsletter-signup');
+  p2.append(a3);
+  s2.append(p2);
+  main2.append(s2);
+  assert.deepEqual(authoredBlocksIn(main2).map((d) => d.name), ['newsletter-signup']);
+});

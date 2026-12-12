@@ -47,3 +47,9 @@
 .newsletter-signup .newsletter-signup-fallback {
   margin: 0;
 }
+
+/* the plugin form's submit row is full width: its side margins made it 5px wider than the form */
+.newsletter-signup .form form .submit-wrapper {
+  margin-left: 0;
+  margin-right: 0;
+}

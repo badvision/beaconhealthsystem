@@ -283,8 +283,28 @@ export function describeAuthoredBlock(el) {
 }
 
 /**
+ * Legacy call-to-action links (default content, not in a block) that stand in for a binding
+ * row's block on pages not re-imported since Phase C: the newsletter signup link of the old
+ * DA pages covers one `newsletter-signup` row, so those pages do not show it twice.
+ */
+export const LEGACY_LINKS = [
+  { role: 'newsletter-signup', href: /cloud\.e\.beaconhealthsystem\.org\/newsletter-signup/i },
+];
+
+/** Is a node inside a block of its section (decorated or authored shape)? */
+function inBlock(node, section) {
+  for (let n = node.parentElement; n && n !== section; n = n.parentElement) {
+    if (n.dataset && n.dataset.blockName) return true;
+    if (n.parentElement === section && n.tagName === 'DIV' && n.className
+      && !n.classList.contains('default-content-wrapper')) return true;
+  }
+  return false;
+}
+
+/**
  * Authored blocks of `<main>` (sections not created by wiring, blocks inside fragments
- * included) in document order, decorated or not.
+ * included) in document order, decorated or not, plus legacy call-to-action links
+ * ({@link LEGACY_LINKS}, shape `link`).
  */
 export function authoredBlocksIn(main) {
   const found = [];
@@ -294,6 +314,14 @@ export function authoredBlocksIn(main) {
       : [...section.children].filter((c) => c.tagName === 'DIV' && c.className);
     blocks.filter((b) => !b.hasAttribute('data-wiring-block-id'))
       .forEach((b) => found.push(describeAuthoredBlock(b)));
+    [...section.querySelectorAll('a')].forEach((a) => {
+      const hit = LEGACY_LINKS.find((l) => l.href.test(a.getAttribute('href') || ''));
+      if (hit && !inBlock(a, section)) {
+        found.push({
+          name: hit.role, classes: [], shape: 'link', el: a,
+        });
+      }
+    });
   });
   return found.filter((d) => d.name && !NOT_BLOCKS.includes(d.name));
 }

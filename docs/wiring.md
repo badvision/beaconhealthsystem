@@ -108,6 +108,7 @@ when the page already has an **authored** block that fills the same role
 | `event-list related-cards` | `event-list` rows with `classes: related-cards` only |
 | `article-list`, paged (URL-param filters) | `article-list`, `news-filter` |
 | `article-list` strip (`Pagination: off`, or the `tabs` option) | `article-list` rows with `pagination: off` / `classes: tabs` only |
+| a newsletter signup link in default content (old DA pages, before Phase C) | `newsletter-signup` (`LEGACY_LINKS`) |
 
 Rules:
 

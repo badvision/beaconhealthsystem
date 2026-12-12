@@ -10,13 +10,10 @@
   margin-top: 24px;
 }
 
+/* cells keep the source column order (an image-first row shows the image on the left, and
+   above the text when stacked), like the WPBakery columns */
 .columns-media > .columns-media-row > div {
   min-width: 0;
-  order: 1;
-}
-
-.columns-media > .columns-media-row > .columns-media-img-col {
-  order: 1;
 }
 
 .columns-media > .columns-media-row > .columns-media-empty {
@@ -107,7 +104,6 @@
 
   .columns-media > .columns-media-row > div {
     flex: 1 1 0;
-    order: unset;
   }
 
   .columns-media.intro > .columns-media-row,

@@ -1180,6 +1180,11 @@ main > .section:is(.venue-view, .organizer-view) {
   padding-top: 35px;
 }
 
+/* the events filter + list section (created from the wiring sheet) continues the view */
+main > .section:is(.venue-view, .organizer-view)[data-wiring-section] {
+  padding-top: 0;
+}
+
 main > .section:is(.venue-view, .organizer-view) > .default-content-wrapper:first-child h1 {
   margin: 0 0 16px;
   font-size: 42px;

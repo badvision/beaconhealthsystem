@@ -537,6 +537,22 @@ with the Phase C scripts.
     location-personalize re-orders location-cards and urgent-care-queue and survives reload;
     consent gate default / decline / Load content / marketing; newsletter required-field
     validation with SFMC requests blocked (none made).
+  - Phase C (2026-12-12): every template re-imported with the Phase C scripts (2,268 pages;
+    `cardiac-therapy` keeps its known local edit and has no dynamic block; 37 pages the
+    importer reported as "edited" were baseline drift only, verified identical to a fresh
+    import apart from the wiring changes, and re-imported with `--overwrite-edited`). Sheet:
+    20 wires, 53 bindings, 48 KB (32 KB minified), verified for all pages by the generator.
+    Counts: authored article-list 1,883 → 0 + 1,883 wired; event-list 119 → 0 + 119 wired
+    (+ 68 event-filter); site-search 1 → search-box 1; + 2 news-filter, + 6 newsletter-signup;
+    every other block count unchanged. Visible text per template unchanged (Yext live-data
+    noise only). Render check on the 231-page review sample: 231 wiring blocks loaded, the
+    runtime started on every page, no new failing blocks (57 before and after, all
+    pre-existing location-cards overflow), no page or block errors. Wire Blocks overlay on
+    /index (7 nodes, 5 location wires), /events and a venue page (filter + list, 2 wires),
+    /news (news-filter + 2 lists, 2 wires), a news post (strip, no wires). Old DA copies with
+    the new sheet (a second dev server on a snapshot of the pre-Phase C content): every
+    legacy dynamic block covers its rows (`data-wiring-covers`), no block or call to action
+    shown twice. `npm test`: 166 pass; lint and analyzeCss: 0 findings.
   - No-wiring regression: /index, /neurological-care, a news post, /events, /colonoscopy,
     /news and /beacon-careers compared with the Phase A commit on a second dev server: same
     blocks and statuses, sections, `main` text, page height, iframes, header and footer.

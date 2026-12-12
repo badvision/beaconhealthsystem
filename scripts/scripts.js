@@ -150,12 +150,16 @@ function decorateButtons(main) {
  * @returns {string[]} class names
  */
 function sectionStyles(section) {
+  // once its section-metadata block has loaded, a section carries its styles as classes (the
+  // layout is re-run when wiring sections are inserted, while authored sections are loading)
+  const classes = [...section.classList];
   const meta = section.querySelector('div.section-metadata');
-  if (!meta) return [];
+  if (!meta) return classes;
   const row = [...meta.children].find((r) => r.children[0]
     && toClassName(r.children[0].textContent) === 'style');
-  if (!row || !row.children[1]) return [];
-  return row.children[1].textContent.split(',').map((v) => toClassName(v.trim())).filter(Boolean);
+  if (!row || !row.children[1]) return classes;
+  return [...classes,
+    ...row.children[1].textContent.split(',').map((v) => toClassName(v.trim())).filter(Boolean)];
 }
 
 /**
@@ -201,6 +205,12 @@ function decorateRightSidebarLayout(main, sections) {
 
 function decorateSidebarLayout(main) {
   const sections = [...main.querySelectorAll(':scope > div.section')];
+  // idempotent: a re-run (after wiring sections were inserted) starts from a clean grid
+  main.classList.remove('has-sidebar', 'has-sidebar-right');
+  sections.forEach((s) => {
+    s.classList.remove('sidebar-main', 'sidebar-right-main');
+    s.style.gridRow = '';
+  });
   if (decorateRightSidebarLayout(main, sections)) return;
   const start = sections.findIndex((s) => sectionStyles(s).includes('sidebar'));
   if (start < 0) return;
@@ -324,6 +334,73 @@ function extractSiteNotice(main) {
   return notice;
 }
 
+/* ---------------------------------------------------------------------------------------------
+ * Wire Blocks (docs/wiring.md): blocks created from /config/wiring.json bindings + the block bus.
+ * The runtime is imported dynamically after the authored sections have loaded, so the critical
+ * path (LCP) never waits for or competes with it; the wiring sheet is fetched once per page.
+ * ------------------------------------------------------------------------------------------- */
+let wiringRuntime = Promise.resolve(null);
+let authoredSections = [];
+
+/**
+ * Starts the wiring runtime: imports it, registers the Sidekick toggle listener, fetches the
+ * wiring sheet. Never rejects.
+ */
+function startWiringRuntime() {
+  wiringRuntime = import('./wiring.js')
+    .then(async (mod) => {
+      mod.listenForWiringToggle(document);
+      return { mod, wiring: await mod.loadWiring() };
+    })
+    .catch((error) => {
+      // eslint-disable-next-line no-console
+      console.error('Wiring runtime failed to load', error);
+      return null;
+    });
+}
+
+/**
+ * Creates the page's wiring blocks as real EDS blocks (own sections, decorated like authored
+ * ones, loaded by loadSections) and applies the wiring to the bus. Runs after the authored
+ * sections have loaded; one failing block never halts the page.
+ * @param {Element} main The main element
+ */
+async function decorateWiringBlocks(main) {
+  const runtime = await wiringRuntime;
+  if (!runtime || !runtime.wiring || !main) return;
+  try {
+    const { sections } = runtime.mod.instantiateWiringBlocks(main, runtime.wiring, {
+      document,
+      location: window.location,
+      getMetadata,
+      authored: authoredSections,
+      decorateSections,
+      decorateBlocks,
+    });
+    if (sections.length) decorateSidebarLayout(main);
+    window.hlx.blockBus.setWiring(runtime.wiring);
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Wiring blocks failed', error);
+  }
+}
+
+/**
+ * Registers authored blocks that export `wiringPorts`, then starts the bus (URL hydrate +
+ * replay of values emitted before the wiring applied). Reuses the single wiring fetch.
+ */
+async function startWiringBus() {
+  const runtime = await wiringRuntime;
+  if (!runtime) return;
+  try {
+    await runtime.mod.registerAuthoredBlocks(document);
+    await window.hlx.blockBus.start({ wiring: runtime.wiring });
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Block bus failed to start', error);
+  }
+}
+
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
@@ -334,6 +411,8 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    // `insertAfter` indices address the authored sections, captured before anything moves
+    authoredSections = [...main.children];
     const notice = extractSiteNotice(main);
     decorateMain(main);
     if (notice) decorateMain(notice);
@@ -364,6 +443,12 @@ async function loadLazy(doc) {
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  // Wire Blocks: started once the authored sections are loaded (LCP can sit in the second
+  // section, e.g. hero/article header; measured: an earlier start cost ~8 ms LCP locally),
+  // then the wiring sections are inserted and loaded like authored ones
+  startWiringRuntime();
+  await decorateWiringBlocks(main);
+  await loadSections(main); // loads the inserted wiring sections (no-op when there are none)
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
@@ -373,6 +458,7 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+  startWiringBus(); // all section blocks are decorated by now; never rejects
 }
 
 /**
@@ -381,6 +467,8 @@ async function loadLazy(doc) {
  */
 function loadDelayed() {
   import('./consent-check.js');
+  // floating Wire Blocks pill: authoring contexts only (localhost, preview, Sidekick)
+  import('./wiring-control.js').then(({ mountWiringControl }) => mountWiringControl());
   // load anything that can be postponed to the latest here
 }
 

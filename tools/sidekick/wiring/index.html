@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- Wiring Studio palette. Adapted from badvision/smb-eds-template.
+     Sidekick resolves this palette on the site's preview origin. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiring Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./wiring.css">
+</head>
+<body>
+  <header class="eds-palette-head">
+    <span class="eds-badge eds-badge--palette">WIRING MODE</span>
+    <span id="eds-context" class="eds-context">Wiring Studio</span>
+    <span id="eds-status" class="eds-status" role="status">Studio did not start. Reload the palette.</span>
+  </header>
+
+  <main id="eds-canvas-host" class="eds-canvas-host"></main>
+
+  <script type="module" src="./wiring-palette.js"></script>
+</body>
+</html>

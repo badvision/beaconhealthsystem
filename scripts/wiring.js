@@ -1,0 +1,351 @@
+/**
+ * wiring.js — Beacon page glue for the block bus.
+ * Adapted from badvision/smb-eds-template (scripts/scripts.js
+ * `instantiateFromWiring` / `listenForWiringToggle`).
+ *
+ * Unlike the template (which imports block modules itself), wiring blocks
+ * here become REAL EDS blocks: each binding row yields a block div (class =
+ * block name, content = key/value config rows) inside a new section placed
+ * per the row's placement; aem.js `decorateSections`/`decorateBlock` and
+ * `loadSection`/`loadBlock` then load the block's JS + CSS exactly like an
+ * authored block. Authored blocks that export `wiringPorts` are registered
+ * with `<name>-<n>` ids (document order) so they can be wired too.
+ *
+ * Everything is dependency-injected (document, decorate functions, module
+ * loader) and side-effect free on import, so it runs in Node tests.
+ */
+
+import {
+  pageBindings,
+  pagePathFor,
+  resolveMetaValues,
+  blockNameOf,
+  assignBlockIds,
+  fetchWiring,
+  RESERVED_BINDING_KEYS,
+} from './block-bus.js';
+
+/** Section-metadata style values of an authored (undecorated) or decorated section. */
+function metadataStyles(section) {
+  const meta = section.querySelector && section.querySelector('div.section-metadata');
+  if (!meta) return [];
+  const row = [...meta.children].find((r) => r.children[0]
+    && r.children[0].textContent.trim().toLowerCase() === 'style');
+  if (!row || !row.children[1]) return [];
+  return row.children[1].textContent.split(',')
+    .map((v) => v.trim().toLowerCase().replace(/[^0-9a-z]+/g, '-').replace(/^-+|-+$/g, ''))
+    .filter(Boolean);
+}
+
+/**
+ * Style names of a section in either shape: its class list (decorated, or
+ * after section-metadata applied) plus its section-metadata `style` values
+ * (authored / not yet loaded).
+ * @param {Element} section
+ * @returns {string[]}
+ */
+export function sectionStyleList(section) {
+  if (!section) return [];
+  const classes = section.classList ? [...section.classList] : [];
+  return [...new Set([...classes, ...metadataStyles(section)])];
+}
+
+/** Placement value of a binding row (`placement` wins over the template's `insertAfter`). */
+export function placementOf(row) {
+  const raw = row && (row.placement != null && String(row.placement).trim() !== ''
+    ? row.placement : row.insertAfter);
+  return raw == null ? '' : String(raw).trim();
+}
+
+/**
+ * Resolve a placement against `<main>`.
+ *   - integer k (`insertAfter`): after authored child k (authored = main's
+ *     children captured before anything was moved/inserted); a child no
+ *     longer in main (e.g. the site notice moved above the header) → start
+ *   - `start`: before the first child of main
+ *   - `before:<style>` / `after:<style>`: before/after the first section of
+ *     main whose classes or section-metadata style include `<style>`
+ *   - `end`, empty, unknown, out of range, or an anchor that is not found → end
+ * @returns {{ref: ?Element, side: 'before'|'after'|'end', key: string}}
+ */
+export function resolvePlacement(main, placement, authored = []) {
+  const s = String(placement == null ? '' : placement).trim();
+  const lower = s.toLowerCase();
+  const end = { ref: null, side: 'end', key: 'end' };
+  const start = () => (main.firstElementChild
+    ? { ref: main.firstElementChild, side: 'before', key: 'start' }
+    : end);
+  if (!s || lower === 'end') return end;
+  if (lower === 'start') return start();
+  const anchor = lower.match(/^(before|after):\s*(.+)$/);
+  if (anchor) {
+    const style = anchor[2].trim().replace(/[^0-9a-z]+/g, '-').replace(/^-+|-+$/g, '');
+    // anchors resolve against authored sections, never against wiring-created ones
+    const section = [...main.children].find((c) => !c.hasAttribute('data-wiring-section')
+      && sectionStyleList(c).includes(style));
+    if (!section) return end;
+    return { ref: section, side: anchor[1], key: `${anchor[1]}:${style}` };
+  }
+  const k = Number(s);
+  if (Number.isInteger(k) && k >= 0 && k < authored.length) {
+    const el = authored[k];
+    if (el.parentElement !== main) return start();
+    return { ref: el, side: 'after', key: `after#${k}` };
+  }
+  return end;
+}
+
+/** Config row label for a binding column (`pageSize` → `page-size`, `Page Size` kept). */
+function configLabel(key) {
+  return /\s/.test(key) ? key : key.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+}
+
+/**
+ * Build the block element for a binding row: `<div class="<name> <classes>"
+ * data-wiring-block-id>` with one `<div><div>key</div><div>value</div></div>`
+ * row per non-reserved column, so blocks read it with `readBlockConfig`
+ * exactly like an authored key/value block. Object values are JSON.
+ */
+export function buildWiringBlock(doc, row) {
+  const name = blockNameOf(row.blockId);
+  const block = doc.createElement('div');
+  const classes = String(row.classes || '').split(/[\s,]+/).map((c) => c.trim()).filter(Boolean);
+  block.className = [name, ...classes].join(' ');
+  block.setAttribute('data-wiring-block-id', row.blockId);
+  Object.keys(row).filter((k) => !RESERVED_BINDING_KEYS.includes(k)).forEach((k) => {
+    const v = row[k];
+    if (v == null || v === '') return;
+    const r = doc.createElement('div');
+    const label = doc.createElement('div');
+    label.textContent = configLabel(k);
+    const value = doc.createElement('div');
+    value.textContent = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    r.append(label, value);
+    block.append(r);
+  });
+  return block;
+}
+
+/** An authored-shape section (`<div>` + optional section-metadata block) for wiring blocks. */
+function buildSection(doc, sectionStyle) {
+  const section = doc.createElement('div');
+  section.setAttribute('data-wiring-section', '');
+  if (sectionStyle) {
+    const meta = doc.createElement('div');
+    meta.className = 'section-metadata';
+    const r = doc.createElement('div');
+    const k = doc.createElement('div');
+    k.textContent = 'style';
+    const v = doc.createElement('div');
+    v.textContent = sectionStyle;
+    r.append(k, v);
+    meta.append(r);
+    section.append(meta);
+  }
+  return section;
+}
+
+/**
+ * The page's applicable binding rows with `{meta:}` values resolved.
+ * @param {object} wiring wiring document
+ * @param {{path:string, template?:string}} ctx page context
+ * @param {(name:string)=>string} getMeta metadata reader
+ */
+export function planWiringBlocks(wiring, ctx, getMeta) {
+  return pageBindings(wiring, ctx)
+    .filter((row) => blockNameOf(row.blockId))
+    .map((row) => resolveMetaValues(row, getMeta));
+}
+
+/**
+ * Insert one section per (placement, section style) group of binding rows
+ * into `<main>`, in sheet order, and return the new section elements.
+ * Sections are authored-shape (undecorated); the caller decorates them.
+ * One bad row never stops the others.
+ */
+export function placeWiringSections(main, rows, { document: doc, authored = [] } = {}) {
+  const groups = new Map(); // placement key + style -> section
+  const lastAt = new Map(); // anchor key -> last section placed there
+  const created = [];
+  rows.forEach((row) => {
+    try {
+      const where = resolvePlacement(main, placementOf(row), authored);
+      const style = String(row.section || '').trim();
+      const groupKey = `${where.key}|${style}`;
+      let section = groups.get(groupKey);
+      if (!section) {
+        section = buildSection(doc, style);
+        const prev = lastAt.get(where.key);
+        if (prev) prev.after(section);
+        else if (where.side === 'before') where.ref.before(section);
+        else if (where.side === 'after') where.ref.after(section);
+        else main.append(section);
+        lastAt.set(where.key, section);
+        groups.set(groupKey, section);
+        created.push(section);
+      }
+      const meta = section.querySelector(':scope > div.section-metadata');
+      const block = buildWiringBlock(doc, row);
+      if (meta) meta.before(block);
+      else section.append(block);
+    } catch (e) {
+      // a malformed row must not halt boot
+    }
+  });
+  return created;
+}
+
+/**
+ * Instantiate the page's wiring blocks as real EDS blocks.
+ * @param {Element} main the page's <main>
+ * @param {object|null} wiring wiring document
+ * @param {object} deps `document`, `location`, `getMetadata`, `authored`
+ *   (main's children captured before decoration), `decorateSections(el)`,
+ *   `decorateBlocks(section)` (aem.js; decorates the wiring blocks and the
+ *   section-metadata block of the new section)
+ * @returns {{sections: Element[], blocks: Element[]}}
+ */
+export function instantiateWiringBlocks(main, wiring, deps = {}) {
+  const none = { sections: [], blocks: [] };
+  if (!main || !wiring) return none;
+  const doc = deps.document || main.ownerDocument;
+  const location = deps.location || (typeof window !== 'undefined' ? window.location : { pathname: '/' });
+  const getMeta = deps.getMetadata || (() => '');
+  const ctx = { path: pagePathFor(location.pathname, location.hostname), template: getMeta('template') };
+  const rows = planWiringBlocks(wiring, ctx, getMeta);
+  if (!rows.length) return none;
+  const authored = deps.authored || [];
+  const sections = placeWiringSections(main, rows, { document: doc, authored });
+  const blocks = [];
+  sections.forEach((section) => {
+    try {
+      if (deps.decorateSections) {
+        // decorateSections works on `:scope > div`: decorate the new section alone
+        const holder = doc.createElement('div');
+        const marker = doc.createElement('div');
+        section.before(marker);
+        holder.append(section);
+        deps.decorateSections(holder);
+        marker.replaceWith(section);
+      }
+      if (deps.decorateBlocks) deps.decorateBlocks(section);
+      blocks.push(...section.querySelectorAll('[data-wiring-block-id]'));
+    } catch (e) {
+      // one failing section never halts boot
+    }
+  });
+  return { sections, blocks };
+}
+
+/* ------------------------------------------------------------------ *
+ * Block ids for authored blocks                                       *
+ * ------------------------------------------------------------------ */
+
+/** Every EDS block on the page (header, main, footer, fragments) in document order. */
+function pageBlocks(doc) {
+  return [...doc.querySelectorAll('.block[data-block-name]')]
+    .filter((b) => !['section-metadata', 'metadata', 'fragment'].includes(b.dataset.blockName));
+}
+
+/**
+ * Give every authored block without an id a stable candidate id
+ * (`data-wiring-id`, `<name>-<n>` in document order, skipping ids that
+ * wiring blocks own). Ids, once assigned, never change.
+ * @returns {Element[]} the blocks considered
+ */
+export function assignWiringIds(doc) {
+  const all = pageBlocks(doc);
+  const taken = all.map((b) => b.dataset.wiringBlockId || b.dataset.wiringId).filter(Boolean);
+  const pending = all.filter((b) => !b.dataset.wiringBlockId && !b.dataset.wiringId);
+  const ids = assignBlockIds(pending.map((b) => b.dataset.blockName), taken);
+  pending.forEach((b, i) => { b.dataset.wiringId = ids[i]; });
+  return all;
+}
+
+/** The wiring id of a block (binding id, or the authored `<name>-<n>` id). */
+export function wiringIdOf(block, doc = block.ownerDocument) {
+  if (block.dataset.wiringBlockId) return block.dataset.wiringBlockId;
+  if (!block.dataset.wiringId) assignWiringIds(doc);
+  return block.dataset.wiringId || null;
+}
+
+/**
+ * Register a block with the bus: stamps `data-wiring-block-id` (shown in
+ * the overlay) and calls `bus.register`. Blocks call this from `decorate`.
+ * @returns {string} the block id
+ */
+export function registerWiringBlock(
+  block,
+  name,
+  ports,
+  bus = globalThis.window?.hlx?.blockBus,
+) {
+  const id = wiringIdOf(block);
+  block.setAttribute('data-wiring-block-id', id);
+  if (bus) bus.register(id, name || block.dataset.blockName, ports || {});
+  return id;
+}
+
+/**
+ * Register every block on the page whose module exports `wiringPorts`
+ * (and that did not register itself). Modules are the ones aem.js already
+ * imported, so this costs no extra request.
+ * @param {Document} doc
+ * @param {{bus?:object, loadModule?:(name:string)=>Promise<object>}} deps
+ * @returns {Promise<string[]>} ids registered by this sweep
+ */
+export async function registerAuthoredBlocks(doc, deps = {}) {
+  const bus = deps.bus || globalThis.window?.hlx?.blockBus;
+  const base = globalThis.window?.hlx?.codeBasePath || '';
+  const loadModule = deps.loadModule || ((name) => import(`${base}/blocks/${name}/${name}.js`));
+  const blocks = assignWiringIds(doc);
+  const registered = [];
+  const modules = new Map();
+  await Promise.all(blocks.map(async (block) => {
+    const name = block.dataset.blockName;
+    if (bus && bus.blocks && bus.blocks[wiringIdOf(block, doc)]) return;
+    try {
+      if (!modules.has(name)) modules.set(name, loadModule(name));
+      const mod = await modules.get(name);
+      if (mod && mod.wiringPorts) {
+        registered.push(registerWiringBlock(block, name, mod.wiringPorts, bus));
+      }
+    } catch (e) {
+      // a block whose module failed to load is simply not wired
+    }
+  }));
+  return registered;
+}
+
+/* ------------------------------------------------------------------ *
+ * Wiring fetch (once per page) + Sidekick toggle                      *
+ * ------------------------------------------------------------------ */
+
+let wiringPromise = null;
+
+/**
+ * Fetch the wiring document once per page (repo copy first on localhost)
+ * and reuse the same promise for instantiation and bus start.
+ */
+export function loadWiring(deps = {}) {
+  if (!wiringPromise || deps.fresh) wiringPromise = fetchWiring(deps);
+  return wiringPromise;
+}
+
+/**
+ * Sidekick "Wire Blocks" button → lazy-load and toggle the wiring overlay.
+ * Sidekick dispatches `custom:<event>` on its own `<aem-sidekick>` element as
+ * a non-bubbling event, after this module ran: a capture listener on the
+ * document receives every toggle regardless of when the element appears.
+ */
+export function listenForWiringToggle(
+  doc = document,
+  loadOverlay = () => import('../tools/sidekick/wiring/wiring-overlay.js'),
+) {
+  doc.addEventListener('custom:wiring-toggle', () => {
+    loadOverlay()
+      .then((overlay) => overlay.init())
+      // eslint-disable-next-line no-console
+      .catch((err) => console.error('Wire Blocks overlay failed to load', err));
+  }, true);
+}

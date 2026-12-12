@@ -7,4 +7,4 @@ package-lock.json
 test/*
 sync-block-collection.sh
 catalog/
-tools/
+tools/importer/

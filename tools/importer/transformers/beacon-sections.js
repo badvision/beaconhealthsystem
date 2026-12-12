@@ -51,6 +51,8 @@ const VC_BG_STYLES = {
   '#c21d4a': 'berry',
   '#e75301': 'orange',
   '#cf333a': 'red',
+  // landing-page story panels ('Your Cancer Care Team', TAVR rows): pale blue-grey tint
+  '#d6e4e7': 'blue-grey',
 };
 
 function vcBackground(document, el) {

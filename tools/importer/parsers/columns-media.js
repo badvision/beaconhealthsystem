@@ -209,6 +209,21 @@ function yextAbout(element, document) {
   return row;
 }
 
+/**
+ * A media-only column holding one WPBakery single image shown at its own small size (img width
+ * attribute 40-300px, e.g. the 300px Joint Commission Gold Seal, 225px story headshots): the
+ * source does not stretch it to the column, so the block gets the small-image option.
+ */
+function smallImage(cols) {
+  return cols.some((c) => {
+    if (c.querySelector('h1, h2, h3, h4, h5, h6, p:not(:empty), iframe, video')) return false;
+    const imgs = [...c.querySelectorAll('img[src]')];
+    if (imgs.length !== 1) return false;
+    const w = Number(imgs[0].getAttribute('width') || 0);
+    return w >= 40 && w <= 300;
+  });
+}
+
 export default function parse(element, { document }) {
   // services-page header (div.services-page-patient-header: .left-column h1 + excerpt |
   // .right-column linked ad image) -> intro: text | media
@@ -262,10 +277,11 @@ export default function parse(element, { document }) {
   }
 
   let name = 'columns-media';
-  if (element.querySelector('.hero-box-outline')) name = 'columns-media (sidebar-light)';
-  else if (element.matches('.section-beacon-relief') || element.closest('.section-beacon-relief')) name = 'columns-media (light)';
+  const small = cols.length > 1 && smallImage(cols) ? ['small-image'] : [];
+  if (element.querySelector('.hero-box-outline')) name = `columns-media (${['sidebar-light', ...small].join(', ')})`;
+  else if (element.matches('.section-beacon-relief') || element.closest('.section-beacon-relief')) name = `columns-media (${['light', ...small].join(', ')})`;
   else {
-    const options = [];
+    const options = [...small];
     if (/^rgba?\(\s*141\s*,\s*198\s*,\s*64\b/.test(rowBackground(document, element))) options.push('yellow');
     // news story with a bordered crisis-resources aside (vc_col-sm-9 | sm-3.mental-health-links)
     // emergency 'On My Way' orange call-out window (vc_col-sm-8 text | sm-4 div.beacon-window)
@@ -274,6 +290,8 @@ export default function parse(element, { document }) {
     else if (cols.length === 2 && cols[1].querySelector('.beacon-window')) sidebar = 'sidebar-red';
     else sidebar = sidebarOption(cols);
     if (sidebar) options.push(sidebar);
+    // option order: layout/colour options first, small-image last
+    options.push(...options.splice(0, small.length));
     if (options.length) name = `columns-media (${options.join(', ')})`;
   }
 

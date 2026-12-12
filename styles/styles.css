@@ -423,6 +423,36 @@ main > .section.relief {
   background-color: var(--beacon-relief);
 }
 
+/* blue-grey: landing-page story panel (source WPBakery row #d6e4e7, margin-top 2%, padding 3% 5%,
+   full-bleed; 'Your Cancer Care Team', 'TAVR – Lifesaving Treatment') */
+main > .section.blue-grey {
+  margin: 2% 0 0;
+  padding: 3% 5%;
+  background-color: #d6e4e7;
+}
+
+main > .section.blue-grey > div {
+  max-width: none;
+  padding: 0;
+}
+
+main > .section.blue-grey .columns-media-img-col img {
+  border-radius: 0;
+}
+
+/* its call-to-action buttons sit side by side: square, 18px, 10px 25px, drop shadow */
+main > .section.blue-grey .columns-media-text-col p.button-wrapper {
+  display: inline-block;
+  margin: 4px 12px 0 0;
+}
+
+main > .section.blue-grey .columns-media-text-col a.button:any-link {
+  padding: 10px 25px;
+  border-radius: 0;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 50%);
+  font-size: 18px;
+}
+
 /* consecutive coloured bands sit flush, like the source WPBakery rows */
 main > .section.blue + .section,
 main > .section.purple + .section,

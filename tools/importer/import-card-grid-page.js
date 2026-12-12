@@ -239,11 +239,13 @@ const PAGE_TEMPLATE = {
           "#wpb-content-root > div:nth-child(1)"
         ],
         "https://www.beaconhealthsystem.org/complete-cancer-care/": [
-          "#wpb-content-root > div:nth-child(2) > div > div > div > div > div:nth-child(2)"
+          "#wpb-content-root > div:nth-child(2) > div > div > div > div > div:nth-child(2)",
+          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-orange"
         ],
         "https://www.beaconhealthsystem.org/complete-heart-care/": [
           "#wpb-content-root > div:nth-child(1)",
           "#wpb-content-root > div:nth-child(2) > div > div > div > div > div.vc_row.wpb_row.section.vc_row-fluid.vc_inner",
+          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-blue",
           "#wpb-content-root > div:nth-child(6)",
           "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-berry"
         ],
@@ -252,7 +254,8 @@ const PAGE_TEMPLATE = {
           "#inspire-row-background"
         ],
         "https://www.beaconhealthsystem.org/heart-vascular-stroke-care/": [
-          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-blue"
+          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-blue",
+          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-purple"
         ],
         "https://www.beaconhealthsystem.org/ian/": [
           "#wpb-content-root > div:nth-of-type(1)",
@@ -578,7 +581,6 @@ const PAGE_TEMPLATE = {
           "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
         ],
         "https://www.beaconhealthsystem.org/complete-heart-care/": [
-          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-blue",
           "#wpb-content-root > div:nth-child(5) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element",
           "#wpb-content-root > div:nth-child(8) > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element",
           "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
@@ -591,7 +593,6 @@ const PAGE_TEMPLATE = {
         ],
         "https://www.beaconhealthsystem.org/heart-vascular-stroke-care/": [
           "#wpb-content-root > div:nth-child(3)",
-          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-purple",
           "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-orange > div > div > div > div > div > div > div > div > div > div.wpb_raw_code.wpb_raw_html.wpb_content_element",
           "body > div.wrapper > div > div > div > div.be-ix-link-block > div > div.be-related-link-container"
         ],
@@ -763,9 +764,6 @@ const PAGE_TEMPLATE = {
       "pageInstances": {
         "https://www.beaconhealthsystem.org/beacon-urology-care/": [
           "#yext-location-cards > div.scroller.slick-initialized.slick-slider"
-        ],
-        "https://www.beaconhealthsystem.org/complete-cancer-care/": [
-          "#wpb-content-root > div.vc_row.wpb_row.section.vc_row-fluid.section-beacon-orange"
         ],
         "https://www.beaconhealthsystem.org/heart-vascular-stroke-care/": [
           "#yext-location-cards > div.scroller.slick-initialized.slick-slider"

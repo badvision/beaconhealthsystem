@@ -563,3 +563,11 @@ body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirr
   font-size: var(--body-font-size-s);
   line-height: 22px;
 }
+
+/* small-image: a lone small image (logo, badge, headshot; source WPBakery single image at its own
+   width, e.g. the 300px Joint Commission Gold Seal) keeps its size instead of filling the column */
+.columns-media.small-image .columns-media-img-col img {
+  width: auto;
+  max-width: min(100%, 300px);
+  border-radius: 0;
+}

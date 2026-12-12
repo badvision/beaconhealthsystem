@@ -22,6 +22,12 @@ import {
   placementOf,
   wiringHandle,
   resetWiringHandles,
+  dedupeBindingRows,
+  bindingRole,
+  authoredRoles,
+  describeAuthoredBlock,
+  authoredBlocksIn,
+  dedupeDisabled,
 } from '../scripts/wiring.js';
 import { createBlockBus } from '../scripts/block-bus.js';
 
@@ -490,4 +496,157 @@ test('wiringHandle: blocks created from a binding row register immediately; urlS
   bus.start({ wiring: { wires: { data: [] }, bindings: { data: [] } } });
   assert.deepEqual(seen.slice(-1), ['X']);
   resetWiringHandles();
+});
+
+/* ------------------------- dedupe (until Phase C) -------------------------- */
+
+const ids = (rows) => rows.map((r) => r.blockId);
+
+test('dedupe: an authored block of the same name absorbs one row of that name, in sheet order', () => {
+  const rows = [{ blockId: 'article-list-1' }, { blockId: 'article-list-2' }, { blockId: 'newsletter-signup-1' }];
+  const { rows: kept, skipped } = dedupeBindingRows(rows, [{ name: 'article-list' }]);
+  assert.deepEqual(ids(skipped.map((s) => s.row)), ['article-list-1']);
+  assert.deepEqual(ids(kept), ['article-list-2', 'newsletter-signup-1']);
+  assert.deepEqual(dedupeBindingRows(rows, []).rows, rows);
+});
+
+test('dedupe: legacy combined blocks cover their split filter + list rows', () => {
+  const search = dedupeBindingRows(
+    [{ blockId: 'search-box-1' }, { blockId: 'search-results-1' }],
+    [{ name: 'site-search' }],
+  );
+  assert.deepEqual(search.rows, []);
+  const events = dedupeBindingRows(
+    [{ blockId: 'event-filter-1' }, { blockId: 'event-list-1' }],
+    [{ name: 'event-list', shape: 'combined' }],
+  );
+  assert.deepEqual(events.rows, []);
+  const news = dedupeBindingRows(
+    [{ blockId: 'news-filter-1' }, { blockId: 'article-list-1' }],
+    [{ name: 'article-list', classes: ['article-list', 'featured-sidebar'] }],
+  );
+  assert.deepEqual(news.rows, []);
+  // one combined block covers one pair only
+  const two = dedupeBindingRows(
+    [{ blockId: 'search-box-1' }, { blockId: 'search-results-1' }, { blockId: 'search-box-2' }],
+    [{ name: 'site-search' }],
+  );
+  assert.deepEqual(ids(two.rows), ['search-box-2']);
+});
+
+test('dedupe: event-list shapes — list-only covers the list, not the filter; related cards are their own role', () => {
+  const pair = [{ blockId: 'event-filter-1' }, { blockId: 'event-list-1' }];
+  assert.deepEqual(ids(dedupeBindingRows(pair, [{ name: 'event-list', shape: 'list' }]).rows), ['event-filter-1']);
+  const cardsRow = { blockId: 'event-list-1', classes: 'related-cards' };
+  const authoredCards = { name: 'event-list', classes: ['event-list', 'related-cards'] };
+  assert.deepEqual(dedupeBindingRows([cardsRow], [authoredCards]).rows, []);
+  assert.deepEqual(ids(dedupeBindingRows(pair, [authoredCards]).rows), ['event-filter-1', 'event-list-1']);
+  assert.deepEqual(dedupeBindingRows([cardsRow], [{ name: 'event-list', shape: 'combined' }]).rows, [cardsRow]);
+  assert.equal(bindingRole({ blockId: 'event-list-2', classes: 'compact, related-cards' }), 'event-list:cards');
+  assert.deepEqual(authoredRoles({ name: 'fragment' }), []);
+});
+
+test('dedupe: news strips (pagination off / tabs) are their own role and never cover the news filter', () => {
+  const strip = { name: 'article-list', shape: 'strip' };
+  const paged = { name: 'article-list', classes: ['article-list', 'featured-sidebar'] };
+  const rows = [
+    { blockId: 'news-filter-1' },
+    { blockId: 'article-list-1', classes: 'featured-sidebar' },
+    { blockId: 'article-list-2', pagination: 'off' },
+  ];
+  // /news before re-import: featured list + strip authored → everything covered
+  assert.deepEqual(dedupeBindingRows(rows, [paged, strip]).rows, []);
+  // only the strip authored → filter + paged list are created, the strip row is skipped
+  assert.deepEqual(ids(dedupeBindingRows(rows, [strip]).rows), ['news-filter-1', 'article-list-1']);
+  // news post: the authored "Recent news" strip covers the template strip row
+  assert.deepEqual(dedupeBindingRows([{ blockId: 'article-list-1', pagination: 'Off' }], [strip]).rows, []);
+  assert.equal(bindingRole({ blockId: 'article-list-1', classes: 'tabs' }), 'article-list:strip');
+  assert.deepEqual(authoredRoles({ name: 'article-list', classes: 'article-list tabs' }), ['article-list:strip']);
+});
+
+test('describeAuthoredBlock: decorated name/shape, or undecorated class + Toolbar row', () => {
+  const doc = fakeDocument();
+  const decorated = doc.createElement('div');
+  decorated.className = 'event-list block';
+  decorated.dataset.blockName = 'event-list';
+  decorated.dataset.shape = 'list';
+  assert.equal(describeAuthoredBlock(decorated).shape, 'list');
+  const raw = doc.createElement('div');
+  raw.className = 'event-list';
+  const row = doc.createElement('div');
+  const k = doc.createElement('div'); k.textContent = 'Toolbar';
+  const v = doc.createElement('div'); v.textContent = 'Off';
+  row.append(k, v);
+  raw.append(row);
+  assert.deepEqual([describeAuthoredBlock(raw).name, describeAuthoredBlock(raw).shape], ['event-list', 'list']);
+  const plain = doc.createElement('div');
+  plain.className = 'event-list';
+  assert.equal(describeAuthoredBlock(plain).shape, 'combined');
+  const news = doc.createElement('div');
+  news.className = 'article-list';
+  const prow = doc.createElement('div');
+  const pk = doc.createElement('div'); pk.textContent = 'Pagination';
+  const pv = doc.createElement('div'); pv.textContent = 'off';
+  prow.append(pk, pv);
+  news.append(prow);
+  assert.equal(describeAuthoredBlock(news).shape, 'strip');
+});
+
+test('instantiation skips rows covered by authored blocks, stamps data-wiring-covers, keeps the rest', () => {
+  const rows = [
+    { blockId: 'event-filter-1', placement: 'end', section: 'calendar' },
+    { blockId: 'event-list-1', placement: 'end', section: 'calendar' },
+    { blockId: 'newsletter-signup-1' },
+  ];
+  const { main, result } = run([{ label: 'a', blocks: ['event-list'] }, 'b'], rows);
+  assert.deepEqual(ids(result.skipped.map((s) => s.row)), ['event-filter-1', 'event-list-1']);
+  assert.deepEqual(order(main), ['a', 'b', '[newsletter-signup-1]']);
+  const legacy = main.children[0].children[0];
+  assert.equal(legacy.getAttribute('data-wiring-covers'), 'event-filter-1,event-list-1');
+  // the legacy block's id is not taken by the skipped rows: it becomes event-list-1
+  legacy.dataset.blockName = 'event-list';
+  legacy.classList.add('block');
+  assert.equal(wiringIdOf(legacy, legacy.ownerDocument), 'event-list-1');
+});
+
+test('instantiation: every row skipped → nothing inserted; dedupe off (deps or ?wiring-dedupe=off) keeps all', () => {
+  const rows = [{ blockId: 'search-box-1' }, { blockId: 'search-results-1' }];
+  const covered = run([{ label: 'a', blocks: ['site-search'] }], rows);
+  assert.deepEqual(order(covered.main), ['a']);
+  assert.equal(covered.result.sections.length, 0);
+  const off = run([{ label: 'a', blocks: ['site-search'] }], rows, { deps: { dedupe: false } });
+  assert.deepEqual(order(off.main), ['a', '[search-box-1,search-results-1]']);
+  const p = page([{ label: 'a', blocks: ['site-search'] }]);
+  instantiateWiringBlocks(p.main, wiringOf(rows), {
+    document: p.doc,
+    location: { pathname: '/p', hostname: 'localhost', search: '?wiring-dedupe=off' },
+    authored: p.authored,
+  });
+  assert.deepEqual(order(p.main), ['a', '[search-box-1,search-results-1]']);
+  assert.equal(dedupeDisabled({ search: '?wiring-dedupe=on' }), false);
+});
+
+test('authoredBlocksIn: decorated sections use data-block-name (fragments included), wiring sections ignored', () => {
+  const doc = fakeDocument();
+  const main = doc.createElement('main');
+  const s1 = doc.createElement('div');
+  s1.className = 'section';
+  const wrapper = doc.createElement('div');
+  wrapper.className = 'default-content-wrapper';
+  const frag = doc.createElement('div');
+  frag.className = 'fragment block';
+  frag.dataset.blockName = 'fragment';
+  const inner = doc.createElement('div');
+  inner.className = 'newsletter-signup block';
+  inner.dataset.blockName = 'newsletter-signup';
+  frag.append(inner);
+  s1.append(wrapper, frag);
+  const wired = doc.createElement('div');
+  wired.setAttribute('data-wiring-section', '');
+  const wb = doc.createElement('div');
+  wb.className = 'article-list block';
+  wb.dataset.blockName = 'article-list';
+  wired.append(wb);
+  main.append(s1, wired);
+  assert.deepEqual(authoredBlocksIn(main).map((d) => d.name), ['newsletter-signup']);
 });

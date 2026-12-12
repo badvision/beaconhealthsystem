@@ -269,6 +269,8 @@ export default async function decorate(block) {
   const pageSize = parseInt(config['page-size'] || config.limit, 10)
     || OPTION_PAGE_SIZE[optionSize] || DEFAULTS['page-size'];
   const paginate = !/^(no|off|false)$/i.test(config.pagination || '') && !has('tabs');
+  // read by the wiring dedupe rule (scripts/wiring.js): a paged list covers news-filter too
+  block.dataset.shape = paginate ? 'list' : 'strip';
   const cardOpts = {
     showExcerpt: has('date-badge-excerpt') || has('featured-sidebar') || /^(yes|on|true)$/i.test(config.excerpt || ''),
     showAuthor: has('featured-sidebar') || /^(yes|on|true)$/i.test(config['show-author'] || ''),

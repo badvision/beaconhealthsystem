@@ -84,6 +84,39 @@ Placement is resolved against `<main>`:
 Rows with the same placement and the same `section` value share one new section, in sheet order.
 Otherwise each group gets its own section, and groups at the same anchor follow sheet order.
 
+### Dedupe with legacy blocks (until Phase C)
+
+The wiring sheet can go to DA before the pages are re-imported without their dynamic block
+tables. So that a page is never shown twice, `instantiateWiringBlocks` skips a binding row
+when the page already has an **authored** block that fills the same role
+(`dedupeBindingRows` in `scripts/wiring.js`):
+
+| Authored block on the page | Covers binding rows of |
+| --- | --- |
+| any block `X` | `X` |
+| `site-search` (combined box + results) | `search-box`, `search-results` |
+| `event-list`, combined (toolbar inside: an authored table without `Toolbar: off`) | `event-list`, `event-filter` |
+| `event-list` with `Toolbar: off` | `event-list` |
+| `event-list related-cards` | `event-list` rows with `classes: related-cards` only |
+| `article-list`, paged (URL-param filters) | `article-list`, `news-filter` |
+| `article-list` strip (`Pagination: off`, or the `tabs` option) | `article-list` rows with `pagination: off` / `classes: tabs` only |
+
+Rules:
+
+- Counting: each authored block covers **one** row per role, rows take them in sheet order,
+  and rows beyond the authored count are created. Blocks inside fragments in `<main>` count;
+  header, footer and wiring sections do not. Positions are not compared: until Phase C a
+  page either still has its legacy blocks (all covered) or was re-imported without them
+  (none covered).
+- A skipped row creates nothing and takes no id, so the legacy block gets the plain
+  `<name>-<n>` id (e.g. `event-list-1`). Wires to it are harmless: the combined blocks
+  ignore `filterState` and keep their own URL handling, and article-list emits
+  `pageChange` only after a `filterState` arrived.
+- The covering block is stamped `data-wiring-covers="event-filter-1,event-list-1"` for
+  debugging. `?wiring-dedupe=off` turns the rule off on a page (then both render).
+- The bus still holds the skipped rows (`bus.binding(id)`), so the Studio lists them.
+- Remove the rule (or leave it, it is then a no-op) once Phase C re-imported every page.
+
 ### Block markup
 
 Each binding row produces an authored-shape block, so existing key/value blocks work unchanged:
@@ -372,6 +405,8 @@ the URL.
 - **Back-compat until Phase C.** Authored site-search, combined event-list (toolbar inside) and
   article-list (URL-param filters) keep working without wiring and are marked deprecated in their
   READMEs. Without the Phase C wires, a ZIP change reaches the other blocks on the next page load.
+  Binding rows for the split blocks are skipped on pages that still carry these legacy
+  blocks ([dedupe](#dedupe-with-legacy-blocks-until-phase-c)).
 
 ### What Phase C must emit
 

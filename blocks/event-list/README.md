@@ -37,6 +37,10 @@ Shapes:
   ?city ?past=1` (now matched by the shared `scripts/events.js`). Kept so authored pages render
   until Phase C re-imports them as `event-filter` + `event-list` bindings; remove it then.
 - **related-cards**: unchanged (a few upcoming events, no ports used).
+- **Dedupe**: while an authored combined list is on the page, `event-filter` and `event-list`
+  binding rows are skipped (a `Toolbar: off` list covers `event-list` only, related-cards only
+  `related-cards` rows). The block stamps `data-shape` (`combined`/`list`/`cards`) for this;
+  see docs/wiring.md.
 
 ## Universal Editor fields
 

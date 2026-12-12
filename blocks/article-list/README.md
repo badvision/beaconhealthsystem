@@ -35,6 +35,9 @@ Registers as `article-list-<n>` (scripts/wiring.js `wiringHandle`; authored bloc
   that port is wired, else keeps its own `?page=` links.
 - Binding rows have no content rows: `heading` (+ `headingLevel`, default 3) adds the intro
   heading and `moreLink` + `moreLabel` the footer link (e.g. "View Archive").
+- **Dedupe**: an authored paged list covers one `news-filter` and one `article-list` binding
+  row; an authored strip (`Pagination: off` / tabs) covers one strip row (`pagination: off`).
+  The block stamps `data-shape` (`list`/`strip`); see docs/wiring.md.
 
 ## Universal Editor fields
 

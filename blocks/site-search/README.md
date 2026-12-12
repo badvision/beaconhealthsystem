@@ -20,6 +20,8 @@ only so authored pages render until Phase C replaces it. The only authored insta
 `/elkhart-general-emergency-department`, submits to the external results page; Phase C emits a
 `search-box` with `resultsPage: https://search.beaconhealthsystem.org/` there. Retire the block
 after Phase C.
+While it is on a page it covers one `search-box` and one `search-results` binding row (wiring
+dedupe, docs/wiring.md), so a published wiring sheet never doubles the search.
 
 ## Universal Editor fields
 

@@ -565,6 +565,9 @@ export default async function decorate(block) {
   const { config, subscribeLinks, intro } = readAuthoring(block);
   const cards = block.classList.contains('related-cards');
   const listOnly = !cards && (fromWiring || /^(off|no|false)$/i.test(config.toolbar || ''));
+  // read by the wiring dedupe rule (scripts/wiring.js): a combined list covers event-filter too
+  if (cards) block.dataset.shape = 'cards';
+  else block.dataset.shape = listOnly ? 'list' : 'combined';
   const subscribe = cards || listOnly ? null : buildSubscribe(subscribeLinks);
   if (cards && subscribeLinks.length) {
     const p = el('p', 'event-list-subscribe');

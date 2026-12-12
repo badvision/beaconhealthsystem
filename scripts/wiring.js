@@ -157,6 +157,147 @@ export function planWiringBlocks(wiring, ctx, getMeta) {
     .map((row) => resolveMetaValues(row, getMeta));
 }
 
+/* ------------------------------------------------------------------ *
+ * Dedupe (Beacon, until Phase C re-imports content): a binding row is  *
+ * skipped when an authored block on the page already fills its role   *
+ * ------------------------------------------------------------------ */
+
+/**
+ * Roles a legacy combined block fills besides its own name. The combined event-list
+ * (toolbar inside) is the events filter too, a paged article-list (URL-param filters) the
+ * news filter; related-cards / `Toolbar: off` lists and news strips are not.
+ */
+export const LEGACY_COVERS = {
+  'site-search': ['search-box', 'search-results'],
+  'event-list': ['event-filter'],
+  'article-list': ['news-filter'],
+};
+
+const NOT_BLOCKS = ['section-metadata', 'metadata', 'fragment'];
+const OFF = /^(off|no|false)$/i;
+
+const optionList = (classes) => (Array.isArray(classes) ? classes : String(classes || '').split(/[\s,]+/))
+  .map((c) => `${c}`.trim().toLowerCase()).filter(Boolean);
+
+/**
+ * Role of a binding row: its block name, except two shapes that are roles of their own so
+ * they never stand in for, or are covered by, a filterable listing:
+ *   - `event-list:cards`: event-list with the `related-cards` option (related events);
+ *   - `article-list:strip`: article-list with `pagination: off` or the `tabs` option
+ *     (e.g. "Recent news and inspiring stories").
+ */
+export function bindingRole(row) {
+  const name = blockNameOf(row && row.blockId);
+  const options = optionList(row && row.classes);
+  if (name === 'event-list' && options.includes('related-cards')) return 'event-list:cards';
+  if (name === 'article-list' && (options.includes('tabs') || OFF.test(`${row.pagination || ''}`.trim()))) {
+    return 'article-list:strip';
+  }
+  return name;
+}
+
+/**
+ * Roles an authored block fills.
+ * @param {{name: string, classes?: string[]|string, shape?: string}} desc
+ *   `shape`: event-list `combined` (toolbar inside, the default for an authored table),
+ *   `list` (`Toolbar: off`) or `cards` (related-cards option); article-list `list`
+ *   (default, paged) or `strip` (`Pagination: off` / tabs)
+ * @returns {string[]}
+ */
+export function authoredRoles(desc) {
+  const name = desc && desc.name;
+  if (!name || NOT_BLOCKS.includes(name)) return [];
+  const options = optionList(desc.classes);
+  if (name === 'event-list') {
+    const shape = options.includes('related-cards') ? 'cards' : (desc.shape || 'combined');
+    if (shape === 'cards') return ['event-list:cards'];
+    return shape === 'list' ? ['event-list'] : ['event-list', ...LEGACY_COVERS['event-list']];
+  }
+  if (name === 'article-list') {
+    const strip = desc.shape === 'strip' || options.includes('tabs');
+    return strip ? ['article-list:strip'] : ['article-list', ...LEGACY_COVERS['article-list']];
+  }
+  return [name, ...(LEGACY_COVERS[name] || [])];
+}
+
+/**
+ * The dedupe rule (pure). Each authored block offers one slot per role it fills
+ * ({@link authoredRoles}); binding rows take slots in sheet order and a row whose role has
+ * a free slot is skipped. So an authored `site-search` absorbs one `search-box` and one
+ * `search-results` row, a combined `event-list` one `event-filter` and one `event-list`
+ * row, an `article-list` one `news-filter` and one `article-list` row, and any other
+ * authored block one row of its own name (shapes as in {@link bindingRole}). Rows beyond
+ * the authored count are kept. Positions are not compared: until Phase C a page either
+ * still has its legacy blocks (all covered) or was re-imported without them (none).
+ * @param {object[]} rows the page's binding rows (sheet order)
+ * @param {object[]} authored descriptors `{ name, classes, shape, el? }` in document order
+ * @returns {{rows: object[], skipped: {row: object, by: object}[]}}
+ */
+export function dedupeBindingRows(rows, authored = []) {
+  const slots = new Map(); // role -> authored descriptors still free for it
+  authored.forEach((desc) => authoredRoles(desc).forEach((role) => {
+    if (!slots.has(role)) slots.set(role, []);
+    slots.get(role).push(desc);
+  }));
+  const kept = [];
+  const skipped = [];
+  rows.forEach((row) => {
+    const free = slots.get(bindingRole(row));
+    if (free && free.length) skipped.push({ row, by: free.shift() });
+    else kept.push(row);
+  });
+  return { rows: kept, skipped };
+}
+
+/** `?wiring-dedupe=off` shows every binding block even next to its legacy block (checks). */
+export function dedupeDisabled(location) {
+  const search = (location && location.search) || '';
+  return /^(off|no|false|0)$/i.test(new URLSearchParams(search).get('wiring-dedupe') || '');
+}
+
+/** First-cell → second-cell text of an undecorated key/value row (lower-cased key). */
+function rowValue(block, key) {
+  const row = [...block.children].find((r) => r.children && r.children.length >= 2
+    && r.children[0].textContent.trim().toLowerCase() === key);
+  return row ? row.children[1].textContent.trim() : '';
+}
+
+/**
+ * Descriptor of an authored block for {@link dedupeBindingRows}. Decorated blocks expose
+ * `data-block-name` (event-list and article-list also stamp `data-shape` before they
+ * render); undecorated ones are read from their class and the `Toolbar` / `Pagination` row.
+ */
+export function describeAuthoredBlock(el) {
+  const name = (el.dataset && el.dataset.blockName) || (el.classList && [...el.classList][0]) || '';
+  const classes = el.classList ? [...el.classList] : [];
+  let shape = el.dataset && el.dataset.shape;
+  if (name === 'event-list' && !shape) {
+    shape = OFF.test(rowValue(el, 'toolbar')) ? 'list' : 'combined';
+  }
+  if (name === 'article-list' && !shape) {
+    shape = OFF.test(rowValue(el, 'pagination')) ? 'strip' : 'list';
+  }
+  return {
+    name, classes, shape, el,
+  };
+}
+
+/**
+ * Authored blocks of `<main>` (sections not created by wiring, blocks inside fragments
+ * included) in document order, decorated or not.
+ */
+export function authoredBlocksIn(main) {
+  const found = [];
+  [...main.children].filter((s) => !s.hasAttribute('data-wiring-section')).forEach((section) => {
+    const isDecorated = section.classList.contains('section') || section.hasAttribute('data-section-status');
+    const blocks = isDecorated ? [...section.querySelectorAll('[data-block-name]')]
+      : [...section.children].filter((c) => c.tagName === 'DIV' && c.className);
+    blocks.filter((b) => !b.hasAttribute('data-wiring-block-id'))
+      .forEach((b) => found.push(describeAuthoredBlock(b)));
+  });
+  return found.filter((d) => d.name && !NOT_BLOCKS.includes(d.name));
+}
+
 /**
  * Insert one section per (placement, section style) group of binding rows
  * into `<main>`, in sheet order, and return the new section elements.
@@ -212,8 +353,17 @@ export function instantiateWiringBlocks(main, wiring, deps = {}) {
   const location = deps.location || (typeof window !== 'undefined' ? window.location : { pathname: '/' });
   const getMeta = deps.getMetadata || (() => '');
   const ctx = { path: pagePathFor(location.pathname, location.hostname), template: getMeta('template') };
-  const rows = planWiringBlocks(wiring, ctx, getMeta);
-  if (!rows.length) return none;
+  let rows = planWiringBlocks(wiring, ctx, getMeta);
+  let skipped = [];
+  if (rows.length && deps.dedupe !== false && !dedupeDisabled(location)) {
+    ({ rows, skipped } = dedupeBindingRows(rows, authoredBlocksIn(main)));
+    skipped.forEach(({ row, by }) => {
+      if (!by.el || !by.el.setAttribute) return;
+      const ids = (by.el.getAttribute('data-wiring-covers') || '').split(',').filter(Boolean);
+      by.el.setAttribute('data-wiring-covers', [...ids, row.blockId].join(','));
+    });
+  }
+  if (!rows.length) return { ...none, skipped };
   const authored = deps.authored || [];
   const sections = placeWiringSections(main, rows, { document: doc, authored });
   const blocks = [];
@@ -234,7 +384,7 @@ export function instantiateWiringBlocks(main, wiring, deps = {}) {
       // one failing section never halts boot
     }
   });
-  return { sections, blocks };
+  return { sections, blocks, skipped };
 }
 
 /* ------------------------------------------------------------------ *

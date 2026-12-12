@@ -608,8 +608,8 @@ main > .section.breadcrumbs-container + .section .default-content-wrapper > .pro
   height: auto;
 }
 
-main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) + p,
-main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:has(p > picture:only-child) + .prosemirror-editor {
+main > .section.breadcrumbs-container + .section .default-content-wrapper p:where(.after-icon),
+main > .section.breadcrumbs-container + .section .default-content-wrapper .prosemirror-editor:has(p.after-icon) {
   display: inline-block;
   margin: 0;
   font-size: 18px;
@@ -684,14 +684,12 @@ main > .section.breadcrumbs-container + .section .default-content-wrapper > .pro
 }
 
 /* .prosemirror-editor branches: DA quick-edit; :where() keeps them below the rule above, as published */
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p,
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > :where(.prosemirror-editor:has(h1) + .prosemirror-editor) p {
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child p:where(.after-h1) {
   margin-bottom: 0;
   font-size: 16px;
 }
 
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p + p,
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > :where(.prosemirror-editor:has(h1) + .prosemirror-editor + .prosemirror-editor) p {
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child p:where(.after-h1-2) {
   margin-top: 0;
   font-size: 16px;
   font-weight: 700;
@@ -794,8 +792,7 @@ main > .section.sidebar-right .default-content-wrapper h3 {
   line-height: 26px;
 }
 
-main > .section.sidebar-right .default-content-wrapper h3 + p,
-main > .section.sidebar-right .default-content-wrapper .prosemirror-editor:has(h3) + .prosemirror-editor p {
+main > .section.sidebar-right .default-content-wrapper p:where(.after-h3) {
   margin: 0 0 20px;
   padding: 12px 20px 20px;
   border-radius: 0 0 15px 15px;
@@ -840,16 +837,14 @@ main > .section.location-hero > .default-content-wrapper h1 {
   line-height: 28px;
 }
 
-main > .section.location-hero > .default-content-wrapper h1 + p,
-main > .section.location-hero > .default-content-wrapper .prosemirror-editor:has(h1) + .prosemirror-editor p {
+main > .section.location-hero > .default-content-wrapper p:where(.after-h1) {
   margin: 4px 0 0;
   color: var(--beacon-blue);
   font-size: 36px;
   line-height: 44px;
 }
 
-main > .section.location-hero > .default-content-wrapper h1 + p + p,
-main > .section.location-hero > .default-content-wrapper .prosemirror-editor:has(h1) + .prosemirror-editor + .prosemirror-editor p {
+main > .section.location-hero > .default-content-wrapper p:where(.after-h1-2) {
   display: inline-block;
   margin: 12px 0 0;
   padding: 8px;
@@ -894,8 +889,7 @@ main > .section.location-hero .hero-banner {
     padding-top: 64px;
   }
 
-  main > .section.location-hero > .default-content-wrapper h1 + p,
-  main > .section.location-hero > .default-content-wrapper .prosemirror-editor:has(h1) + .prosemirror-editor p {
+  main > .section.location-hero > .default-content-wrapper p:where(.after-h1) {
     font-size: 50px;
     line-height: 72px;
   }

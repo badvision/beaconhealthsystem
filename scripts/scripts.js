@@ -265,6 +265,30 @@ function decorateInlineImages(main) {
 }
 
 /**
+ * Tags default-content paragraphs by the element they follow, so CSS can style them without
+ * sibling combinators. In the DA quick-edit canvas every paragraph and heading is wrapped in its
+ * own editor box, so `h1 + p` stops matching there; a class set here survives the wrapping.
+ *  - after-h1 / after-h1-2: the first and second paragraph after an h1 (event date and cost,
+ *    location subtitle and status)
+ *  - after-h3: the paragraph after an h3 (sidebar card text)
+ *  - after-icon: the paragraph after an icon-only paragraph (badge label)
+ * @param {Element} main The main element
+ */
+function decorateFollowers(main) {
+  const isIconOnly = (el) => el.tagName === 'P' && !el.textContent.trim()
+    && el.children.length === 1 && el.firstElementChild.tagName === 'PICTURE';
+  main.querySelectorAll('.default-content-wrapper > p').forEach((p) => {
+    const prev = p.previousElementSibling;
+    if (!prev) return;
+    if (prev.tagName === 'H1') p.classList.add('after-h1');
+    else if (prev.tagName === 'P' && prev.classList.contains('after-h1')
+      && prev.previousElementSibling?.tagName === 'H1') p.classList.add('after-h1-2');
+    if (prev.tagName === 'H3') p.classList.add('after-h3');
+    if (isIconOnly(prev)) p.classList.add('after-icon');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -277,6 +301,7 @@ export function decorateMain(main) {
   decorateInlineImages(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateFollowers(main);
 }
 
 /**

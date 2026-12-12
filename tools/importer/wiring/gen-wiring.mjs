@@ -222,17 +222,20 @@ export function compressBindings(pages) {
     // effective general row per page: { spec, key }
     const effective = new Map();
     const chosen = []; // { kind, group, key, row }
+    const OFF = '__off__'; // a glob cancel row (placement off)
     const ok = (p, eff) => {
       const want = desired.get(p.path);
-      if (!eff) return !want;
+      if (!eff || eff.key === OFF) return !want;
       return !!want && eff.key === contentKey(want);
     };
     for (let guard = 0; guard < 200; guard += 1) {
       let best = null;
-      byKey.forEach((sample, key) => {
+      const candidates = [...byKey.entries(), [OFF, null]];
+      candidates.forEach(([key, sample]) => {
         const consider = (kind, group, members) => {
           const spec = kind === 'glob' ? rowSpecificity({ page: group }) : rowSpecificity({ template: group });
           if (chosen.some((c) => c.kind === kind && c.group === group)) return;
+          if (key === OFF && !members.some((p) => effective.get(p.path))) return; // nothing to cancel
           let gain = 0;
           members.forEach((p) => {
             const cur = effective.get(p.path) || null;
@@ -244,7 +247,7 @@ export function compressBindings(pages) {
           const score = gain - (mergeable ? 0 : 1);
           if (score > 0 && (!best || score > best.score)) best = { kind, group, members, key, sample, spec, score };
         };
-        templates.forEach((members, t) => consider('template', t, members));
+        if (key !== OFF) templates.forEach((members, t) => consider('template', t, members));
         prefixes.forEach((members, pre) => { if (members.length > 1) consider('glob', pre, members); });
       });
       if (!best) break;
@@ -257,6 +260,10 @@ export function compressBindings(pages) {
     // general rows: template rows with the same content merge into one
     const merged = new Map();
     chosen.forEach((c) => {
+      if (c.key === OFF) {
+        general.push({ page: c.group, template: '', blockId, placement: 'off' });
+        return;
+      }
       const { blockId: _, ...rest } = c.sample;
       if (c.kind === 'glob') {
         general.push({ page: c.group, template: '', blockId, ...rest });
@@ -479,7 +486,9 @@ function main(argv) {
   if (fs.existsSync(templatesFile)) {
     JSON.parse(fs.readFileSync(templatesFile, 'utf8')).templates.forEach((t) => t.urls.forEach((u) => {
       const url = typeof u === 'string' ? u : u.url;
-      known.add(normalizePagePath(new URL(url).pathname.replace(/\/$/, '') || '/'));
+      const p = normalizePagePath(new URL(url).pathname.replace(/\/$/, '') || '/');
+      known.add(p);
+      known.add(p.replace(/_/g, '-')); // the importer sanitizes '_' in document paths
     }));
   }
   if (rest.includes('--resolve')) {
@@ -507,8 +516,15 @@ function main(argv) {
     if (known.size && !known.has(p)) return;
     const file = path.join(contentDir, `${report.path.replace(/^\/+/, '')}.plain.html`);
     if (!fs.existsSync(file)) return;
-    if (report.wiringVersion !== 1) { stale.push(p); return; }
-    inputs.push({ path: p, report, html: fs.readFileSync(file, 'utf8') });
+    const html = fs.readFileSync(file, 'utf8');
+    if (report.wiringVersion !== 1) {
+      // not re-imported (e.g. a page whose local edits the importer kept): fine when it holds
+      // no legacy dynamic block table, it then simply gets no wiring rows
+      stale.push({ path: p, legacy: /<div class="(article-list|event-list|site-search)[ "]/.test(html) });
+      inputs.push({ path: p, report: { ...report, wiring: [] }, html });
+      return;
+    }
+    inputs.push({ path: p, report, html });
   });
   const leaks = inputs.filter((i) => i.html.includes('wiring-slot')).map((i) => i.path);
   const { doc, problems } = generate(inputs);
@@ -520,7 +536,8 @@ function main(argv) {
   const summary = {
     out,
     pages: inputs.length,
-    staleReports: stale.length,
+    staleReports: stale.map((x) => x.path),
+    staleWithLegacyBlocks: stale.filter((x) => x.legacy).map((x) => x.path),
     slotLeaks: leaks,
     wires: doc.wires.total,
     bindings: doc.bindings.total,
@@ -529,9 +546,10 @@ function main(argv) {
     problems: problems.length,
   };
   console.log(JSON.stringify(summary));
-  if (stale.length) console.error(`stale reports (no wiring info, re-import): ${stale.slice(0, 20).join(' ')}${stale.length > 20 ? ' …' : ''}`);
+  const legacy = stale.filter((x) => x.legacy);
+  if (legacy.length) console.error(`not re-imported and still holding legacy dynamic blocks (re-import): ${legacy.slice(0, 20).map((x) => x.path).join(' ')}${legacy.length > 20 ? ' …' : ''}`);
   problems.slice(0, 10).forEach((pr) => console.error(JSON.stringify(pr)));
-  return problems.length || leaks.length ? 1 : 0;
+  return problems.length || leaks.length || legacy.length ? 1 : 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {

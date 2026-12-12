@@ -403,7 +403,8 @@ main > .section.blue .default-content-wrapper a:any-link:not(.button),
 main > .section.purple .default-content-wrapper a:any-link:not(.button),
 main > .section.berry .default-content-wrapper a:any-link:not(.button),
 main > .section.orange .default-content-wrapper a:any-link:not(.button),
-main > .section.red .default-content-wrapper a:any-link:not(.button) {
+main > .section.red .default-content-wrapper a:any-link:not(.button),
+main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-media-text-col a:any-link:not(.button) {
   color: var(--on-color-text);
   text-decoration: underline;
 }
@@ -642,6 +643,11 @@ main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .ora
 
 main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1 {
   margin: 0 0 20px;
+}
+
+/* a hero band laid out as text | image (columns-media): source h1 15px above the text */
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) .columns-media-text-col h1 {
+  margin-bottom: 15px;
 }
 
 main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1:last-child,

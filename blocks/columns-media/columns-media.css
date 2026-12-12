@@ -571,3 +571,15 @@ body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirr
   max-width: min(100%, 300px);
   border-radius: 0;
 }
+
+/* sidebar-left: a narrow media column before the text (source vc_col-sm-4 image | sm-8 text) */
+@media (width >= 900px) {
+  .columns-media.sidebar-left > .columns-media-row > :first-child {
+    flex: 1 1 0;
+    max-width: 33.333%;
+  }
+
+  .columns-media.sidebar-left > .columns-media-row > :last-child:not(:first-child) {
+    flex: 2 1 0;
+  }
+}

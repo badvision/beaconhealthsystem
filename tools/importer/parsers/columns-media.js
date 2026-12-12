@@ -129,14 +129,17 @@ function rowBackground(document, element) {
 
 /**
  * Two leaf columns, wide text first and a narrow media aside last: vc_col-sm-8 + sm-4 -> sidebar,
- * sm-10 (or 9) + sm-2 (or 3) -> sidebar-2.
+ * sm-10 (or 9) + sm-2 (or 3) -> sidebar-2. A narrow media column first (sm-4 + sm-8, e.g. the
+ * stroke-care and Mayo Clinic Care Network rows) -> sidebar-left.
  */
 function sidebarOption(cols) {
   if (cols.length !== 2) return '';
   const span = (c) => Number(((c.className || '').match(/vc_col-sm-(\d+)(?!\/)/) || [])[1] || 0);
   const [a, b] = cols.map(span);
-  const asideIsMedia = cols[1].querySelector('img, iframe, video')
-    && !cols[1].querySelector('h1, h2, h3, h4, h5, h6, p:not(:empty)');
+  const isMedia = (c) => c.querySelector('img, iframe, video')
+    && !c.querySelector('h1, h2, h3, h4, h5, h6, p:not(:empty)');
+  if (a === 4 && b === 8 && isMedia(cols[0]) && !isMedia(cols[1])) return 'sidebar-left';
+  const asideIsMedia = isMedia(cols[1]);
   if (!asideIsMedia) return '';
   if (a === 8 && b === 4) return 'sidebar';
   if ((a === 10 && b === 2) || (a === 9 && b === 3)) return 'sidebar-2';

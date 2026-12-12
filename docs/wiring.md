@@ -3,8 +3,9 @@
 Runtime, overlay and Studio adapted from
 [badvision/smb-eds-template](https://github.com/badvision/smb-eds-template) (its `AGENTS.md` §2–§6).
 This page covers what is different on Beacon and how to operate it. Phase A built the runtime
-and tooling; Phase B put the interacting blocks on the bus (see [Blocks on the bus](#blocks-on-the-bus-phase-b)).
-The wiring sheet is still empty: Phase C fills it (see [What Phase C must emit](#what-phase-c-must-emit)).
+and tooling; Phase B put the interacting blocks on the bus (see [Blocks on the bus](#blocks-on-the-bus-phase-b));
+Phase C moved the dynamic blocks out of the pages into the wiring sheet (see
+[Phase C: content and sheet](#phase-c-content-and-sheet)).
 
 ## Files
 
@@ -17,7 +18,9 @@ The wiring sheet is still empty: Phase C fills it (see [What Phase C must emit](
 | `tools/sidekick/wiring/` | The overlay (`wiring-overlay.js`), the Studio palette (`index.html`, `wiring-palette.js`), shared logic and canvas (`wiring-studio.js`) and the tool styles (`wiring.css`). |
 | `tools/sidekick/config.json` | Sidekick plugins **Wire Blocks** (event `wiring-toggle`) and **Wiring Studio** (palette). |
 | `tools/wiring-auth/` | DA app that passes the author's sign-in token back to the Studio. |
-| `content/config/wiring.json` | Local copy of the DA sheet `config/wiring`. `content/` is the content store, not git. |
+| `content/config/wiring.json` | Local copy of the DA sheet `config/wiring`. `content/` is the content store, not git. Written by the generator below; keep it identical to the DA source. |
+| `tools/importer/wiring/` | Importer side (Phase C): `slot.js` (wiring slots the parsers emit instead of block tables) and `gen-wiring.mjs` (builds the sheet from the page reports + content). |
+| `tools/importer/transformers/beacon-wiring.js` | Removes the slots from the page, records them in the page report, adds `Template` / `Venue` / `Organizer` / `Series` metadata. |
 | `test/*.test.js` | `node --test` suites. |
 
 `.hlxignore` hides only `tools/importer/`, so `/tools/sidekick/**` and `/tools/wiring-auth/**`
@@ -49,6 +52,10 @@ Which row applies:
   beats a glob, a glob with a longer literal prefix beats a shorter one, a glob beats "every page",
   and a `template` restriction only breaks ties. The winning row keeps its own position in the
   sheet.
+- **Cancel row (Beacon).** A winning row whose `placement` (or `insertAfter`) is `off`
+  (also `none`, `skip`) removes that `blockId` from the page: the way to make an exception to
+  a template or glob row, e.g. `page: /library, blockId: article-list-1, placement: off`
+  (`isCancelRow` in `scripts/block-bus.js`). The bus has no binding for a cancelled id.
 - Sheet order is layout order for rows that share a placement.
 
 ### `wires` — how blocks talk
@@ -84,10 +91,11 @@ Placement is resolved against `<main>`:
 Rows with the same placement and the same `section` value share one new section, in sheet order.
 Otherwise each group gets its own section, and groups at the same anchor follow sheet order.
 
-### Dedupe with legacy blocks (until Phase C)
+### Dedupe with legacy blocks
 
-The wiring sheet can go to DA before the pages are re-imported without their dynamic block
-tables. So that a page is never shown twice, `instantiateWiringBlocks` skips a binding row
+Kept after Phase C: the local content is re-imported without the dynamic block tables, but the
+DA copies of the pages keep them until they are uploaded again. The wiring sheet can go to DA
+before (or without) the pages. So that a page is never shown twice, `instantiateWiringBlocks` skips a binding row
 when the page already has an **authored** block that fills the same role
 (`dedupeBindingRows` in `scripts/wiring.js`):
 
@@ -105,9 +113,8 @@ Rules:
 
 - Counting: each authored block covers **one** row per role, rows take them in sheet order,
   and rows beyond the authored count are created. Blocks inside fragments in `<main>` count;
-  header, footer and wiring sections do not. Positions are not compared: until Phase C a
-  page either still has its legacy blocks (all covered) or was re-imported without them
-  (none covered).
+  header, footer and wiring sections do not. Positions are not compared: a page either still has its
+  legacy blocks (old DA copy, all covered) or was re-imported without them (none covered).
 - A skipped row creates nothing and takes no id, so the legacy block gets the plain
   `<name>-<n>` id (e.g. `event-list-1`). Wires to it are harmless: the combined blocks
   ignore `filterState` and keep their own URL handling, and article-list emits
@@ -115,7 +122,11 @@ Rules:
 - The covering block is stamped `data-wiring-covers="event-filter-1,event-list-1"` for
   debugging. `?wiring-dedupe=off` turns the rule off on a page (then both render).
 - The bus still holds the skipped rows (`bus.binding(id)`), so the Studio lists them.
-- Remove the rule (or leave it, it is then a no-op) once Phase C re-imported every page.
+- Keep the rule while any DA page still carries its legacy block table (the local content
+  was re-imported without them in Phase C; the DA copies change only when the pages are
+  uploaded again). Pages without legacy blocks are unaffected (it is a no-op there). Old DA
+  pages also lack the `Template` metadata (except news posts, event pages and the six blog
+  posts), so template rows do not match them at all; glob and page rows do and are deduped.
 
 ### Block markup
 
@@ -402,63 +413,87 @@ the URL.
   off to the SFMC page (GET with the values), and the fallback link stays. Blackbaud / iframe
   forms (embed-form) cannot expose `prefill`/`submitted`. The ZIP form (location-personalize) and
   header search are small native forms with `prefill`/`submitted`.
-- **Back-compat until Phase C.** Authored site-search, combined event-list (toolbar inside) and
+- **Back-compat.** Authored site-search, combined event-list (toolbar inside) and
   article-list (URL-param filters) keep working without wiring and are marked deprecated in their
-  READMEs. Without the Phase C wires, a ZIP change reaches the other blocks on the next page load.
-  Binding rows for the split blocks are skipped on pages that still carry these legacy
-  blocks ([dedupe](#dedupe-with-legacy-blocks-until-phase-c)).
+  READMEs. Binding rows for the split blocks are skipped on pages that still carry these legacy
+  blocks ([dedupe](#dedupe-with-legacy-blocks)).
 
-### What Phase C must emit
+## Phase C: content and sheet
 
-Rows below use the sheet columns (`placement`, `section`, config columns in camelCase).
+### What moved to the wiring sheet
 
-**`wires` (global rows, `page: *`):**
+| Block (authored before) | Created from the sheet now | Pages |
+| --- | --- | --- |
+| `article-list` "Recent news and inspiring stories" strip | `article-list-<n>` (`heading`, `path: /news/`, `pageSize: 6`, `pagination: off`) | every page that had it |
+| `article-list featured-sidebar` (/news), `article-list date-badge-excerpt` (/news-archive) | `news-filter-1` + `article-list-1` in one section, wired | 2 |
+| other `article-list` lists (2018 annual report, "Our work together", "News") | `article-list-1` page rows | 3 |
+| combined `event-list` (/events, venue, organizer, series, flu clinic, Notre Dame) | `event-filter-1` + `event-list-1` in one section, wired; the lock (`venue`/`organizer`/`series`/`category`) on the list, the subscribe links on the filter | 68 |
+| `event-list related-cards` (event pages) | `event-list-1` (`classes: related-cards`, `category`, `limit`) | 51 |
+| `site-search` (/elkhart-general-emergency-department) | `search-box-1` (`resultsPage`, `placeholder`) | 1 |
+| newsletter call to action (a lone link to the SFMC signup page) | `newsletter-signup-1` (`fallbackLabel` = the link text) right after its section | 6 |
 
-| sourceBlock | sourcePort | targetBlock | targetPort |
-| --- | --- | --- | --- |
-| header-1 | location | location-personalize-1 | location |
-| location-personalize-1 | location | header-1 | location |
-| header-1 | location | location-cards-1 (and -2 where a page has two) | location |
-| header-1 | location | urgent-care-queue-1 | location |
-| header-1 | location | newsletter-signup-1 | prefill |
-| consent-1 | consentState | embed-video-1 … embed-video-3, embed-form-1, video-native-1, columns-media-1/-2, columns-tiles-1, venue-details-1 | consentState |
+Stays authored (static fallback content that a binding row cannot hold, wired by the global
+wires): `location-cards`, `urgent-care-queue`, `location-personalize`, and every static block.
+The newsletter link inside the hero-banner on /partner-of-notre-dame-athletics stays a link
+(it is inside a block). No page on this site hosts search results (the results page is the
+external Yext Answers site), so there are no `search-results` rows and no
+`header-1.searchQuery` wire (that wire would stop the header from submitting to the external
+search). Venue / organizer / series subscribe links: the four site-feed links (Google
+Calendar, iCalendar, Outlook 365, Outlook Live) without the per-view Outlook `name` param,
+so one row serves every such page; the per-view WordPress "Export .ics" endpoints are left out.
 
-**Events calendar (`/events`):** remove the authored event-list; bindings
-`event-filter-1` and `event-list-1` with the **same** `placement` and `section` (filters left,
-list right). `event-filter-1`: `subscribe` = the four calendar links as `Label|url; …`.
-`event-list-1`: `pageSize: 10`. Wires (page `/events`): `event-filter-1 filterState →
-event-list-1 filterState`, urlSync `q,category,venue,city,day,time,from,to,past,page`;
-`event-list-1 pageChange → event-filter-1 pageChange`.
+### How the importer produces it
 
-**Venue / organizer / series pages (47 + 12 + series):** these pages carry no `template` or
-`venue`/`organizer`/`series` metadata today, so either Phase C adds `Template` plus `Venue` /
-`Organizer` / `Series` metadata and emits one glob/template row per type (e.g. `page: /venue/*`,
-`blockId: event-list-1`, `venue: {meta:venue}`), or it emits per-page rows. Each page gets the
-same `event-filter-1` + `event-list-1` pair and wires as /events; the lock (`venue` /
-`organizer` / `series`) goes on the **event-list** row (event-filter reads it and hides that
-filter), the page's subscribe links on the event-filter row. Related-cards lists on event pages:
-`event-list-1`, `classes: related-cards`, `limit: 3`, `category`, `moreLink` (unchanged shape,
-no wires).
+1. The parsers of the moved blocks put a **wiring slot** (`tools/importer/wiring/slot.js`)
+   where the block table was: the block names and their config.
+2. `beacon-wiring` (afterMetadata) removes each slot. A section that only held the slot is
+   dropped (contents, section metadata, one break). It records the slot in the page report
+   (`tools/importer/reports/<path>.report.json`, `wiringVersion: 1`, `wiring: [{ at, side,
+   style, blocks }]`): the new section goes after section `at` of the final page and takes
+   the `style` of the section the slot was in. A news strip whose section only had one more
+   link paragraph (homepage "News and Media Center") takes it as `moreLink` / `moreLabel`.
+   The /news "Media Resources" sidebar stays authored in its own section styled
+   `news-sidebar`; the list's `sidebar: news-sidebar` takes it into its sidebar.
+3. It adds `Template` (the import template) to every page and `Venue` / `Organizer` /
+   `Series` on those pages (read by `{meta:}` rows).
+4. `node tools/importer/wiring/gen-wiring.mjs .` writes `content/config/wiring.json`:
+   - placement per slot, most robust first: `before:pale-blue` (above "Related Information"),
+     `end`, `before:<style>` / `after:<style>` on a style that first occurs there, else the
+     section index;
+   - ids `<name>-<n>` per page in slot order; config equal to the page metadata becomes
+     `{meta:<name>}`;
+   - per `blockId`, a greedy pass picks template rows (merged: `template: a, b, c`) and
+     path-glob rows (`/venue/*`) that serve the most pages; pages they do not serve exactly
+     get a page row (own config or placement) or a cancel row;
+   - every page is checked with the runtime matcher (blocks, config, section grouping and
+     order); the command fails on any difference or a slot left in the content;
+   - wires are global (`page: *`, below).
+   `--resolve <file>` writes the blocks every page gets from the current sheet (used by
+   `migration-work/scripts/acceptance-counts.py`).
 
-**News landing (`/news`) and archive (`/news-archive`):** `news-filter-1` + `article-list-1`
-(`classes: featured-sidebar` / `date-badge-excerpt`, `path: /news/`, `pageSize`, `showAuthor`,
-`excerpt`), news-filter `facets: category,tag,author`. Wires: `news-filter-1 filterState →
-article-list-1 filterState`, urlSync `q,category,tag,author,page`; `article-list-1 pageChange →
-news-filter-1 pageChange`. Standalone strips ("Recent news and inspiring stories", 1 800+
-pages): one template row `template: news-article`, `blockId: article-list-1`,
-`heading: Recent news and inspiring stories`, `path: /news/`, `pageSize: 6`,
-`pagination: off`, `section: light-gray`, placement `before:pale-blue`; no wires.
+### Wires (all `page: *`)
 
-**Search:** `/elkhart-general-emergency-department`: `search-box-1` with
-`resultsPage: https://search.beaconhealthsystem.org/`, `placeholder: How can we help? Ask Beacon.`,
-`section: blue, location-search`. A results page on this site: `search-box-1` +
-`search-results-1` (`apiKey`, `experienceKey`, optional `verticalKey`), wires
-`header-1 searchQuery → search-box-1 searchQuery`, `search-box-1 filterState →
-search-results-1 filterState` (urlSync `q,page`), `search-results-1 pageChange →
-search-box-1 pageChange`.
+| sourceBlock.port | targetBlock.port | urlSync |
+| --- | --- | --- |
+| header-1.location | location-personalize-1.location | |
+| location-personalize-1.location | header-1.location | |
+| header-1.location | location-cards-1 … -n.location (n = most on one page), urgent-care-queue-1.location, newsletter-signup-1.prefill | |
+| consent-1.consentState | every embed id the content holds (embed-video-n, embed-form-n, video-native-n; columns-media / columns-tiles / venue-details ids that hold a YouTube / Vimeo / Facebook video) | |
+| event-filter-1.filterState | event-list-1.filterState | q,category,venue,city,day,time,from,to,past,page |
+| event-list-1.pageChange | event-filter-1.pageChange | |
+| news-filter-1.filterState | article-list-1.filterState | q,category,tag,author,page |
+| article-list-1.pageChange | news-filter-1.pageChange | |
 
-**Newsletter:** publish `tools/importer/forms/newsletter-signup.json` as the DA sheet
-`/forms/newsletter-signup`; bindings `newsletter-signup-1` where the source shows the signup.
+A wire whose blocks are not on a page does nothing there (the overlay skips it too).
+Related-cards lists and news strips never receive `filterState`, so they never emit
+`pageChange`.
+
+### Re-running
+
+After a parser / transformer change: regenerate and bundle the import scripts, re-import
+(`--force`), then run the generator, then upload the sheet (only on request). The generator
+refuses reports without wiring info (`staleReports`), so every page must have been imported
+with the Phase C scripts.
 
 ## Testing
 

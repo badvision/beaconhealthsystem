@@ -34,7 +34,10 @@ Registers as `article-list-<n>` (scripts/wiring.js `wiringHandle`; authored bloc
   config `category` / `tag` / `author` stay locked pre-filters. Paging emits `pageChange` when
   that port is wired, else keeps its own `?page=` links.
 - Binding rows have no content rows: `heading` (+ `headingLevel`, default 3) adds the intro
-  heading and `moreLink` + `moreLabel` the footer link (e.g. "View Archive").
+  heading and `moreLink` + `moreLabel` the footer link (e.g. "View Archive"). For
+  `featured-sidebar`, `sidebar: <style>` takes the content of the first authored section
+  styled `<style>` into the sidebar and removes that section (/news: `news-sidebar`, the
+  "Media Resources" links stay authored on the page).
 - **Dedupe**: an authored paged list covers one `news-filter` and one `article-list` binding
   row; an authored strip (`Pagination: off` / tabs) covers one strip row (`pagination: off`).
   The block stamps `data-shape` (`list`/`strip`); see docs/wiring.md.

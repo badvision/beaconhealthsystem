@@ -31,7 +31,8 @@ function subscribeValue(links, sharedOnly) {
     .filter((l) => l.url && (!sharedOnly || SHARED_FEED_LABELS.test(l.label)))
     .map((l) => {
       let url = l.url.replace(/[;|]/g, encodeURIComponent);
-      if (sharedOnly) url = url.replace(/&name=[^&#]*/g, '');
+      // the name is the last param and may hold a raw '&' ("Health & Fitness")
+      if (sharedOnly) url = url.replace(/&name=.*$/, '');
       return `${(l.label || url).replace(/[;|]/g, ' ')}|${url}`;
     })
     .join('; ');
@@ -52,15 +53,19 @@ function link(document, href, text) {
  * Single event page 'Related Events' (ul.tribe-related-events): a related-cards event-list
  * pre-filtered on the event's first category, as many cards as the source shows.
  */
-function relatedEvents(document, list) {
+function relatedEvents(document, list, params) {
   const single = list.closest('#tribe-events-content') || document;
   const cat = single.querySelector('.tribe-events-event-categories a, .tribe-events-event-meta a[rel="tag"]');
-  const count = list.querySelectorAll(':scope > li').length;
-  // Wire Blocks Phase C: created from the wiring sheet (event-detail template row)
+  // Wire Blocks Phase C: created from the wiring sheet. One event-detail template row serves
+  // every event page: the category comes from the page metadata `Related Category` (the
+  // event's first category, as on the source), and the list shows up to 3 cards (the
+  // source's maximum; it shows fewer when fewer events match)
+  const category = cat ? clean(cat.textContent) : '';
+  addWiringMeta(params, 'Related Category', category);
   return wiringSlot(document, [{
     name: 'event-list',
     classes: 'related-cards',
-    config: { category: cat ? clean(cat.textContent) : '', limit: String(count || 3) },
+    config: { category: category ? '{meta:related-category}' : '', limit: '3' },
   }]);
 }
 
@@ -69,7 +74,7 @@ export default function parse(element, { document, params }) {
 
   const related = element.matches('ul.tribe-related-events') ? element : null;
   if (related) {
-    related.replaceWith(relatedEvents(document, related));
+    related.replaceWith(relatedEvents(document, related, params));
     return;
   }
   // a single event's own 'Add to calendar' dropdown belongs to event-details, not to a listing

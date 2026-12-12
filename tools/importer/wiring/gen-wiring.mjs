@@ -83,7 +83,8 @@ function keyValues(blockHtml) {
   const values = {};
   splitSections(inner).forEach((row) => {
     const cells = splitSections(row.replace(/^<div[^>]*>/i, '').replace(/<\/div>$/i, ''));
-    if (cells.length >= 2) values[text(cells[0]).toLowerCase()] = text(cells[1]);
+    // keys as Helix names the <meta> tags: lower case, non-alphanumerics → '-'
+    if (cells.length >= 2) values[styleToken(text(cells[0]))] = text(cells[1]);
   });
   return values;
 }

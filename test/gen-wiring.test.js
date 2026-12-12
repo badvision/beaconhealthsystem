@@ -48,7 +48,8 @@ test('splitSections / parsePage: top-level sections, styles, blocks and metadata
   const html = '<div><p>a</p></div>\n<div><div class="cards x"><div><div>c</div></div></div>'
     + '<div class="section-metadata"><div><div>style</div><div>Light Gray, dark-links</div></div></div></div>\n'
     + '<div><div class="metadata"><div><div>Template</div><div>news-article</div></div>'
-    + '<div><div>Venue</div><div>Century &amp; Co</div></div></div></div>';
+    + '<div><div>Venue</div><div>Century &amp; Co</div></div>'
+    + '<div><div>Related Category</div><div>Breastfeeding</div></div></div></div>';
   assert.equal(splitSections(html).length, 3);
   const page = parsePage(html);
   assert.deepEqual(page.sections.map((s) => s.styles), [[], ['light-gray', 'dark-links'], []]);
@@ -56,6 +57,8 @@ test('splitSections / parsePage: top-level sections, styles, blocks and metadata
   assert.deepEqual(page.sections.map((s) => s.isMeta), [false, false, true]);
   assert.equal(page.meta.template, 'news-article');
   assert.equal(page.meta.venue, 'Century & Co');
+  // keys as Helix <meta> names ({meta:related-category})
+  assert.equal(page.meta['related-category'], 'Breastfeeding');
 });
 
 test('placementFor: pale-blue anchor, end, style anchors, index, start', () => {

@@ -239,6 +239,23 @@ function collectAuthored(rows) {
   return { intro, footer };
 }
 
+/**
+ * Moves the content of the first authored section of `<main>` styled `style` into a holder
+ * and removes that section (featured-sidebar `sidebar` config). Null when there is none.
+ */
+function takeSidebarSection(block, style) {
+  const main = block.closest('main');
+  const cls = `${style}`.trim().toLowerCase().replace(/[^0-9a-z]+/g, '-').replace(/^-+|-+$/g, '');
+  if (!main || !cls) return null;
+  const section = [...main.querySelectorAll(':scope > .section')]
+    .find((s) => s.classList.contains(cls) && !s.hasAttribute('data-wiring-section') && !s.contains(block));
+  if (!section) return null;
+  const holder = document.createElement('div');
+  section.querySelectorAll(':scope > .default-content-wrapper').forEach((w) => holder.append(...w.childNodes));
+  section.remove();
+  return holder.textContent.trim() ? holder : null;
+}
+
 export default async function decorate(block) {
   const wire = wiringHandle(block, 'article-list', wiringPorts);
   const bus = window.hlx && window.hlx.blockBus;
@@ -264,6 +281,12 @@ export default async function decorate(block) {
     footer.push(holder);
   }
   const has = (cls) => block.classList.contains(cls);
+  // featured-sidebar from a binding row: `sidebar` names the authored section (by its style)
+  // whose content becomes the sidebar, e.g. /news "Media Resources" (style news-sidebar)
+  if (has('featured-sidebar') && config.sidebar && !intro.length) {
+    const holder = takeSidebarSection(block, config.sidebar);
+    if (holder) intro.push(holder);
+  }
 
   const optionSize = Object.keys(OPTION_PAGE_SIZE).find((cls) => has(cls));
   const pageSize = parseInt(config['page-size'] || config.limit, 10)

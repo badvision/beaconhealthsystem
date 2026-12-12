@@ -12,7 +12,30 @@
  * Matched elements that are not part of a tribe events view are left as default content.
  */
 
+import { wiringSlot, addWiringMeta } from '../wiring/slot.js';
+
 const VIEW_SEL = '[data-js="tribe-events-view"], .tribe-events-view, .tribe-events';
+// the event-list block's own empty-state text: not repeated in the binding row
+const DEFAULT_EMPTY = 'There were no results found.';
+const SHARED_FEED_LABELS = /^(google calendar|icalendar|outlook 365|outlook live)$/i;
+
+/**
+ * Subscribe links as one binding value (`Label|url; Label|url`, event-filter `subscribe`).
+ * On a venue / organizer / series view only the four site-feed links are kept, without the
+ * per-view Outlook `name` param, so every such page shares one template row; the per-view
+ * WordPress "Export .ics" endpoints are left out (they do not exist on EDS).
+ */
+function subscribeValue(links, sharedOnly) {
+  return links
+    .map((a) => ({ label: clean(a.textContent), url: a.getAttribute('href') || '' }))
+    .filter((l) => l.url && (!sharedOnly || SHARED_FEED_LABELS.test(l.label)))
+    .map((l) => {
+      let url = l.url.replace(/[;|]/g, encodeURIComponent);
+      if (sharedOnly) url = url.replace(/&name=[^&#]*/g, '');
+      return `${(l.label || url).replace(/[;|]/g, ' ')}|${url}`;
+    })
+    .join('; ');
+}
 
 function clean(t) {
   return (t || '').replace(/\s+/g, ' ').trim();
@@ -32,14 +55,16 @@ function link(document, href, text) {
 function relatedEvents(document, list) {
   const single = list.closest('#tribe-events-content') || document;
   const cat = single.querySelector('.tribe-events-event-categories a, .tribe-events-event-meta a[rel="tag"]');
-  const cells = [];
-  if (cat && clean(cat.textContent)) cells.push(['Category', clean(cat.textContent)]);
   const count = list.querySelectorAll(':scope > li').length;
-  cells.push(['Limit', String(count || 3)]);
-  return WebImporter.Blocks.createBlock(document, { name: 'event-list (related-cards)', cells });
+  // Wire Blocks Phase C: created from the wiring sheet (event-detail template row)
+  return wiringSlot(document, [{
+    name: 'event-list',
+    classes: 'related-cards',
+    config: { category: cat ? clean(cat.textContent) : '', limit: String(count || 3) },
+  }]);
 }
 
-export default function parse(element, { document }) {
+export default function parse(element, { document, params }) {
   if (!element.isConnected && !element.parentElement) return;
 
   const related = element.matches('ul.tribe-related-events') ? element : null;
@@ -91,7 +116,10 @@ export default function parse(element, { document }) {
       const m = ((canon && canon.getAttribute('href')) || '').match(/\/venue\/([^/?#]+)/);
       venue = m ? m[1] : '';
     }
-    if (venue) cells.push(['Venue', venue]);
+    if (venue) {
+      cells.push(['Venue', venue]);
+      addWiringMeta(params, 'Venue', venue);
+    }
   }
 
   // organizer page view (/organizer/<slug>/): pre-filter on the organizer name (header title,
@@ -99,7 +127,10 @@ export default function parse(element, { document }) {
   if (view.matches('.tribe-events-view--organizer')) {
     const orgTitle = view.querySelector('.tribe-events-header__title-text, .tribe-events-header__title h1');
     const organizer = clean(orgTitle && orgTitle.textContent);
-    if (organizer) cells.push(['Organizer', organizer]);
+    if (organizer) {
+      cells.push(['Organizer', organizer]);
+      addWiringMeta(params, 'Organizer', organizer);
+    }
   }
 
   // event series view (/series/<slug>/, The Events Calendar Pro summary list inside the series
@@ -110,7 +141,10 @@ export default function parse(element, { document }) {
     const post = view.closest('article') || document;
     const seriesTitle = post.querySelector('h1.entry_title, h1.entry-title, h1');
     const series = clean(seriesTitle && seriesTitle.textContent);
-    if (series) cells.push(['Series', series]);
+    if (series) {
+      cells.push(['Series', series]);
+      addWiringMeta(params, 'Series', series);
+    }
   }
 
   // one count per event: list rows (li) when present, else the event articles / photo tiles
@@ -134,7 +168,29 @@ export default function parse(element, { document }) {
 
   if (!cells.length) cells.push(['Limit', '10']);
 
-  const block = WebImporter.Blocks.createBlock(document, { name: 'event-list', cells });
+  // Wire Blocks Phase C: the toolbar (event-filter) and the list (event-list) are created from
+  // the wiring sheet; the slot carries their config (pre-filters lock the list, subscribe links
+  // go to the filter). Same placement + section: filters left, list right.
+  const value = (key) => {
+    const c = cells.find((r) => r[0] === key);
+    return c && typeof c[1] === 'string' ? c[1] : '';
+  };
+  const perView = !!(value('Venue') || value('Organizer') || value('Series'));
+  const empty = value('No Results');
+  const block = wiringSlot(document, [
+    { name: 'event-filter', config: { subscribe: subscribeValue(subs, perView) } },
+    {
+      name: 'event-list',
+      config: {
+        category: value('Category'),
+        venue: value('Venue'),
+        organizer: value('Organizer'),
+        series: value('Series'),
+        pageSize: '10',
+        noResults: empty && empty !== DEFAULT_EMPTY ? empty : '',
+      },
+    },
+  ]);
   // Content of the view's header that is not part of the listing stays above the block:
   // blocks already parsed inside it (venue/organizer meta of /venue/ and /organizer/ views),
   // the view title (the /events/ archive's visually hidden 'Events', or 'Events at this venue')

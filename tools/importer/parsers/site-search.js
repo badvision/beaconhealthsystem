@@ -3,10 +3,12 @@
 
 /**
  * site-search parser (Yext Answers search bar, e.g. div.Answers-searchBar).
- * Emits config rows only (key | value); the block renders its own form and submits
- * ?query= to the external Yext Answers results page. The source form/input/buttons are
+ * Phase C: emits a wiring slot (search-box binding) instead of a block table; the search-box
+ * block renders its own form and submits ?query= to the external Yext Answers results page. The source form/input/buttons are
  * dropped, and headings are not taken (they stay default content).
  */
+import { wiringSlot } from '../wiring/slot.js';
+
 const EXPERIENCE_KEY = 'beacon_health_answers';
 const RESULTS_PAGE = 'https://search.beaconhealthsystem.org/';
 
@@ -18,12 +20,12 @@ export default function parse(element, { document }) {
   const headings = [...element.querySelectorAll('h1, h2, h3, h4, h5, h6')]
     .filter((h) => h.textContent.trim());
 
-  const cells = [];
-  cells.push(['Experience Key', EXPERIENCE_KEY]);
-  if (placeholder) cells.push(['Placeholder', placeholder]);
-  cells.push(['Results Page', RESULTS_PAGE]);
-
-  const block = WebImporter.Blocks.createBlock(document, { name: 'site-search', cells });
+  // Wire Blocks Phase C: the search box is created from the wiring sheet (search-box, which
+  // submits to the external Yext Answers results page); the slot carries its config
+  const block = wiringSlot(document, [{
+    name: 'search-box',
+    config: { resultsPage: RESULTS_PAGE, placeholder },
+  }]);
   headings.forEach((h) => element.before(h));
   element.replaceWith(block);
 }

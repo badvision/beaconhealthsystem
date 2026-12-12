@@ -228,9 +228,23 @@ export function rowSpecificity(row) {
 }
 
 /**
+ * Beacon: a binding row whose placement (or `insertAfter`) is `off` (also `none`, `skip`)
+ * cancels its blockId on the pages it matches. With "most specific row wins" a page row
+ * `page: /library, blockId: article-list-1, placement: off` removes the block a template or
+ * glob row would otherwise create there.
+ */
+export function isCancelRow(row) {
+  if (!row || typeof row !== 'object') return false;
+  const raw = row.placement != null && String(row.placement).trim() !== ''
+    ? row.placement : row.insertAfter;
+  return /^(off|none|skip)$/i.test(String(raw == null ? '' : raw).trim());
+}
+
+/**
  * Binding rows that apply to a page, in sheet order (= layout order). When
  * several rows share a blockId, the most specific one wins (ties: first row)
- * and keeps its own sheet position.
+ * and keeps its own sheet position. A winning cancel row ({@link isCancelRow})
+ * removes the blockId from the page.
  * @param {object} json wiring document
  * @param {string|{path:string,template?:string}} pageOrCtx page path or context
  */
@@ -243,7 +257,7 @@ export function pageBindings(json, pageOrCtx) {
     const current = best.get(key);
     if (!current || rowSpecificity(row) > rowSpecificity(current)) best.set(key, row);
   });
-  const winners = new Set(best.values());
+  const winners = new Set([...best.values()].filter((row) => !isCancelRow(row)));
   return matching.filter((row) => winners.has(row));
 }
 

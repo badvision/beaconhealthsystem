@@ -21,6 +21,7 @@ import {
   fetchWiring,
   assignBlockIds,
   blockNameOf,
+  isCancelRow,
 } from '../scripts/block-bus.js';
 
 const fixture = {
@@ -370,4 +371,60 @@ test('urlSync emptying every managed param leaves a clean URL (no dangling "?")'
   bus.setWiring(fixture);
   bus.emit('search-filter-1', 'filterState', { q: '', facets: {} });
   assert.equal(url, '/providers');
+});
+
+/* ---------------- Beacon (Phase C): placement off cancels a general row ---------------- */
+
+test('isCancelRow: placement / insertAfter off, none or skip (any case)', () => {
+  assert.equal(isCancelRow({ placement: 'off' }), true);
+  assert.equal(isCancelRow({ placement: ' OFF ' }), true);
+  assert.equal(isCancelRow({ placement: 'none' }), true);
+  assert.equal(isCancelRow({ insertAfter: 'skip' }), true);
+  assert.equal(isCancelRow({ placement: 'end' }), false);
+  assert.equal(isCancelRow({ placement: '' }), false);
+  assert.equal(isCancelRow({ placement: 'before:pale-blue', insertAfter: 'off' }), false);
+  assert.equal(isCancelRow(null), false);
+});
+
+test('pageBindings: a more specific cancel row removes the block of a template/glob row', () => {
+  const json = {
+    ':names': ['wires', 'bindings'],
+    wires: { data: [] },
+    bindings: {
+      data: [
+        {
+          page: '', template: 'content-page, news-article', blockId: 'article-list-1', placement: 'before:pale-blue', pageSize: '6',
+        },
+        {
+          page: '/library', template: '', blockId: 'article-list-1', placement: 'off',
+        },
+        {
+          page: '/venue/*', template: '', blockId: 'event-list-1', placement: 'end',
+        },
+        {
+          page: '/venue/39994', template: '', blockId: 'event-list-1', placement: 'off',
+        },
+        {
+          page: '/series/*', template: '', blockId: 'article-list-1', placement: 'off',
+        },
+      ],
+    },
+  };
+  const ids = (ctx) => pageBindings(json, ctx).map((r) => r.blockId);
+  assert.deepEqual(ids({ path: '/about', template: 'content-page' }), ['article-list-1']);
+  assert.deepEqual(ids({ path: '/library', template: 'content-page' }), []);
+  assert.deepEqual(ids({ path: '/series/x', template: 'content-page' }), []);
+  assert.deepEqual(ids({ path: '/venue/a', template: 'venue-detail' }), ['event-list-1']);
+  assert.deepEqual(ids({ path: '/venue/39994', template: 'venue-detail' }), []);
+  // a cancel row that loses (less specific) changes nothing
+  const lose = { bindings: { data: [{ page: '*', blockId: 'x-1', placement: 'off' }, { page: '/a', blockId: 'x-1', placement: 'end' }] } };
+  assert.deepEqual(pageBindings(lose, '/a').map((r) => r.placement), ['end']);
+  assert.deepEqual(pageBindings(lose, '/b'), []);
+});
+
+test('bus.binding is null for a cancelled block', () => {
+  const json = { bindings: { data: [{ page: '*', blockId: 'a-1', placement: 'end' }, { page: '/x', blockId: 'a-1', placement: 'off' }] } };
+  const bus = createBlockBus({ location: { pathname: '/x', search: '', hash: '' }, getMetadata: () => '' });
+  bus.setWiring(json);
+  assert.equal(bus.binding('a-1'), null);
 });

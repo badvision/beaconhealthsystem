@@ -18,6 +18,8 @@
  * text/image row) are left untouched so their content stays default content.
  */
 
+import { wiringSlot, SIDEBAR_ATTR } from '../wiring/slot.js';
+
 const POST_LIST = [
   '.inspiring-stories',
   '.latest_post_two_holder',
@@ -155,31 +157,44 @@ export default function parse(element, { document }) {
     paths.forEach((p) => { if (!allPaths.includes(p)) allPaths.push(p); });
   });
 
-  const cells = [];
+  // Wire Blocks Phase C: the list (and on paged listings the news-filter) is created from the
+  // wiring sheet; the slot carries the config. The intro heading becomes the `heading` value.
   const intro = introHeading(document, element, list);
-  if (intro) cells.push([intro]);
-
-  cells.push(row(document, 'Path', pathPrefix(allPaths)));
+  const config = { heading: intro ? intro.textContent : '' };
+  if (intro && intro.tagName !== 'H3') config.headingLevel = intro.tagName.slice(1);
+  config.path = pathPrefix(allPaths);
   // a paged listing (/news-archive/: 178 pages ~ every post) is not filtered by a taxonomy the
   // first page's posts happen to share (all 10 are 'spotlight', half of all posts are)
-  const category = paging.length ? '' : commonTaxonomy(allItems, 'category');
-  if (category) cells.push(row(document, 'Category', category));
-  const tag = paging.length ? '' : commonTaxonomy(allItems, 'tag');
-  if (tag) cells.push(row(document, 'Tag', tag));
+  config.category = paging.length ? '' : commonTaxonomy(allItems, 'category');
+  config.tag = paging.length ? '' : commonTaxonomy(allItems, 'tag');
 
+  const blocks = [];
+  let side = null;
   if (isLanding) {
-    cells.push(row(document, 'Page Size', '11'));
-    cells.push(row(document, 'Show Author', 'yes'));
-    const side = sidebarContent(document, element);
-    if (side) cells.push([side]);
+    config.pageSize = '11';
+    config.showAuthor = 'yes';
+    const nodes = sidebarContent(document, element);
+    if (nodes) {
+      // static sidebar ("Media Resources") stays authored, in its own section styled
+      // news-sidebar (beacon-wiring); the list takes it into its sidebar (config `sidebar`)
+      side = document.createElement('div');
+      side.setAttribute(SIDEBAR_ATTR, 'news-sidebar');
+      side.append(...nodes);
+      config.sidebar = 'news-sidebar';
+    }
+    blocks.push({ name: 'news-filter', config: { facets: 'category,tag,author' } });
+    blocks.push({ name: 'article-list', classes: 'featured-sidebar', config });
   } else {
     const count = allPaths.length || allItems.length;
-    if (count) cells.push(row(document, 'Page Size', String(count)));
-    if (dateBadge) cells.push(row(document, 'Excerpt', 'yes'));
-    if (!paging.length) cells.push(row(document, 'Pagination', 'off'));
+    if (count) config.pageSize = String(count);
+    if (dateBadge) config.excerpt = 'yes';
+    if (!paging.length) config.pagination = 'off';
+    else blocks.push({ name: 'news-filter', config: { facets: 'category,tag,author' } });
+    blocks.push({ name: 'article-list', classes: dateBadge ? 'date-badge-excerpt' : '', config });
   }
   paging.forEach((pg) => pg.remove());
 
-  const block = WebImporter.Blocks.createBlock(document, { name, cells });
-  element.replaceWith(block);
+  const slot = wiringSlot(document, blocks);
+  if (side) element.replaceWith(slot, side);
+  else element.replaceWith(slot);
 }

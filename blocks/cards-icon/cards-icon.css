@@ -1,5 +1,6 @@
 /* cards-icon: structural layout only; brand styling comes from the design pass */
-.cards-icon > ul {
+.cards-icon > ul,
+.cards-icon > .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -45,7 +46,8 @@
   position: relative;
 }
 
-.cards-icon.boxed > ul {
+.cards-icon.boxed > ul,
+.cards-icon.boxed > .prosemirror-editor ul {
   display: flex;
   gap: 30px;
   padding: 20px 15px;
@@ -56,7 +58,8 @@
   position: relative;
 }
 
-.cards-icon.boxed > ul::-webkit-scrollbar {
+.cards-icon.boxed > ul::-webkit-scrollbar,
+.cards-icon.boxed > .prosemirror-editor ul::-webkit-scrollbar {
   display: none;
 }
 
@@ -194,7 +197,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cards-icon.boxed > ul {
+  .cards-icon.boxed > ul,
+  .cards-icon.boxed > .prosemirror-editor ul {
     scroll-behavior: smooth;
   }
 }
@@ -252,7 +256,9 @@
   --cards-icon-slot: 40px;
 }
 
-.cards-icon.boxed-2 > ul {
+/* stylelint-disable-next-line no-descending-specificity -- boxed and boxed-2 never share a block */
+.cards-icon.boxed-2 > ul,
+.cards-icon.boxed-2 > .prosemirror-editor ul {
   grid-template-columns: 1fr;
   gap: 35px;
   padding-top: 20px;
@@ -325,7 +331,8 @@
 }
 
 @media (width >= 600px) {
-  .cards-icon.boxed-2 > ul {
+  .cards-icon.boxed-2 > ul,
+  .cards-icon.boxed-2 > .prosemirror-editor ul {
     grid-template-columns: repeat(2, 1fr);
     gap: 35px 44px;
   }
@@ -336,7 +343,8 @@
     --cards-icon-slot: 53px;
   }
 
-  .cards-icon.boxed-2 > ul {
+  .cards-icon.boxed-2 > ul,
+  .cards-icon.boxed-2 > .prosemirror-editor ul {
     grid-template-columns: repeat(4, 1fr);
     gap: 44px;
     padding: 80px clamp(0px, calc(5vw - var(--content-gutter)), 42px) 0;
@@ -355,7 +363,8 @@
  * plain (no option): foundation tiles — small berry line icon,
  * linked heading with circled arrow, short text (source /community/)
  * ------------------------------------------------------------- */
-.cards-icon:not(.boxed, .boxed-2) > ul {
+.cards-icon:not(.boxed, .boxed-2) > ul,
+.cards-icon:not(.boxed, .boxed-2) > .prosemirror-editor ul {
   grid-template-columns: 1fr;
   gap: 30px;
   padding: 10px 0 20px;
@@ -406,7 +415,8 @@
 }
 
 @media (width >= 900px) {
-  .cards-icon:not(.boxed, .boxed-2) > ul {
+  .cards-icon:not(.boxed, .boxed-2) > ul,
+  .cards-icon:not(.boxed, .boxed-2) > .prosemirror-editor ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 70px 40px;
     padding: 35px 0 50px;

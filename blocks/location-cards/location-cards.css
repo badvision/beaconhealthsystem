@@ -162,7 +162,8 @@ main .location-cards .location-cards-card-body a:any-link {
   color: var(--beacon-blue);
 }
 
-main .location-cards .location-cards-card-body p:last-child a:any-link {
+main .location-cards .location-cards-card-body p:last-child a:any-link,
+main .location-cards .location-cards-card-body .prosemirror-editor:last-child p a:any-link {
   color: var(--beacon-orange);
 }
 

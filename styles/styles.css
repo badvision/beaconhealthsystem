@@ -555,16 +555,19 @@ main > .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content
   padding: 0;
 }
 
-main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child:has(> p:only-child > picture:only-child) {
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child:has(> p:only-child > picture:only-child),
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child:has(.prosemirror-editor:only-child picture:only-child) {
   max-width: none;
   padding: 0;
 }
 
-main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child:has(> picture:only-child) {
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child:has(> picture:only-child),
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > .prosemirror-editor:only-child p:has(> picture:only-child) {
   margin: 0;
 }
 
-main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child > picture:only-child img {
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > p:only-child > picture:only-child img,
+main > .section:is(.blue, .purple, .berry, .orange, .red) > .default-content-wrapper:only-child > .prosemirror-editor:only-child p > picture:only-child img {
   display: block;
   width: 100%;
   max-height: 510px;
@@ -580,36 +583,48 @@ main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .ora
   margin: 0 0 20px;
 }
 
-main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1:last-child {
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) h1:last-child,
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red) .prosemirror-editor:last-child h1 {
   margin-bottom: 0;
 }
 
 /* heading-only hero (emergency red, scholarships orange box): a slim band */
-main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content-wrapper:only-child > h1:only-child) {
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red):has(> .default-content-wrapper:only-child > h1:only-child),
+main > .section.breadcrumbs-container + .section:is(.blue, .purple, .berry, .orange, .red):has(.default-content-wrapper:only-child > .prosemirror-editor:only-child h1) {
   padding: 24px 0;
 }
 
 /* hero status badge: a lone icon paragraph followed by its label (neurosurgery "Accepting New Patients") */
-main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child):has(+ p) {
+main > .section.breadcrumbs-container + .section .default-content-wrapper p:has(> picture:only-child):has(+ p),
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:not(:last-child):has(p > picture:only-child) {
   display: inline-block;
   margin: 0 5px 0 0;
   vertical-align: middle;
 }
 
-main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) img {
+main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) img,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor p:has(> picture:only-child) img {
   width: 25px;
   height: auto;
 }
 
-main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) + p {
+main > .section.breadcrumbs-container + .section .default-content-wrapper > p:has(> picture:only-child) + p,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:has(p > picture:only-child) + .prosemirror-editor {
   display: inline-block;
   margin: 0;
   font-size: 18px;
   vertical-align: middle;
 }
 
+/* DA quick-edit: icon and label sit in their own .prosemirror-editor boxes (laid out above) */
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:has(p > picture:only-child) p,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor:has(p > picture:only-child) + .prosemirror-editor p {
+  margin: 0;
+}
+
 /* hero in-page anchor pills (a list of #links) */
-main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) {
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]),
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -618,19 +633,22 @@ main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:h
   list-style: none;
 }
 
-main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) > li {
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) > li,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) > li {
   padding: 5px 12px;
   border: 1px solid rgb(241 241 241 / 30%);
   border-radius: 15px;
   background-color: rgb(241 241 241 / 30%);
 }
 
-main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:any-link {
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:any-link,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) a:any-link {
   color: var(--on-color-text);
   text-decoration: none;
 }
 
-main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:hover {
+main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:has(> li > a[href^="#"]) a:hover,
+main > .section.breadcrumbs-container + .section .default-content-wrapper > .prosemirror-editor ul:has(> li > a[href^="#"]) a:hover {
   text-decoration: underline;
 }
 /* stylelint-enable no-descending-specificity */
@@ -652,23 +670,28 @@ main > .section.breadcrumbs-container + .section .default-content-wrapper > ul:h
   line-height: 1.38;
 }
 
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:first-child a:any-link {
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:first-child a:any-link,
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > .prosemirror-editor:first-child p a:any-link {
   color: #141827;
   font-weight: 700;
   text-decoration: none;
 }
 
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:not(:first-child) {
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > p:nth-child(n + 2),
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > .prosemirror-editor:nth-child(n + 2) p {
   font-size: 18px;
   line-height: 27px;
 }
 
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p {
+/* .prosemirror-editor branches: DA quick-edit; :where() keeps them below the rule above, as published */
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p,
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > :where(.prosemirror-editor:has(h1) + .prosemirror-editor) p {
   margin-bottom: 0;
   font-size: 16px;
 }
 
-.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p + p {
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > h1 + p + p,
+.event-detail main > .section.event-details-container .default-content-wrapper:first-child > :where(.prosemirror-editor:has(h1) + .prosemirror-editor + .prosemirror-editor) p {
   margin-top: 0;
   font-size: 16px;
   font-weight: 700;
@@ -771,7 +794,8 @@ main > .section.sidebar-right .default-content-wrapper h3 {
   line-height: 26px;
 }
 
-main > .section.sidebar-right .default-content-wrapper h3 + p {
+main > .section.sidebar-right .default-content-wrapper h3 + p,
+main > .section.sidebar-right .default-content-wrapper .prosemirror-editor:has(h3) + .prosemirror-editor p {
   margin: 0 0 20px;
   padding: 12px 20px 20px;
   border-radius: 0 0 15px 15px;
@@ -816,14 +840,16 @@ main > .section.location-hero > .default-content-wrapper h1 {
   line-height: 28px;
 }
 
-main > .section.location-hero > .default-content-wrapper h1 + p {
+main > .section.location-hero > .default-content-wrapper h1 + p,
+main > .section.location-hero > .default-content-wrapper .prosemirror-editor:has(h1) + .prosemirror-editor p {
   margin: 4px 0 0;
   color: var(--beacon-blue);
   font-size: 36px;
   line-height: 44px;
 }
 
-main > .section.location-hero > .default-content-wrapper h1 + p + p {
+main > .section.location-hero > .default-content-wrapper h1 + p + p,
+main > .section.location-hero > .default-content-wrapper .prosemirror-editor:has(h1) + .prosemirror-editor + .prosemirror-editor p {
   display: inline-block;
   margin: 12px 0 0;
   padding: 8px;
@@ -868,7 +894,8 @@ main > .section.location-hero .hero-banner {
     padding-top: 64px;
   }
 
-  main > .section.location-hero > .default-content-wrapper h1 + p {
+  main > .section.location-hero > .default-content-wrapper h1 + p,
+  main > .section.location-hero > .default-content-wrapper .prosemirror-editor:has(h1) + .prosemirror-editor p {
     font-size: 50px;
     line-height: 72px;
   }
@@ -1041,7 +1068,8 @@ main > .section.location-nearby .location-cards-card-body p {
   line-height: 22px;
 }
 
-main > .section.location-nearby .location-cards-card-body p:last-child a:any-link {
+main > .section.location-nearby .location-cards-card-body p:last-child a:any-link,
+main > .section.location-nearby .location-cards-card-body .prosemirror-editor:last-child p a:any-link {
   color: var(--beacon-orange);
   font-size: 18px;
 }
@@ -1103,7 +1131,8 @@ main > .section.home-hero .hero-banner .hero-banner-panel {
   background-color: rgb(0 114 152 / 92%);
 }
 
-main > .section.home-hero .hero-banner .hero-banner-panel > p:first-child {
+main > .section.home-hero .hero-banner .hero-banner-panel > p:first-child,
+main > .section.home-hero .hero-banner .hero-banner-panel > .prosemirror-editor:first-child p {
   margin: 0;
   font-size: 36px;
   font-weight: 600;
@@ -1149,7 +1178,8 @@ main > .section.home-hero .hero-banner .hero-banner-panel .button-wrapper {
     padding: 40px;
   }
 
-  main > .section.home-hero .hero-banner .hero-banner-panel > p:first-child {
+  main > .section.home-hero .hero-banner .hero-banner-panel > p:first-child,
+  main > .section.home-hero .hero-banner .hero-banner-panel > .prosemirror-editor:first-child p {
     font-size: 56px;
   }
 }
@@ -1222,7 +1252,8 @@ main > .section.home-careers a.button.secondary:any-link {
 }
 
 @media (width >= 900px) {
-  main > .section.home-wellness .cards-teaser > ul {
+  main > .section.home-wellness .cards-teaser > ul,
+  main > .section.home-wellness .cards-teaser > .prosemirror-editor ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 36px;
     padding: 0 18px;
@@ -1407,7 +1438,8 @@ main > .section.service-cards .cards-teaser p {
 }
 
 @media (width >= 900px) {
-  main > .section.service-cards .cards-teaser > ul {
+  main > .section.service-cards .cards-teaser > ul,
+  main > .section.service-cards .cards-teaser > .prosemirror-editor ul {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px 25px;
     padding: 0 15px;
@@ -1420,7 +1452,8 @@ main > .section.orange.slim:has(h3:only-child) {
   padding: 20px 0;
 }
 
-main > .section.orange.slim .default-content-wrapper h3:only-child {
+main > .section.orange.slim .default-content-wrapper h3:only-child,
+main > .section.orange.slim .default-content-wrapper .prosemirror-editor:only-child h3 {
   margin: 0;
   padding-left: 20px;
   font-size: 24px;
@@ -1545,10 +1578,12 @@ main > .section:is(.blue, .purple, .berry, .orange, .red) .columns-feature :is(h
 }
 
 /* "Related Information" band title (source div.be-block-header: Lato 28px, blue, 28px below) */
-/* stylelint-disable-next-line no-descending-specificity -- unrelated band rule above */
-main > .section.pale-blue > .default-content-wrapper:has(+ .cards-teaser-wrapper) > p:only-child {
+/* stylelint-disable no-descending-specificity -- unrelated band rule above */
+main > .section.pale-blue > .default-content-wrapper:has(+ .cards-teaser-wrapper) > p:only-child,
+main > .section.pale-blue > .default-content-wrapper:has(+ .cards-teaser-wrapper) > .prosemirror-editor:only-child p {
   margin: 0 0 28px;
   color: var(--beacon-blue);
   font-size: 28px;
   line-height: 26px;
 }
+/* stylelint-enable no-descending-specificity */

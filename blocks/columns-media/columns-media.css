@@ -526,8 +526,11 @@ main .columns-media.sidebar-red > .columns-media-row > .columns-media-text-col:l
 }
 
 /* photo-slider cell (about-us: many photos + one caption): one photo at a time in a
-   swipeable scroll-snap strip, caption pinned below (source: slick image slider) */
-body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(> p:nth-of-type(4) > picture) {
+   swipeable scroll-snap strip, caption pinned below (source: slick image slider).
+   The .prosemirror-editor branches apply only in DA quick-edit, where each paragraph is
+   wrapped in its own editor box and those boxes become the grid items. */
+body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(> p:nth-of-type(4) > picture),
+body:not(.news-article) .columns-media .columns-media-text-col.columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) {
   display: grid;
   grid-template-rows: auto auto;
   grid-template-columns: 100%;
@@ -539,19 +542,23 @@ body:not(.news-article) .columns-media .columns-media-text-col.columns-media-col
   scrollbar-width: thin;
 }
 
-body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) > p:has(> picture) {
+body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) p:has(> picture),
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) > .prosemirror-editor:has(picture),
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) .prosemirror-editor p:has(> picture) {
   grid-row: 1;
   margin: 0;
   scroll-snap-align: start;
 }
 
-body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) > p:has(> picture) img {
+body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) p:has(> picture) img,
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) .prosemirror-editor p:has(> picture) img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
-body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) > :not(p:has(> picture)) {
+body:not(.news-article) .columns-media .columns-media-collage-col:has(> p:nth-of-type(4) > picture) > :not(p:has(> picture)),
+body:not(.news-article) .columns-media .columns-media-collage-col:has(.prosemirror-editor:nth-of-type(4) picture) > :not(.prosemirror-editor:has(picture)) {
   position: sticky;
   left: 0;
   grid-row: 2;

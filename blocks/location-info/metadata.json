@@ -1,0 +1,22 @@
+{
+  "variantName": "location-info",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + table",
+    "purpose": "Shows a single location's contact details (phone, address, Get Directions button) beside its weekly hours table, highlighting today."
+  },
+  "contentPattern": {
+    "structure": "Row 1: cell 1 location details (heading, phone link, address, directions link); cell 2 (optional) Hours heading + table. Alternatively, rows of two cells Day | Hours (e.g. Mon | 8:00 AM - 5:00 PM) build the hours table automatically."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_6748080ef666"
+  ],
+  "usage": "Facility page location information section.",
+  "reuseGuidance": "Use for one location's contact and hours; use location-cards for lists of locations."
+}

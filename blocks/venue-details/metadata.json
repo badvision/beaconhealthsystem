@@ -1,0 +1,22 @@
+{
+  "variantName": "venue-details",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + video",
+    "purpose": "Event venue address with directions/website links, optional static map image and optional video"
+  },
+  "contentPattern": {
+    "structure": "rows of one cell each: address text; links (Get Directions, venue website, tel:); optional map image (wrap with a link to open the map); optional YouTube/Vimeo link that is embedded lazily"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_1ef8ff8ad082"
+  ],
+  "usage": "Venue pages (/venue/*).",
+  "reuseGuidance": "No Google Maps embed or API: use a directions link or a static map image linked to the map."
+}

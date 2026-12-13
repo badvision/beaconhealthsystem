@@ -1,0 +1,30 @@
+{
+  "status": "success",
+  "path": "venue/hall",
+  "template": "venue-detail",
+  "wiringVersion": 1,
+  "wiring": [
+    {
+      "at": 1,
+      "side": "after",
+      "style": "venue-view",
+      "blocks": [
+        {
+          "name": "event-filter",
+          "classes": "",
+          "config": {
+            "subscribe": "Google Calendar|https://g.example/feed"
+          }
+        },
+        {
+          "name": "event-list",
+          "classes": "",
+          "config": {
+            "venue": "Century Center",
+            "pageSize": "10"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "video-native",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video + button",
+    "purpose": "Self-hosted video file (mp4/webm) played with native browser controls"
+  },
+  "contentPattern": {
+    "structure": "One row: link to the video file, optional poster picture, optional caption text. YouTube/Vimeo links fall back to an iframe"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_af717726ac5d"
+  ],
+  "usage": "Short patient-story clips uploaded as media files in news posts.",
+  "reuseGuidance": "Use for uploaded video files. For YouTube/Vimeo embeds with copy use embed-video."
+}

@@ -1,0 +1,23 @@
+{
+  "variantName": "article-header",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link + image + video",
+    "purpose": "News post header with the title, published date and author byline."
+  },
+  "contentPattern": {
+    "structure": "One row, one cell (cells may be split): the post title as a heading, an optional date line (e.g. Published May 12, 2016), an optional byline (By <name>, may be a link). Missing pieces fall back to page metadata: og:title / h1, publication-date or article:published_time, author."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_81571461d663",
+    "v_0977782eeac0"
+  ],
+  "usage": "Top of every news post.",
+  "reuseGuidance": "Use only on article pages; for section/page intros use hero-banner or default content."
+}

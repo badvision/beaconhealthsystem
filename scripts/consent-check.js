@@ -1,3 +1,5 @@
+import { readConsent, publishConsent } from './consent.js';
+
 let consentedLoaded = false;
 
 /**
@@ -10,16 +12,17 @@ let consentedLoaded = false;
  * The default can be overridden with a query parameter for testing:
  *   ?consent=accept   grant consent (loads consented.js)
  *   ?consent=decline  decline consent (default behavior)
+ *   ?consent=marketing,analytics  grant the listed categories only
  *
- * @returns {boolean} true if the user has consented
+ * The state is published on the block bus as `consent-1` → `consentState` (see
+ * scripts/consent.js); this replaces the former `consent.update` window event, which had
+ * no consumer. The default (no parameter) is not a visitor decision, so consent-gated
+ * embeds keep loading as before.
+ *
+ * @returns {object} consent state
  */
-function hasConsent() {
-  const consent = new URLSearchParams(window.location.search).get('consent');
-  if (consent !== null) {
-    return ['accept', 'true', '1', 'yes'].includes(consent.toLowerCase());
-  }
-  // default: decline
-  return false;
+function currentConsent() {
+  return readConsent(window.location.search);
 }
 
 /**
@@ -32,13 +35,17 @@ function loadConsented() {
 }
 
 /**
- * Notifies listeners of the current consent state and loads consented
- * scripts if consent has been granted.
+ * Publishes the current consent state and loads consented scripts if consent has been
+ * granted.
  */
 function onConsentUpdate() {
-  const consented = hasConsent();
-  window.dispatchEvent(new CustomEvent('consent.update', { detail: { consented } }));
-  if (consented) {
+  const state = currentConsent();
+  try {
+    publishConsent(window.hlx && window.hlx.blockBus, state);
+  } catch (e) {
+    // the bus is optional: consented scripts still follow the decision
+  }
+  if (state.consented) {
     loadConsented();
   }
 }

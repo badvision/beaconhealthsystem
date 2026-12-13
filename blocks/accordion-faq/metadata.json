@@ -1,0 +1,43 @@
+{
+  "variantName": "accordion-faq",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list",
+    "purpose": "Expandable FAQ list: each question toggles its answer (native details/summary)"
+  },
+  "contentPattern": {
+    "structure": "One row per question: cell 1 = question (text or heading), cell 2 = answer (rich text, lists, links, buttons). A single-cell row uses its first heading/paragraph as the question"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "boxed",
+      "label": "Boxed"
+    },
+    {
+      "class": "boxed-2",
+      "label": "Boxed 2"
+    },
+    {
+      "class": "divided",
+      "label": "Divided"
+    }
+  ],
+  "memberVariantIds": [
+    "v_49e760c7507b",
+    "v_01bc1919a4ac",
+    "v_2f8a46aa63a9",
+    "v_7db8657d4c07",
+    "v_71b699702192"
+  ],
+  "usage": "FAQ and \"learn more\" disclosure sections on service, ER/urgent care and patient-resource pages.",
+  "reuseGuidance": "Use for any question/answer or show-more list. Pick alt (plus box, uppercase titles), boxed / boxed-2 (panel per item) or divided (ruled list with chevron). Use a tabs block instead when panels are peers rather than questions."
+}

@@ -1,0 +1,37 @@
+{
+  "variantName": "event-list",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "button",
+    "purpose": "Native list of events from a query index or sheet, with toolbar, keyword search, filters, subscribe link and empty state"
+  },
+  "contentPattern": {
+    "structure": "optional config rows (label | value): Source (index/sheet URL, default /events/query-index.json), Sheet, Limit (page size, default 10; cards default 3), Category / Venue / City (pre-filter), Subscribe (one or more calendar links: iCal/webcal/Google/Outlook), No Results (empty-state message), View All (link, cards option). Any other rows (heading, text, buttons) render as intro content above the list. Index columns: title, path, startDate, endDate, allDay, venue, city, category (comma-separated), image, description"
+  },
+  "options": [
+    {
+      "class": "related-cards",
+      "label": "Related Cards"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    }
+  ],
+  "memberVariantIds": [
+    "v_eb156c8066a8",
+    "v_85546cfc2e6f",
+    "v_1c170c8d4ee6",
+    "v_5267a2f2ced4",
+    "v_a0ae4d598441",
+    "v_19a53abda209",
+    "v_8978b7c13821-1"
+  ],
+  "usage": "Events calendar page (one events list) and related/upcoming events strips on event and service pages.",
+  "reuseGuidance": "Default = full list with Previous / Next / Today paging, Past/Upcoming toggle, search, Category/Venue/Day/Time/City filters (built from the data) and URL params (?category=, ?venue=, ?city=, ?q=, ?past=1). (related-cards) = 3 upcoming events as image cards excluding the current page. (cyan) = colour hook. No FullCalendar, rrule, moment or CDN code."
+}

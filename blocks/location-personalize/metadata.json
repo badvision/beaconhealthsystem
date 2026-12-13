@@ -1,0 +1,23 @@
+{
+  "variantName": "location-personalize",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + link",
+    "purpose": "Set My Location panel: the visitor enters a 5-digit ZIP that is stored locally (localStorage beacon-location-zip) and broadcast as a beacon:location-change window event so other blocks can personalize."
+  },
+  "contentPattern": {
+    "structure": "Row 1: heading + intro text (with privacy policy link). Optional config rows (key | value): Placeholder, Button, Current Label, Change Label, Clear Label, Error Message, Saved Message, Storage Key."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_627c9f5780dc",
+    "v_c6f4cbf58bb8"
+  ],
+  "usage": "Homepage and landing pages personalization panel.",
+  "reuseGuidance": "One per page; listen for beacon:location-change or read localStorage beacon-location-zip to personalize."
+}

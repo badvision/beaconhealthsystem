@@ -1,0 +1,74 @@
+{
+  "variantName": "cards-teaser",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "link + image + heading + text",
+    "purpose": "General teaser cards: optional image, heading, text or list, and an optional CTA link; options cover location cards, text-only service cards, tag pills, document covers and image + bullet list + CTA footer cards"
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cell 1: image (optional; omit for text-only cards). Cell 2: optional small icon, heading (linked), text and/or bullet list, optional trailing CTA link"
+  },
+  "options": [
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    },
+    {
+      "class": "yellow",
+      "label": "Yellow"
+    },
+    {
+      "class": "grey",
+      "label": "Grey"
+    },
+    {
+      "class": "light-2",
+      "label": "Light 2"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "magenta",
+      "label": "Magenta"
+    },
+    {
+      "class": "grey-2",
+      "label": "Grey 2"
+    },
+    {
+      "class": "image-red-light",
+      "label": "Image Red Light"
+    }
+  ],
+  "memberVariantIds": [
+    "v_91718191e2a1",
+    "v_4fa05a96368a",
+    "v_8e42cfca5e10",
+    "v_64d5fa77baf0",
+    "v_8978b7c13821-2",
+    "v_f4a2639eb24d-1",
+    "v_12246beaead7",
+    "v_42831be10ad1",
+    "v_78bcd00072ee",
+    "v_95de665b9ca8-1",
+    "v_b008514a3837",
+    "v_f96c7eb3c1ae"
+  ],
+  "usage": "Service and program teasers, location cards (alt), related-topic tags (grey), annual report covers (grey-2), virtual care offerings (image-red-light).",
+  "reuseGuidance": "Default teaser card block. Use cards-icon for icon-led link lists and cards-provider for provider listings."
+}

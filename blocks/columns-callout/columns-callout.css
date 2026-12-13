@@ -1,0 +1,112 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
+/* columns-callout: structural layout only; brand styling comes from the design pass */
+.columns-callout .columns-callout-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.columns-callout .columns-callout-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.columns-callout .columns-callout-media p {
+  margin: 0;
+}
+
+.columns-callout img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.columns-callout .columns-callout-card .columns-callout-media img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.columns-callout .columns-callout-body {
+  flex: 1;
+  padding: 16px 0;
+}
+
+.columns-callout .columns-callout-body > :first-child {
+  margin-top: 0;
+}
+
+.columns-callout .columns-callout-linked a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.columns-callout .columns-callout-quote blockquote {
+  margin: 0;
+}
+
+.columns-callout.red .columns-callout-media img {
+  width: auto;
+  max-width: 100%;
+}
+
+.columns-callout.red .columns-callout-body {
+  padding: 24px;
+}
+
+@media (width >= 600px) {
+  .columns-callout .columns-callout-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  .columns-callout.columns-callout-3-cols .columns-callout-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .columns-callout.columns-callout-4-cols .columns-callout-list,
+  .columns-callout.red .columns-callout-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- Beacon design pass (source: #inspire-row-4col patient-story columns) ---- */
+main .columns-callout {
+  padding: 0;
+}
+
+main .columns-callout img {
+  max-width: 100%;
+}
+
+main .columns-callout .columns-callout-media img {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+}
+
+main .columns-callout .columns-callout-body h4,
+main .columns-callout .columns-callout-body h4 a:any-link {
+  margin: 22px 0 0;
+  color: var(--beacon-blue);
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+  text-decoration: underline;
+}
+
+main .columns-callout .columns-callout-quote blockquote,
+main .columns-callout .columns-callout-body strong {
+  font-size: var(--heading-font-size-m);
+  font-weight: 900;
+  line-height: var(--heading-line-height-m);
+}
+
+@media (width >= 600px) {
+  main .columns-callout {
+    padding: 0 48px;
+  }
+}

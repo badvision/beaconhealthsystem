@@ -1,0 +1,58 @@
+{
+  "variantName": "alert-banner",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "list + link",
+    "purpose": "Site-wide, non-dismissible notice strip shown above the header or at the top of a section"
+  },
+  "contentPattern": {
+    "structure": "one or more rows, one cell each: a short notice sentence, usually with one inline link (e.g. \"Three Rivers Health Outpatient Clinic Patients: Click here for important information\"); add a colour option such as (blue) or (orange)"
+  },
+  "options": [
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "red",
+      "label": "Red"
+    },
+    {
+      "class": "cyan",
+      "label": "Cyan"
+    },
+    {
+      "class": "magenta",
+      "label": "Magenta"
+    },
+    {
+      "class": "orange",
+      "label": "Orange"
+    },
+    {
+      "class": "alt",
+      "label": "Alt"
+    },
+    {
+      "class": "purple",
+      "label": "Purple"
+    }
+  ],
+  "memberVariantIds": [
+    "v_59d7386284df",
+    "v_94634a9fe72a",
+    "v_b100c9e87dbe",
+    "v_8978b7c13821",
+    "v_95de665b9ca8",
+    "v_8a81b61dfbcc",
+    "v_0fc085f11237",
+    "v_4242afebc314"
+  ],
+  "usage": "Top-of-site or top-of-section notices; place in the nav/header fragment for site-wide use.",
+  "reuseGuidance": "Use for short notices only. It cannot be dismissed by design. Colour options are scheme hooks; brand colours are set in the design pass."
+}

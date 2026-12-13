@@ -1,0 +1,23 @@
+{
+  "variantName": "organizer-details",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "link",
+    "purpose": "Event organizer name with contact links (email, phone, website)"
+  },
+  "contentPattern": {
+    "structure": "rows of one cell each: organizer name (text or heading), then contact links (mailto:, tel:, website). Rows may also be label | value (e.g. Email | link)"
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_5172a285ab7d",
+    "v_5172a285ab7d-1"
+  ],
+  "usage": "Organizer pages (/organizer/*) and event pages listing an organizer.",
+  "reuseGuidance": "Contact type icons are chosen from the link scheme (mailto/tel/http)."
+}

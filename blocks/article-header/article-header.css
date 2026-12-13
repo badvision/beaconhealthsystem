@@ -1,0 +1,57 @@
+/* article-header: news post title + byline/date (source: h1.entry_title + div.post_info,
+   23px below the breadcrumb bar: div.post_text_inner padding-top) */
+.article-header {
+  padding-top: 23px;
+  color: var(--text-color);
+}
+
+.article-header .article-header-title {
+  margin: 0 0 15px;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 700;
+  line-height: var(--heading-line-height-xxl);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* source div.post_info: byline first, then the published date on its own line */
+.article-header .article-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 18px;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  font-weight: 500;
+  line-height: var(--body-line-height);
+}
+
+.article-header .article-header-author {
+  order: -1;
+}
+
+.article-header .article-header-author a:any-link {
+  color: inherit;
+}
+
+.article-header .article-header-author a:hover {
+  color: var(--link-hover-color);
+}
+
+.article-header .article-header-date {
+  color: #586165;
+  font-size: 0.9em;
+}
+
+.article-header .article-header-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (width >= 900px) {
+  .article-header .article-header-title {
+    line-height: 80px;
+  }
+}

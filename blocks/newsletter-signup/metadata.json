@@ -1,0 +1,20 @@
+{
+  "variantName": "newsletter-signup",
+  "baseBlock": "form",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "sparse",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + field + button",
+    "purpose": "Simple email newsletter signup that submits (GET) to the Salesforce Marketing Cloud signup page and keeps a visible fallback link to it."
+  },
+  "contentPattern": {
+    "structure": "Optional heading/text rows. A row with the signup page link (https://cloud.e.beaconhealthsystem.org/newsletter-signup) used as form action and fallback link. Optional config rows (key | value): Email Param (default email), Label, Placeholder, Button Label, Fallback Label, Target (new)."
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Footer/landing newsletter promotion.",
+  "reuseGuidance": "Use wherever the newsletter is promoted; keep the SFMC link in content, not code."
+}

@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-tiles",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "heading + text + list",
+    "purpose": "Coloured content tiles: default arranges each row as a band of tiles (mission/values), mosaic staggers tiles into two independent columns with images, videos, headings and buttons."
+  },
+  "contentPattern": {
+    "structure": "One or more rows; every cell is one tile. Default: each row is a band, a two-tile band makes the first tile wider. mosaic: cell N of every row stacks into column N with the second column staggered. A lone video link becomes a player; a rule (---) inside a tile draws a divider."
+  },
+  "options": [
+    {
+      "class": "mosaic",
+      "label": "Mosaic"
+    }
+  ],
+  "memberVariantIds": [
+    "v_4ea73b3e9cc6",
+    "v_ea0031db8b6f"
+  ],
+  "usage": "Mission / service goals / values tiles on About pages; homepage careers/excellence/community mosaic.",
+  "reuseGuidance": "Use for colour-block tiles. For image-topped cards use columns-callout or cards-* blocks."
+}

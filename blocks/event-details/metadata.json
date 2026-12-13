@@ -1,0 +1,31 @@
+{
+  "variantName": "event-details",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "dense",
+    "hasGrid": true,
+    "imagePattern": "noimg",
+    "structure": "list + link",
+    "purpose": "Single event facts: date, time, categories, venue, organizer, registration and previous/next event links"
+  },
+  "contentPattern": {
+    "structure": "optional free rows (heading, text, image) followed by label | value rows. Labels: Date, Time, Cost, Event Categories, Series (details); Venue, Address, Venue Website, Phone (venue); Organizer, Organizer Email, Organizer Phone (organizer); Map (link and/or map image); Register / Registration (link rendered as button); Previous | link and Next | link (rendered as prev/next nav). A row made only of two arrow links (« prev, next ») also becomes the nav"
+  },
+  "options": [
+    {
+      "class": "panel-venue-map",
+      "label": "Panel Venue Map"
+    }
+  ],
+  "memberVariantIds": [
+    "v_dcfb905f80d9",
+    "v_37171dba7c73",
+    "v_a83bb9273423",
+    "v_44e65d4757f2",
+    "v_a491ea6ffeac"
+  ],
+  "usage": "Single event pages (/event/*) and event series pages.",
+  "reuseGuidance": "Default renders compact inline facts (\"October 13 @ 6:00 pm\"); add (panel-venue-map) for the Details / Venue / Map three-column panel. No map API is loaded; author a map link or static map image."
+}

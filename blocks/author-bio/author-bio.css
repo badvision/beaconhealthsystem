@@ -1,0 +1,49 @@
+/* author-bio: source .author_description (WordPress post author box) */
+.author-bio {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 50%;
+  margin: 34px 0 0;
+  padding: 20px;
+  border-top: 1px solid rgb(227 227 227);
+  border-radius: 5px;
+  background-color: var(--background-color);
+  box-shadow: -1px 3px 8px 0 rgb(0 0 0 / 20%);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+  vertical-align: top;
+}
+
+.author-bio .author-bio-photo {
+  float: left;
+  padding: 0 20px 0 0;
+}
+
+.author-bio .author-bio-photo picture,
+.author-bio .author-bio-photo img {
+  display: block;
+  width: 75px;
+  height: 75px;
+}
+
+/* inline-block like the source's inline name span: sits beside the photo,
+   drops below it when the column is too narrow */
+.author-bio .author-bio-name {
+  display: inline-block;
+  margin: 0;
+  color: var(--beacon-orange);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  line-height: var(--heading-line-height-s);
+  vertical-align: top;
+}
+
+.author-bio .author-bio-text p {
+  margin: 12px 0 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+}

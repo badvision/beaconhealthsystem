@@ -1,0 +1,22 @@
+{
+  "variantName": "author-bio",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "moderate",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + text + link",
+    "purpose": "Author box at the end of news posts: photo plus About <name> heading and bio text."
+  },
+  "contentPattern": {
+    "structure": "One row: cell 1 the author photo, cell 2 the name as a heading (About is prefixed automatically when missing) and bio paragraphs. Cells may be merged or reordered; with no heading the author metadata is used."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_c434ac63a8df"
+  ],
+  "usage": "End of news posts written by a staff author.",
+  "reuseGuidance": "Use for a single person bio; for provider listings use cards-provider."
+}

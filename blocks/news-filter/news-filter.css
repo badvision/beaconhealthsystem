@@ -1,0 +1,88 @@
+/* news-filter: keyword + category/tag/author filters above (or beside) an article-list */
+.news-filter {
+  --news-filter-rule: #d5d5d5;
+
+  margin: 0 0 24px;
+  font-size: var(--body-font-size-s, 14px);
+}
+
+.news-filter[aria-busy='true'] {
+  min-height: 60px;
+}
+
+.news-filter .news-filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.news-filter .news-filter-label-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.news-filter .news-filter-keyword {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 8px;
+}
+
+.news-filter .news-filter-keyword input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--news-filter-rule);
+  font: inherit;
+}
+
+.news-filter .news-filter-keyword .button {
+  margin: 0;
+}
+
+.news-filter .news-filter-facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.news-filter .news-filter-select {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 200px;
+}
+
+.news-filter .news-filter-select label {
+  font-weight: 700;
+}
+
+.news-filter .news-filter-select select {
+  padding: 8px;
+  border: 1px solid var(--news-filter-rule);
+  font: inherit;
+}
+
+.news-filter .news-filter-reset {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--link-color, #007298);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.news-filter .news-filter-reset[hidden] {
+  display: none;
+}
+
+@media (width >= 900px) {
+  .news-filter .news-filter-keyword {
+    flex: 1 1 320px;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "variantName": "embed-video",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "video",
+    "purpose": "Embeds a YouTube/Vimeo video or another iframe-able URL (e.g. a published Google Sheet) with optional heading, copy and buttons"
+  },
+  "contentPattern": {
+    "structure": "Media row: link to the video/embed URL, optional poster picture (click to play). Rows above the media row render as a header above it; rows/cells after it render as copy below (heading, text, buttons)"
+  },
+  "options": [
+    {
+      "class": "boxed",
+      "label": "Boxed"
+    },
+    {
+      "class": "background",
+      "label": "Background"
+    },
+    {
+      "class": "boxed-grey",
+      "label": "Boxed Grey"
+    }
+  ],
+  "memberVariantIds": [
+    "v_406d5464621e",
+    "v_9c505461fe04",
+    "v_a512e43c7404",
+    "v_eae9cfd8d297"
+  ],
+  "usage": "Video Q&A sections, promotional videos with appointment CTAs, career videos and embedded spreadsheet directories.",
+  "reuseGuidance": "Use for third-party embeds. boxed = video with copy box below, boxed-grey = same on a grey panel, background = heading above an inset video on a backdrop. For self-hosted mp4 files use video-native."
+}

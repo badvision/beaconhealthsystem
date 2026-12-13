@@ -1,0 +1,239 @@
+/* stylelint-disable no-descending-specificity -- design-pass rules layer on the structural rules */
+
+/* hero-banner: structural layout only; brand colour and type come from the design pass */
+.hero-banner-container .hero-banner-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-banner {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hero-banner .hero-banner-media {
+  position: absolute;
+  inset: 0;
+  line-height: 0;
+}
+
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img,
+.hero-banner .hero-banner-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner .hero-banner-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 30px;
+  box-sizing: border-box;
+}
+
+.hero-banner .hero-banner-panel {
+  max-width: none;
+  padding: 0;
+  color: var(--background-color);
+}
+
+/* panel options keep a boxed content panel */
+.hero-banner.panel .hero-banner-panel,
+.hero-banner.panel-2 .hero-banner-panel {
+  max-width: 640px;
+  padding: 32px;
+  border-radius: 12px;
+  background-color: rgb(0 0 0 / 60%);
+}
+
+.hero-banner .hero-banner-panel > :first-child {
+  margin-top: 0;
+}
+
+.hero-banner .hero-banner-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.hero-banner .hero-banner-panel .button-wrapper {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.hero-banner.no-image .hero-banner-panel {
+  color: inherit;
+  background-color: transparent;
+}
+
+/* panel: content box on the right side */
+.hero-banner.panel .hero-banner-content {
+  justify-content: flex-end;
+}
+
+/* panel-2: content box on the left, aligned to the top */
+.hero-banner.panel-2 .hero-banner-content {
+  align-items: flex-start;
+}
+
+/* light: no boxed panel; text sits on the left over the image */
+.hero-banner.light .hero-banner-panel {
+  border-radius: 0;
+  background-color: transparent;
+}
+
+@media (width >= 900px) {
+  .hero-banner {
+    min-height: 356px;
+  }
+
+  .hero-banner .hero-banner-content {
+    padding: 40px 85px;
+  }
+}
+
+/* ---- Beacon design pass (source: blue band with background photo, e.g. Wellness newsletter) ---- */
+main .hero-banner .hero-banner-panel {
+  color: #fff;
+}
+
+main .hero-banner .hero-banner-panel :is(h1, h2, h3, h4, p) {
+  color: #fff;
+}
+
+main .hero-banner .hero-banner-panel h4 {
+  margin: 10px 0;
+  padding-bottom: 40px;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+main .hero-banner .hero-banner-panel .button-wrapper {
+  margin-top: 20px;
+}
+
+@media (width >= 900px) {
+  main .hero-banner .hero-banner-panel h4 {
+    line-height: 40px;
+  }
+}
+
+/* ---- content-page: headline-only hero (about-us, administrative fellowship) ----
+   source: 600px photo, orange rounded call-out on the right holding an h3 eyebrow + h2 */
+main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel {
+  border-radius: 18px;
+  padding: 20px;
+  background-color: var(--beacon-orange);
+}
+
+main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h3 {
+  margin: 0;
+  padding: 20px 0 10px;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h2 {
+  margin: 0;
+  padding: 0 0 20px;
+}
+
+@media (width >= 900px) {
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) {
+    min-height: 600px;
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-content {
+    justify-content: flex-end;
+    max-width: none;
+    padding: 40px 35px;
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel {
+    box-sizing: border-box;
+    width: min(714px, 50%);
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h3 {
+    font-size: 24px;
+    line-height: 44.8px;
+  }
+
+  main .hero-banner:has(.hero-banner-panel :is(h2, h3)):not(:has(.hero-banner-panel :is(h1, h4, p))) .hero-banner-panel h2 {
+    font-size: 60px;
+    line-height: 72px;
+  }
+}
+
+/* light: landing-page story header (source .inspire-hdr) — black name over a light photo and a
+   square blue "Play Full Video" button (source: 80px/700 h1, 24px button, 10px 25px padding) */
+main .hero-banner.light .hero-banner-panel :is(h1, h2, h3, h4, p) {
+  color: var(--text-color);
+}
+
+main .hero-banner.light .hero-banner-panel a:any-link {
+  display: inline-block;
+  padding: 10px 25px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--beacon-blue);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+@media (width >= 900px) {
+  main .hero-banner.light .hero-banner-panel h1 {
+    font-size: 80px;
+    line-height: 1.2;
+  }
+}
+
+/* page-top photo hero (default variant with the page h1: landing pages bone-and-joint-care,
+   cancer-care, bright-future). Source .service-hero / .about-hdr-toparea: the text box is ~45% of
+   the row (.plumb-box 576px at 1280, 40px margin + 20px padding), h1 80px line height and 15px
+   below, white buttons with berry text; the row is at least 450px tall, text centred vertically */
+@media (width >= 900px) {
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) {
+    min-height: 450px;
+  }
+
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-content {
+    max-width: none;
+    padding: 60px;
+  }
+
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel {
+    /* 45% of the full block width: the content box is the block minus 2 x 60px padding */
+    max-width: calc(45% + 54px);
+  }
+
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2) .hero-banner-panel h1 {
+    margin-bottom: 15px;
+    line-height: 80px;
+  }
+
+  /* cancer-care: phone-number subheading (source h4 28.432px / 40px, 22px margins, white links) */
+  main > .section:not(.home-hero, .location-hero) .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel h4 {
+    margin: 22px 0;
+    padding-bottom: 0;
+    font-size: var(--heading-font-size-m);
+    line-height: 40px;
+  }
+}
+
+main .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel h4 a:any-link {
+  color: #fff;
+}
+
+main .hero-banner:not(.light, .panel, .panel-2):has(.hero-banner-panel h1) .hero-banner-panel a.button.secondary {
+  color: var(--beacon-berry);
+}

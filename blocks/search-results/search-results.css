@@ -1,0 +1,38 @@
+/* search-results: Yext Answers result list (styles of the combined site-search results) */
+.search-results .search-results-status {
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.search-results .search-results-status:empty {
+  display: none;
+}
+
+.search-results .search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-results .search-results-item-title,
+.search-results .search-results-item-snippet {
+  margin: 0 0 8px;
+}
+
+.search-results .search-results-item-title {
+  font-size: var(--heading-font-size-m, 18px);
+  line-height: var(--heading-line-height-m, 28px);
+}
+
+.search-results .search-results-pagination {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.search-results .search-results-pagination .button {
+  margin: 0;
+}

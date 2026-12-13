@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "beaconhealthsystem": {
+      "previewOrg": "badvision",
+      "previewSite": "beaconhealthsystem",
+      "contentHostUrl": "https://content.da.live/badvision/beaconhealthsystem/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

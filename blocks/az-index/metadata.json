@@ -1,0 +1,22 @@
+{
+  "variantName": "az-index",
+  "baseBlock": "custom",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "heading + list",
+    "purpose": "A to Z letter index that filters an alphabetical list (e.g. Browse Services by First Letter)."
+  },
+  "contentPattern": {
+    "structure": "One row: a heading and optionally one or more bulleted lists of links. With no list, the letters filter the list items of the following section(s)."
+  },
+  "options": [],
+  "memberVariantIds": [
+    "v_381eeeb2b8bc"
+  ],
+  "usage": "Services directory page.",
+  "reuseGuidance": "Use above long alphabetical link lists."
+}

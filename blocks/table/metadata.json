@@ -1,0 +1,28 @@
+{
+  "variantName": "table",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "noimg",
+    "structure": "table",
+    "purpose": "Semantic data table (pricing, CPT codes, directories) with horizontal scrolling on narrow screens"
+  },
+  "contentPattern": {
+    "structure": "First row = column headers; each following row = one table row with one cell per column. Add the no-header token to render all rows as body rows (e.g. multi-column lists)"
+  },
+  "options": [
+    {
+      "class": "no-header",
+      "label": "No Header"
+    }
+  ],
+  "memberVariantIds": [
+    "v_4977680cb7be",
+    "v_47d383f3741f"
+  ],
+  "usage": "Price transparency / test charge tables and multi-column name lists on content pages.",
+  "reuseGuidance": "Use for genuinely tabular data. Ragged rows are padded. For side-by-side prose or images use a columns block instead."
+}

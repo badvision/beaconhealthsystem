@@ -1,0 +1,38 @@
+{
+  "variantName": "hero-banner",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "minimal",
+    "hasGrid": false,
+    "imagePattern": "large",
+    "structure": "text + link",
+    "purpose": "Full-width hero with a background image (or looping video) and a coloured content panel holding heading, intro text and buttons"
+  },
+  "contentPattern": {
+    "structure": "Row 1: background image (or a link to an .mp4 video). Row 2: content – optional eyebrow text, heading, text, button links"
+  },
+  "options": [
+    {
+      "class": "panel",
+      "label": "Panel"
+    },
+    {
+      "class": "light",
+      "label": "Light"
+    },
+    {
+      "class": "panel-2",
+      "label": "Panel 2"
+    }
+  ],
+  "memberVariantIds": [
+    "v_2f8c9607af14-2",
+    "v_93c09fc67495",
+    "v_2f8c9607af14-3",
+    "v_4797526dc7fc"
+  ],
+  "usage": "Top of the homepage, service-line landing pages and patient story pages.",
+  "reuseGuidance": "Use for page-top banners. panel puts the panel on the right, panel-2 on the left top, light drops the panel box."
+}

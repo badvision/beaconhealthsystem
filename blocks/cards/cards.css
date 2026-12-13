@@ -1,4 +1,6 @@
-.cards > ul {
+/* editor (DA quick-edit) twins: the card list sits in .prosemirror-editor, the cards stay its items */
+.cards > ul,
+.cards > .prosemirror-editor ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -7,7 +9,8 @@
   gap: 24px;
 }
 
-.cards > ul > li {
+.cards > ul > li,
+.cards > .prosemirror-editor ul > li {
   border: 1px solid #dadada;
   background-color: var(--background-color);
 }
@@ -20,8 +23,24 @@
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards > ul > li img,
+.cards > .prosemirror-editor ul > li img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* editor only: the list twins also reach lists inside a card; give those back their published look */
+.cards .prosemirror-editor li ul {
+  display: block;
+  gap: normal;
+  grid-template-columns: none;
+  margin: 12px 0;
+  padding: revert;
+  list-style: revert;
+}
+
+.cards .prosemirror-editor li ul > li {
+  border: 0;
+  background-color: transparent;
 }

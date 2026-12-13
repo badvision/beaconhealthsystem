@@ -1,0 +1,186 @@
+/* stylelint-disable no-descending-specificity -- design-pass and option rules layer on the structural rules */
+.location-cards {
+  position: relative;
+}
+
+.location-cards .location-cards-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.location-cards .location-cards-list::-webkit-scrollbar {
+  display: none;
+}
+
+.location-cards .location-cards-card {
+  flex: 0 0 min(100%, 320px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.location-cards .location-cards-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.location-cards .location-cards-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.location-cards .location-cards-card-body > * {
+  margin: 0;
+}
+
+.location-cards .location-cards-details {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.location-cards .location-cards-prev,
+.location-cards .location-cards-next {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.location-cards .location-cards-prev {
+  left: 0;
+}
+
+.location-cards .location-cards-next {
+  right: 0;
+}
+
+.location-cards .location-cards-prev::after,
+.location-cards .location-cards-next::after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  border: 2px solid currentcolor;
+  border-bottom: 0;
+  border-left: 0;
+  transform: rotate(-135deg);
+}
+
+.location-cards .location-cards-next::after {
+  transform: rotate(45deg);
+}
+
+.location-cards .location-cards-prev:disabled,
+.location-cards .location-cards-next:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.location-cards.location-cards-overflow .location-cards-prev,
+.location-cards.location-cards-overflow .location-cards-next {
+  display: block;
+}
+
+/* arrows sit outside the cards, but never past the viewport edge (100% = block width) */
+@media (width >= 900px) {
+  .location-cards .location-cards-prev {
+    left: calc(-1 * min(48px, (100vw - 100%) / 2 - 8px));
+  }
+
+  .location-cards .location-cards-next {
+    right: calc(-1 * min(48px, (100vw - 100%) / 2 - 8px));
+  }
+}
+
+/* ---- Beacon design pass (source: Yext location card slider) ---- */
+main .location-cards .location-cards-card {
+  color: var(--text-color);
+  overflow: hidden;
+  border-radius: 15px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px 0 rgb(0 0 0 / 15%);
+}
+
+main .location-cards .location-cards-card-image img {
+  height: 180px;
+  object-fit: cover;
+}
+
+main .location-cards .location-cards-card-body {
+  padding: 20px;
+}
+
+main .location-cards .location-cards-card-body h3 {
+  margin: 0 0 8px;
+  color: var(--beacon-blue);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+main .location-cards .location-cards-card-body h3 a:any-link {
+  color: inherit;
+}
+
+main .location-cards .location-cards-card-body h4 {
+  margin: 0 0 8px;
+  color: var(--beacon-orange);
+  font-size: 24px;
+  line-height: 34px;
+}
+
+main .location-cards .location-cards-card-body p {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+main .location-cards .location-cards-card-body a:any-link {
+  color: var(--beacon-blue);
+}
+
+main .location-cards .location-cards-card-body p:last-child a:any-link,
+main .location-cards .location-cards-card-body .prosemirror-editor:last-child p a:any-link {
+  color: var(--beacon-orange);
+}
+
+/* in the right sidebar (section sidebar-right) the cards stack, like the source's
+   right-column location list; no carousel controls */
+.sidebar-right .location-cards .location-cards-list {
+  flex-direction: column;
+  gap: 20px;
+  overflow: visible;
+}
+
+.sidebar-right .location-cards .location-cards-card {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+}
+
+.sidebar-right .location-cards :is(.location-cards-prev, .location-cards-next) {
+  display: none;
+}

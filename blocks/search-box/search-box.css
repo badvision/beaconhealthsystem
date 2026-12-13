@@ -1,0 +1,83 @@
+/* search-box: the Yext Answers search bar (styles of the combined site-search box) */
+.search-box .search-box-form {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.search-box .search-box-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search-box .search-box-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 48px;
+}
+
+.search-box .search-box-submit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.search-box .search-box-submit-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.search-box .search-box-submit::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+}
+
+/* ---- Beacon design pass (source: Yext Answers search bar, 'Have other questions?' band) ---- */
+main .search-box .search-box-form {
+  box-sizing: border-box;
+  max-width: 468px;
+  margin: 0 auto;
+  border: 1px solid #dcdcdc;
+  border-radius: 6.4px;
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgb(0 0 0 / 10%);
+  overflow: hidden;
+}
+
+main .search-box .search-box-form input {
+  height: 40px;
+  padding: 8px 48px 8px 16px;
+  border: 0;
+  background: transparent;
+  color: #212121;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main .search-box .search-box-submit {
+  width: 48px;
+  color: #757575;
+}

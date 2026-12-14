@@ -94,8 +94,8 @@ test('news taxonomy archives become filtered /news views', () => {
   assert.equal(r(`${SRC}/news/category/parent/child/`), '/news?category=child');
   assert.equal(r(`${SRC}/news/author/ealong/`), '/news?author=elizabeth-long');
   assert.equal(r(`${SRC}/news/location_type/emergency-room/`), 'https://search.beaconhealthsystem.org/Locations.html?query=emergency+room');
-  assert.equal(createRewriter({ pages, labels: { 'location_type:dining': 'Dining' } }).rewrite('/news/location_type/dining/').href,
-    'https://search.beaconhealthsystem.org/Locations.html?query=Dining');
+  const dining = createRewriter({ pages, labels: { 'location_type:dining': 'Dining' } }).rewrite('/news/location_type/dining/');
+  assert.equal(dining.href, 'https://search.beaconhealthsystem.org/Locations.html?query=Dining');
   assert.equal(kind(`${SRC}/news/tag/x/`), 'news-view');
 });
 

@@ -7,6 +7,8 @@ import { splitValues } from './filter-state.js';
 
 export const NEWS_DEFAULTS = {
   index: '/query-index.json',
+  // fallback sheet (generated from the imported posts) while the live index is empty or missing
+  fallback: '/news/news-index.json',
   path: '/news/',
 };
 

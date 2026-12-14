@@ -7,6 +7,8 @@ import { splitList, parseIndexDate } from './query-index.js';
 import { splitValues } from './filter-state.js';
 
 export const DEFAULT_EVENT_SOURCE = '/events/query-index.json';
+// fallback sheet (generated from the imported events) while the live index is empty or missing
+export const DEFAULT_EVENT_FALLBACK = '/events/events-index.json';
 
 /* index column aliases, first match wins */
 const FIELDS = {
@@ -161,6 +163,9 @@ export const EVENT_SCHEMA = {
 };
 
 const lower = (v) => `${v || ''}`.toLowerCase();
+/** Facet values compare as slugs: `flu-clinic`, `Flu Clinic` and `flu clinic` are the same value. */
+export const facetKey = (v) => `${v || ''}`.toLowerCase().trim().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
 
 /**
  * Does an event match a filterState? Facets: any value within a facet, all facets;
@@ -169,21 +174,21 @@ const lower = (v) => `${v || ''}`.toLowerCase();
  */
 export function eventMatches(ev, state = {}) {
   const facets = state.facets || {};
-  const want = (k) => splitValues(facets[k]).map(lower);
+  const want = (k) => splitValues(facets[k]).map(facetKey);
   const cats = want('category');
-  if (cats.length && !ev.categories.some((c) => cats.includes(lower(c)))) return false;
+  if (cats.length && !ev.categories.some((c) => cats.includes(facetKey(c)))) return false;
   const one = (k, value) => {
     const w = want(k);
-    return !w.length || w.includes(lower(value));
+    return !w.length || w.includes(facetKey(value));
   };
   if (!one('venue', ev.venue) || !one('series', ev.series) || !one('city', ev.city)) return false;
   const orgs = want('organizer');
-  if (orgs.length && !splitList(ev.organizer).some((o) => orgs.includes(lower(o)))) return false;
+  if (orgs.length && !splitList(ev.organizer).some((o) => orgs.includes(facetKey(o)))) return false;
   const days = want('day');
-  const weekday = ev.start ? lower(fmtWeekday.format(ev.start)) : '';
+  const weekday = ev.start ? facetKey(fmtWeekday.format(ev.start)) : '';
   if (days.length && !days.includes(weekday)) return false;
   const times = want('time');
-  if (times.length && (!ev.start || ev.allDay || !times.includes(lower(timeOfDay(ev.start))))) {
+  if (times.length && (!ev.start || ev.allDay || !times.includes(facetKey(timeOfDay(ev.start))))) {
     return false;
   }
   if (state.from && dayKey(ev.end || ev.start) < state.from) return false;

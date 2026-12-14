@@ -32,6 +32,21 @@ export function splitValues(value) {
   return [...new Set(list.map((v) => `${v}`.trim()).filter(Boolean))];
 }
 
+const facetSlug = (v) => `${v || ''}`.toLowerCase().trim().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
+/**
+ * The option value a facet value selects: options compare as slugs, so a deep link
+ * `?category=childbirth-classes` (or a redirected archive slug) selects "ChildBirth Classes".
+ * Returns '' when no option matches.
+ */
+export function matchOption(optionValues, value) {
+  const want = facetSlug(value);
+  if (!want) return '';
+  return [...optionValues].find((o) => o === value)
+    || [...optionValues].find((o) => facetSlug(o) === want) || '';
+}
+
 /** First non-empty param among `names` ('' when none). */
 export function readParam(params, names) {
   const p = params instanceof URLSearchParams ? params : new URLSearchParams(params || '');

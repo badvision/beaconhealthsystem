@@ -55,13 +55,34 @@ export function slug(value) {
   return `${value || ''}`.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+/** Longest document name (path segment) the content upload accepts. */
+export const MAX_SEGMENT = 100;
+
 /**
- * The document path the importer gives a source path: sanitized segments, no trailing slash,
- * no .html; the home page is `/` (written as /index).
+ * A sanitized path segment cut to MAX_SEGMENT characters at the last whole word (hyphen), so
+ * long WordPress slugs get a readable, stable name (user decision 2026-12-14; the old URLs
+ * redirect to it).
+ */
+export function limitSegment(seg) {
+  if (!seg || seg.length <= MAX_SEGMENT) return seg;
+  const cut = seg.slice(0, MAX_SEGMENT + 1);
+  const i = cut.lastIndexOf('-');
+  return (i > 0 ? cut.slice(0, i) : seg.slice(0, MAX_SEGMENT)).replace(/-+$/, '');
+}
+
+/** Applies limitSegment to every segment of a document path (`/news/…/<slug>`). */
+export function limitPath(path) {
+  return `${path || ''}`.split('/').map(limitSegment).join('/');
+}
+
+/**
+ * The document path the importer gives a source path: sanitized segments (each at most
+ * MAX_SEGMENT characters), no trailing slash, no .html; the home page is `/` (written as /index).
  */
 export function pagePath(pathname) {
   const p = `${pathname || ''}`.replace(/\.html?$/i, '');
-  const segs = p.split('/').filter(Boolean).map(sanitizeSegment).filter(Boolean);
+  const segs = p.split('/').filter(Boolean).map(sanitizeSegment).filter(Boolean)
+    .map(limitSegment);
   const out = `/${segs.join('/')}`;
   return out === '/index' ? '/' : out;
 }

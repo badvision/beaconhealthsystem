@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  createRewriter, rewriteHtml, pagePath, mapKey, sanitizeSegment,
+  createRewriter, rewriteHtml, pagePath, mapKey, sanitizeSegment, limitSegment, limitPath,
 } from '../tools/importer/links/rewrite.js';
 
 const pages = [
@@ -151,4 +151,18 @@ test('attachment pages resolve to the file; network errors are not dead; /es/lib
   assert.deepEqual(rw.rewrite('/comm_why_1/'), { href: `${SRC}/wp-content/uploads/2022/09/a.jpg`, kind: 'document', changed: true });
   assert.equal(rw.rewrite('/flaky/').kind, 'unresolved');
   assert.equal(rw.rewrite('/es/library/articles/x?content_id=1').kind, 'library');
+});
+
+test('document names over 100 characters are cut at a whole word', () => {
+  const long = 'two-beacon-health-system-hospitals-awarded-advanced-total-hip-and-total-knee-replacement-certification-from-the-joint-commission';
+  const short = 'two-beacon-health-system-hospitals-awarded-advanced-total-hip-and-total-knee-replacement';
+  assert.equal(limitSegment(long), short);
+  assert.ok(limitSegment('a'.repeat(130)).length === 100);
+  assert.equal(limitSegment('short-name'), 'short-name');
+  assert.equal(limitPath(`/news/2021/07/07/${long}`), `/news/2021/07/07/${short}`);
+  assert.equal(pagePath(`/news/2021/07/07/${long}/`), `/news/2021/07/07/${short}`);
+  // links to the old long URL resolve to the shortened page
+  const res = createRewriter({ pages: [`/news/2021/07/07/${short}`] })
+    .rewrite(`https://www.beaconhealthsystem.org/news/2021/07/07/${long}/`);
+  assert.equal(res.href, `/news/2021/07/07/${short}`);
 });

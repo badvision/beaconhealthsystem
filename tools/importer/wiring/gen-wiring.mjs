@@ -22,6 +22,7 @@ import {
   pageBindings, resolveMetaValues, normalizePagePath, rowSpecificity, isCancelRow,
 } from '../../../scripts/block-bus.js';
 import { embedCategory } from '../../../scripts/consent.js';
+import { limitPath } from '../links/rewrite.js';
 
 export const BINDING_COLUMNS = ['page', 'template', 'blockId', 'placement', 'section', 'classes'];
 export const WIRE_COLUMNS = ['page', 'template', 'sourceBlock', 'sourcePort', 'targetBlock', 'targetPort', 'transform', 'urlSync'];
@@ -486,7 +487,8 @@ function main(argv) {
   if (fs.existsSync(templatesFile)) {
     JSON.parse(fs.readFileSync(templatesFile, 'utf8')).templates.forEach((t) => t.urls.forEach((u) => {
       const url = typeof u === 'string' ? u : u.url;
-      const p = normalizePagePath(new URL(url).pathname.replace(/\/$/, '') || '/');
+      // document names over 100 characters are cut like the importer does (links/rewrite.js)
+      const p = normalizePagePath(limitPath(new URL(url).pathname.replace(/\/$/, '')) || '/');
       known.add(p);
       known.add(p.replace(/_/g, '-')); // the importer sanitizes '_' in document paths
     }));

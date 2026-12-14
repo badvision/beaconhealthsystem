@@ -1,12 +1,22 @@
 # library-index
 
-Custom **custom** block. Purpose: Phase 2 placeholder for the Health Library landing: renders first-party intro text and authored links as a simple link list, never embedding or copying licensed third-party (Mayo Clinic) content..
+Custom **custom** block. Purpose: Health Library home and section hubs: intro, the A–Z article list of a section (letter bar + cards of title and teaser; choosing a letter shows only that letter, choosing it again shows all), links to the other sections and the terms-of-use note. It never embeds or scripts third-party content (no iframes, no remote scripts).
 
 ## Authoring (Document Authoring)
 
 Model: `standalone`
 
-Single block table. Content: Rows of cells: text/heading cells become the intro; cells made of links (optionally with a short description) become the link list. Iframes, scripts and embeds are dropped..
+Single block table. Rows:
+
+| Row | Cells | Renders |
+| --- | --- | --- |
+| Intro | heading / text | intro |
+| `Filter` | `Filter` \| label (e.g. *Browse by First Letter*) | label of the letter bar |
+| Letter group | letter (e.g. `A`) \| bulleted list; each item is a link (the article) followed by its teaser | one A–Z group and its letter button |
+| Links | links, optionally each with a short description | section links |
+| Terms | link to `/library/terms-of-use` | footnote |
+
+Iframes, scripts and embeds are dropped. Articles stay on the original site until the health library itself is migrated (phase 2); the lists were restored on 2026-12-14.
 
 ## Supported variations
 

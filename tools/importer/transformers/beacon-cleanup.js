@@ -353,9 +353,8 @@ export default function transform(hookName, element, payload) {
     beforeCleanup(document, payload);
     yextPagesLocation(document);
     // Health library section hubs (/library/<section>/, /es/libreria/<seccion>/): the A-Z item
-    // list (div.beacon-index > .library-card title + teaser) is licensed Mayo Clinic (MFMER)
-    // content and is not copied; the library-index parser builds the hub shell from the h1.
-    document.querySelectorAll('.mayo-inner-page .library-main .beacon-index').forEach((el) => el.remove());
+    // list (div.beacon-index > .library-card title + teaser) is kept (user decision 2026-12-14);
+    // the library-index parser turns it into letter rows.
     // Mayo dynamic search cards embedded in Beacon pages (div.mayo-dynamic-cards: 'Health Library:
     // <term>' + slider of Mayo item titles/abstracts): the items are licensed Mayo content and are
     // not copied; only the heading stays (the library-index parser adds links to the hubs)

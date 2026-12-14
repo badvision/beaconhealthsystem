@@ -6,7 +6,7 @@ Custom **custom** block. Purpose: Native list of events from a query index or sh
 
 Model: `standalone`
 
-Single block table. Content: optional config rows (label | value): Source (index/sheet URL, default /events/query-index.json), Sheet, Limit (page size, default 10; cards default 3), Category / Venue / City (pre-filter; Category also filters the related-cards option), Subscribe (one or more calendar links: iCal/webcal/Google/Outlook), No Results (empty-state message), View All (link, cards option). Any other rows (heading, text, buttons) render as intro content above the list. Index columns: title, path, startDate, endDate, allDay, venue, city, category (comma-separated), image, description.
+Single block table. Content: optional config rows (label | value): Source (index/sheet URL, default /events/query-index.json), Fallback (sheet read when the index 404s or is empty, default /events/events-index.json; off disables), Sheet, Limit (page size, default 10; cards default 3), Category / Venue / City (pre-filter; Category also filters the related-cards option), Subscribe (one or more calendar links: iCal/webcal/Google/Outlook), No Results (empty-state message), View All (link, cards option). Any other rows (heading, text, buttons) render as intro content above the list. Index columns: title, path, startDate, endDate, allDay, venue, city, category (comma-separated), image, description.
 
 ## Supported variations
 
@@ -28,7 +28,7 @@ Shapes:
 
 - **List** (created from a binding row, or `Toolbar: off`): paging bar (previous / next / Today
   and the date range heading), month-grouped list, empty state. All filtering comes from
-  `filterState`. Binding columns: `source`, `sheet`, `pageSize` (or `limit`, default 10),
+  `filterState`. Binding columns: `source`, `fallback`, `sheet`, `pageSize` (or `limit`, default 10),
   `emptyMessage`, and the **locked pre-filters** `venue`, `organizer`, `series`, `category`,
   `city` (venue/organizer/series pages: `venue: {meta:venue}`). They are merged into every
   `filterState` and hide those filters in the wired event-filter.

@@ -10,6 +10,7 @@ Model: `wiring`, created from a `/config/wiring.json` binding row.
 | Binding column (config row) | Meaning |
 | --- | --- |
 | `index`, `sheet` | Query index for the filter options (default `/query-index.json`) |
+| `fallback` | Sheet read when the index 404s or is empty (default `/news/news-index.json`, generated from the imported posts; on localhost `/content/news/news-index.json` first); `off` disables it |
 | `path`, `template` | Scope, as on article-list (default path `/news/`) |
 | `facets` | Filters to offer: comma list of `category,tag,author` (default `category,author`) |
 | `maxOptions` | Options per filter, most frequent first (default 40) |

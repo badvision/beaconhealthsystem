@@ -18,7 +18,8 @@
 import { readKeyValueRows, indexSources, queryIndexWithFallback } from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
-  DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_SCHEMA, EVENT_LOCK_KEYS, normaliseEvent, filterOptions, eventMatches,
+  DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_SCHEMA, EVENT_LOCK_KEYS, normaliseEvent,
+  filterOptions, eventMatches,
 } from '../../scripts/events.js';
 import {
   stateFromParams, legacyParams, withoutParams, normalizeState, splitValues, toPage, withLocked,

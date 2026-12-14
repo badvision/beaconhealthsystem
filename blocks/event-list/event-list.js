@@ -21,7 +21,8 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
 import { indexSources, queryIndexWithFallback } from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
-  DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_LOCK_KEYS, normaliseEvent, zoned, sameDay, formatRange,
+  DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_LOCK_KEYS, normaliseEvent, zoned, sameDay,
+  formatRange,
   fmtDate, fmtMonth, fmtWeekday, fmtBadgeMonth, filterOptions, selectEvents,
 } from '../../scripts/events.js';
 import { pageOf, withLocked, normalizeState } from '../../scripts/filter-state.js';

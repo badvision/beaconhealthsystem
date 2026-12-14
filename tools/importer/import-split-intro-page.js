@@ -9,6 +9,7 @@ import eventListParser from './parsers/event-list.js';
 import beaconButtonsTransformer from './transformers/beacon-buttons.js';
 import beaconCleanupTransformer from './transformers/beacon-cleanup.js';
 import beaconEventsTransformer from './transformers/beacon-events.js';
+import beaconLinksTransformer from './transformers/beacon-links.js';
 import beaconNewsTransformer from './transformers/beacon-news.js';
 import beaconSectionsTransformer from './transformers/beacon-sections.js';
 import beaconWiringTransformer from './transformers/beacon-wiring.js';
@@ -205,7 +206,7 @@ const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
 // Page corrections ({sitename}-page-corrections.js, when it exists) run last.
 const correctionTransformers = [];
-const transformers = [beaconButtonsTransformer, beaconCleanupTransformer, beaconEventsTransformer, beaconNewsTransformer, beaconWiringTransformer, ...lateTransformers, ...correctionTransformers];
+const transformers = [beaconButtonsTransformer, beaconCleanupTransformer, beaconEventsTransformer, beaconLinksTransformer, beaconNewsTransformer, beaconWiringTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.
@@ -324,6 +325,8 @@ export default {
         // Wire Blocks: dynamic blocks moved to the wiring sheet (beacon-wiring transformer)
         wiringVersion: 1,
         wiring: params.wiring || [],
+        // beacon-links: links that stay on the source (unresolved / dead / unknown location)
+        unresolvedLinks: params.unresolvedLinks || [],
       },
     }, ...params.fragments];
   },

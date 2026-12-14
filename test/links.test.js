@@ -93,7 +93,9 @@ test('news taxonomy archives become filtered /news views', () => {
   assert.equal(r(`${SRC}/news/category/patient-stories/`), '/news?category=patient-stories');
   assert.equal(r(`${SRC}/news/category/parent/child/`), '/news?category=child');
   assert.equal(r(`${SRC}/news/author/ealong/`), '/news?author=elizabeth-long');
-  assert.equal(r(`${SRC}/news/location_type/dining/`), '/news?category=dining');
+  assert.equal(r(`${SRC}/news/location_type/emergency-room/`), 'https://search.beaconhealthsystem.org/Locations.html?query=emergency+room');
+  const dining = createRewriter({ pages, labels: { 'location_type:dining': 'Dining' } }).rewrite('/news/location_type/dining/');
+  assert.equal(dining.href, 'https://search.beaconhealthsystem.org/Locations.html?query=Dining');
   assert.equal(kind(`${SRC}/news/tag/x/`), 'news-view');
 });
 
@@ -117,6 +119,7 @@ test('documents, health library and other hosts', () => {
   assert.equal(r(`${SRC}/library/`), '/library', 'migrated library pages are pages');
   assert.equal(r(`${SRC}/library/terms-of-use/`), '/library/terms-of-use');
   ['https://providers.beaconhealthsystem.org/x/', 'https://locations.beaconhealthsystem.org/in/', 'https://search.beaconhealthsystem.org/',
+    // eslint-disable-next-line no-script-url
     'mailto:a@b.org', 'tel:5745551212', '#top', 'javascript:void(0)', 'https://www.google.com/maps', 'webcal://www.beaconhealthsystem.org/?ical=1']
     .forEach((href) => assert.deepEqual(rewrite(href), { href, kind: 'other', changed: false }, href));
 });
@@ -135,4 +138,17 @@ test('rewriteHtml rewrites hrefs and keeps entities', () => {
   const { html: out, stats } = rewriteHtml(html, { rewrite });
   assert.equal(out, '<p><a href="/about-us?a=1&amp;b=2">A</a> <a href="https://www.google.com/">G</a> <a class="x" href="/news">N</a></p>');
   assert.equal(stats.changed, 2);
+});
+
+test('attachment pages resolve to the file; network errors are not dead; /es/library is library', () => {
+  const rw = createRewriter({
+    pages,
+    redirects: {
+      '/comm_why_1': { finalUrl: 'https://www.beaconhealthsystem.org/wp-content/uploads/2022/09/a.jpg', status: 200 },
+      '/flaky': { finalUrl: 'chrome-error://chromewebdata/', status: 0 },
+    },
+  });
+  assert.deepEqual(rw.rewrite('/comm_why_1/'), { href: `${SRC}/wp-content/uploads/2022/09/a.jpg`, kind: 'document', changed: true });
+  assert.equal(rw.rewrite('/flaky/').kind, 'unresolved');
+  assert.equal(rw.rewrite('/es/library/articles/x?content_id=1').kind, 'library');
 });

@@ -77,7 +77,7 @@ const OFF = /^(off|none|no|false)$/i;
  */
 export function indexSources({
   source, fallback, defaultSource, defaultFallback,
-} = {}, hostname = (globalThis.location || {}).hostname) {
+} = {}, hostname = (typeof window !== 'undefined' && window.location ? window.location.hostname : '')) {
   const list = [{ url: `${source || defaultSource}`.trim(), primary: true }];
   const fb = fallback === undefined || `${fallback}`.trim() === '' ? defaultFallback : `${fallback}`.trim();
   if (fb && !OFF.test(fb)) {

@@ -11,8 +11,10 @@
  *  3. an old URL that the live source redirects (redirect map, resolved with Playwright) is
  *     resolved through its final URL: to a migrated page (2), to the external target (e.g.
  *     the Yext location pages), or kept absolute on the source when it is dead;
- *  4. news taxonomy archives (/news/tag|category|author|location_type/<slug>/) become the
- *     filtered news view (`/news?tag=…` / `?category=…` / `?author=…`, news-filter urlSync);
+ *  4. news taxonomy archives (/news/tag|category|author/<slug>/) become the filtered news view
+ *     (`/news?tag=…` / `?category=…` / `?author=…`, news-filter urlSync; the value is the slug of
+ *     the term name, which news-filter compares); /news/location_type/<slug>/ (archives of the
+ *     old location posts, now Yext) become the Yext location search for the type;
  *  5. events archive views (/events/category/<slug>/, /events/list/, /events/month/, …)
  *     become the events view (`/events?category=…`, legacy tribe params kept: event-filter
  *     maps them); iCal exports stay on the source;
@@ -26,10 +28,14 @@ export const SITE_ORIGIN = 'https://www.beaconhealthsystem.org';
 export const SITE_HOSTS = ['www.beaconhealthsystem.org', 'beaconhealthsystem.org'];
 
 const DOC_EXT = /\.(pdf|docx?|xlsx?|pptx?|csv|zip|rtf|txt|ics|jpe?g|png|gif|svg|webp|bmp|tiff?|mp4|m4v|mov|webm|mp3|wav|ogg)$/i;
+// the site's location finder (Yext Answers, the header "Locations" link)
+export const LOCATION_SEARCH = 'https://search.beaconhealthsystem.org/Locations.html';
 const NEWS_TAXONOMY = /^\/news\/(tag|category|author|location_type)\/(.+)$/;
 const EVENTS_CATEGORY = /^\/events\/category\/(.+)$/;
 const EVENTS_VIEWS = /^\/events\/((list|month|day|week|photo|map|summary|today|upcoming|past|page)(\/.*)?|\d{4}-\d{2}(-\d{2})?)$/;
 const EVENT_VIEW_WORDS = new Set(['list', 'month', 'day', 'week', 'photo', 'map', 'summary', 'today', 'upcoming', 'past', 'page', 'feed']);
+// health library (phase 2, not migrated): /library/*, /es/libreria/*, /es/library/*
+const LIBRARY = /^\/(library|es\/libreria|es\/library)(\/|$)/;
 const ICAL_PARAMS = /(^|&)(ical|outlook-ical)=/;
 
 /** Same as helix-importer FileUtils.sanitizeFilename (the importer's page path segments). */
@@ -139,12 +145,12 @@ export function createRewriter({ pages, redirects = {}, labels = {} } = {}) {
       const slugs = pageAt >= 0 ? parts.slice(0, pageAt) : parts;
       const wpSlug = slugs[slugs.length - 1];
       if (!wpSlug) return null;
-      // location_type has no news facet: the news category of the same name is the closest view
-      const facet = tax === 'location_type' ? 'category' : tax;
-      return {
-        kind: 'news-view',
-        href: `/news${query({ [facet]: filterValue(tax === 'location_type' ? 'category' : tax, wpSlug) })}`,
-      };
+      if (tax === 'location_type') {
+        // location-type archives listed /location/* posts (now Yext): the Yext location search
+        const label = labels[`location_type:${wpSlug}`] || wpSlug.replace(/-/g, ' ');
+        return { kind: 'location-search', href: `${LOCATION_SEARCH}?${new URLSearchParams({ query: label })}` };
+      }
+      return { kind: 'news-view', href: `/news${query({ [tax]: filterValue(tax, wpSlug) })}` };
     }
     if (ICAL_PARAMS.test(u.search.slice(1))) return null;
     const cat = p.match(EVENTS_CATEGORY);
@@ -174,7 +180,8 @@ export function createRewriter({ pages, redirects = {}, labels = {} } = {}) {
    * @param {string} [base] page URL relative links resolve against
    * @returns {{href: string, kind: string, changed: boolean}}
    *   kind: `other` (not same-site: untouched), `page`, `news-view`, `events-view`,
-   *   `redirect-external`, `document`, `library`, `dead`, `unresolved`
+   *   `location-search`, `redirect-external`, `document`, `library`, `location` (no known Yext
+   *   target), `dead`, `unresolved`
    */
   function rewrite(href, base) {
     const u = parseSameSite(href, base);
@@ -200,17 +207,22 @@ export function createRewriter({ pages, redirects = {}, labels = {} } = {}) {
       if (f && ok) {
         const search = withoutTracking(f.search) || u.search;
         const hash = u.hash || f.hash;
+        // WordPress attachment pages redirect to the file itself
+        if (DOC_EXT.test(f.pathname) || /^\/wp-(content|includes)\//i.test(f.pathname)) {
+          return done('document', `${SITE_ORIGIN}${f.pathname}${search}${hash}`);
+        }
         const finalPage = migrated(f.pathname);
         if (finalPage) return done('page', relative(finalPage, search, hash));
         const finalView = viewRule(new URL(`${f.pathname}${search}${hash}`, SITE_ORIGIN));
         if (finalView) return done(finalView.kind, finalView.href);
       }
       if (!ok) {
-        if (/^\/(library|es\/libreria)(\/|$)/.test(key)) return done('library', sourceUrl(u));
-        return done('dead', sourceUrl(u));
+        if (LIBRARY.test(key)) return done('library', sourceUrl(u));
+        // status 0: the source could not be loaded (network error), not known to be dead
+        return done(Number(entry.status) > 0 ? 'dead' : 'unresolved', sourceUrl(u));
       }
     }
-    if (/^\/(library|es\/libreria)(\/|$)/.test(key)) return done('library', sourceUrl(u));
+    if (LIBRARY.test(key)) return done('library', sourceUrl(u));
     if (/^\/location\//.test(key)) return done('location', sourceUrl(u));
     return done('unresolved', sourceUrl(u));
   }

@@ -43,14 +43,23 @@ const decode = (s) => `${s || ''}`.replace(/&#0?39;|&#8217;|&rsquo;/g, "'").repl
  * The redirect map as the rewriter reads it ({ finalUrl, status }). A Yext location that moved
  * or was removed lands on its city directory with status 404 (`/in/south-bend?ourl=…`); when the
  * directory itself is a page (directoryStatus 200, checked by resolve-redirects.mjs) it is the
- * target, like on the source.
+ * target, like on the source. Likewise an old provider page whose redirect ends on the provider
+ * search home (providers.…/index.html, status 404) gets the provider search root.
  */
 export function redirectsFrom(map) {
+  const entries = Object.values(map || {});
+  // an old /provider/* page lands on providers.…/index.html (status 404, the provider search is
+  // shown): the provider search root, when another old URL proves it a page (/find-a-provider)
+  const providersRoot = entries.find((e) => e && e.status === 200
+    && /^https:\/\/providers\.beaconhealthsystem\.org\/$/.test(e.finalUrl || ''));
   return Object.fromEntries(Object.entries(map || {})
     .filter(([, e]) => e && (e.finalUrl || e.status))
     .map(([k, e]) => {
       if (e.status === 404 && e.directoryStatus === 200 && e.directoryUrl) {
         return [k, { finalUrl: e.directoryUrl, status: 200 }];
+      }
+      if (e.status === 404 && providersRoot && /^https:\/\/providers\.beaconhealthsystem\.org\/(index\.html)?$/.test(e.finalUrl || '')) {
+        return [k, { finalUrl: providersRoot.finalUrl, status: 200 }];
       }
       return [k, { finalUrl: e.finalUrl || '', status: e.status || 0 }];
     }));

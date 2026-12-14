@@ -427,8 +427,8 @@ export const REDIRECTS = {
   "status": 200
  },
  "/find-a-doctor/find-a-doctor": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/find-a-provider": {
   "finalUrl": "https://providers.beaconhealthsystem.org/",
@@ -1095,84 +1095,84 @@ export const REDIRECTS = {
   "status": 200
  },
  "/provider/bryan-a-boyer-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/christiaan-n-mamczak-do": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/daniel-fulkerson-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/gregg-ebersole-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/jackie-lenfestey-demont-np": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/jared-vogler-do-2": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/jeanna-geddes-np": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/joel-post-do": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/john-h-mahon-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/jose-l-lopez-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/kevin-c-anderson-md": {
   "finalUrl": "https://www.beaconhealthsystem.org/provider/kevin-c-anderson-md/",
   "status": 410
  },
  "/provider/kristine-e-jennings-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/linda-a-mansfield-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/m-omer-toor-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/m-uzair-saqlain-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/michael-j-hall-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/michael-r-messmer-do": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/randall-j-suttor-md": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/provider/thomas-moretti-mpa-pa-c": {
   "finalUrl": "https://www.beaconhealthsystem.org/provider/thomas-moretti-mpa-pa-c/",
   "status": 404
  },
  "/provider/walter-h-halloran-md-facs": {
-  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
-  "status": 404
+  "finalUrl": "https://providers.beaconhealthsystem.org/",
+  "status": 200
  },
  "/ribbonofhope.org": {
   "finalUrl": "https://www.beaconhealthsystem.org/RibbonOfHope.org",

@@ -34,6 +34,8 @@ const NEWS_TAXONOMY = /^\/news\/(tag|category|author|location_type)\/(.+)$/;
 const EVENTS_CATEGORY = /^\/events\/category\/(.+)$/;
 const EVENTS_VIEWS = /^\/events\/((list|month|day|week|photo|map|summary|today|upcoming|past|page)(\/.*)?|\d{4}-\d{2}(-\d{2})?)$/;
 const EVENT_VIEW_WORDS = new Set(['list', 'month', 'day', 'week', 'photo', 'map', 'summary', 'today', 'upcoming', 'past', 'page', 'feed']);
+// health library (phase 2, not migrated): /library/*, /es/libreria/*, /es/library/*
+const LIBRARY = /^\/(library|es\/libreria|es\/library)(\/|$)/;
 const ICAL_PARAMS = /(^|&)(ical|outlook-ical)=/;
 
 /** Same as helix-importer FileUtils.sanitizeFilename (the importer's page path segments). */
@@ -205,17 +207,22 @@ export function createRewriter({ pages, redirects = {}, labels = {} } = {}) {
       if (f && ok) {
         const search = withoutTracking(f.search) || u.search;
         const hash = u.hash || f.hash;
+        // WordPress attachment pages redirect to the file itself
+        if (DOC_EXT.test(f.pathname) || /^\/wp-(content|includes)\//i.test(f.pathname)) {
+          return done('document', `${SITE_ORIGIN}${f.pathname}${search}${hash}`);
+        }
         const finalPage = migrated(f.pathname);
         if (finalPage) return done('page', relative(finalPage, search, hash));
         const finalView = viewRule(new URL(`${f.pathname}${search}${hash}`, SITE_ORIGIN));
         if (finalView) return done(finalView.kind, finalView.href);
       }
       if (!ok) {
-        if (/^\/(library|es\/libreria)(\/|$)/.test(key)) return done('library', sourceUrl(u));
-        return done('dead', sourceUrl(u));
+        if (LIBRARY.test(key)) return done('library', sourceUrl(u));
+        // status 0: the source could not be loaded (network error), not known to be dead
+        return done(Number(entry.status) > 0 ? 'dead' : 'unresolved', sourceUrl(u));
       }
     }
-    if (/^\/(library|es\/libreria)(\/|$)/.test(key)) return done('library', sourceUrl(u));
+    if (LIBRARY.test(key)) return done('library', sourceUrl(u));
     if (/^\/location\//.test(key)) return done('location', sourceUrl(u));
     return done('unresolved', sourceUrl(u));
   }

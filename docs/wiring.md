@@ -496,6 +496,31 @@ After a parser / transformer change: regenerate and bundle the import scripts, r
 refuses reports without wiring info (`staleReports`), so every page must have been imported
 with the Phase C scripts.
 
+## Index sources and fallback sheets
+
+The lists read the live query index first and a generated sheet when the index 404s or has no
+rows (`indexSources` / `queryIndexWithFallback` in `scripts/query-index.js`):
+
+| Blocks | Live index (config `index` / `source`) | Fallback sheet (config `fallback`) |
+| --- | --- | --- |
+| article-list, news-filter | `/query-index.json` | `/news/news-index.json` |
+| event-list, event-filter | `/events/query-index.json` | `/events/events-index.json` |
+
+- On localhost the repo copy (`/content/news/news-index.json`) is tried before the served path.
+- `fallback: off` (binding column or authored row) reads only the live index. `sheet` applies to
+  the live index only.
+- The sheets are built from the imported pages' metadata by
+  `node tools/importer/links/gen-index-sheets.mjs .` (newest first, the same columns as the index
+  definitions in `migration-work/links/query.yaml`). Regenerate after a re-import; upload them
+  to DA like the other sheets (only on request). Once publishing fills the live indexes the
+  sheets are no longer read.
+- Facet values compare as slugs (`facetKey` in `scripts/events.js`, `slug` in `scripts/news.js`,
+  `matchOption` for the selects), so `?category=childbirth-classes` (a redirected WordPress
+  archive) selects "ChildBirth Classes", and `category: flu-clinic` locks match "Flu Clinic".
+
+Internal links, the redirect map and the redirects sheet: `tools/importer/links/` (see the header
+comments of `rewrite.js` and the generators).
+
 ## Testing
 
 - `npm test`, which runs `node --test` over `test/*.test.js` (`package.json` is

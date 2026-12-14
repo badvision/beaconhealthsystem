@@ -8,15 +8,15 @@
     "hasGrid": true,
     "imagePattern": "noimg",
     "structure": "heading + text + link",
-    "purpose": "Phase 2 placeholder for the Health Library landing: renders first-party intro text and authored links as a simple link list, never embedding or copying licensed third-party (Mayo Clinic) content."
+    "purpose": "Health Library home and section hubs: intro, A-Z article list (letter filter + title/teaser cards), section links, terms note; no third-party embeds or scripts."
   },
   "contentPattern": {
-    "structure": "Rows of cells: text/heading cells become the intro; cells made of links (optionally with a short description) become the link list. Iframes, scripts and embeds are dropped."
+    "structure": "Rows: intro (heading/text); 'Filter | label'; '<letter> | list of link + teaser' per A-Z group; section links; terms link. Iframes, scripts and embeds are dropped."
   },
   "options": [],
   "memberVariantIds": [
     "v_bd084301064d"
   ],
-  "usage": "/library/ landing only.",
+  "usage": "/library/ home and the 14 library section hubs (/library/<section>, /es/libreria/<seccion>).",
   "reuseGuidance": "Phase 2 will replace this with the licensed library integration; do not paste library articles into it."
 }

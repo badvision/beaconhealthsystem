@@ -52,12 +52,36 @@ function linkP(document, href, text) {
 }
 
 /**
- * Section hub (A-Z index of licensed Mayo Clinic items: div.beacon-index-filter-row letters +
- * div.beacon-index groups of .library-card title/teaser). Only the page shell is migrated: the
- * hub's h1, links to the other library sections and the terms-of-use link. The Mayo item list
- * (titles + teasers) is licensed content and is not copied (beacon-cleanup already dropped it);
- * the 'Browse by First Letter' letters only jump into that list, so they are dropped too.
+ * Section hub (A-Z index of Mayo Clinic items: div.beacon-index-filter-row letters +
+ * div.beacon-index groups of .library-card title/teaser). User decision 2026-12-14: restore the
+ * A-Z lists (titles, teasers, links to the articles, which stay on the source until the library
+ * is migrated). Block rows: the hub's h1; `Filter | <label>` (the 'Browse by First Letter' text);
+ * one `<letter> | <ul> of <a>title</a> teaser` row per letter group; links to the other library
+ * sections; the terms-of-use link.
  */
+function groupRows(main, document) {
+  const rows = [];
+  main.querySelectorAll('.beacon-index-group').forEach((g) => {
+    const key = clean(g.getAttribute('data-key') || '').toUpperCase();
+    if (!key) return;
+    const ul = document.createElement('ul');
+    g.querySelectorAll('.library-card').forEach((card) => {
+      const a = card.querySelector('a.card-title[href], a[href]');
+      if (!a || !clean(a.textContent)) return;
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = a.getAttribute('href');
+      link.textContent = clean(a.textContent);
+      li.append(link);
+      const teaser = card.querySelector('p');
+      if (teaser && clean(teaser.textContent)) li.append(` ${clean(teaser.textContent)}`);
+      ul.append(li);
+    });
+    if (ul.children.length) rows.push([key, ul]);
+  });
+  return rows;
+}
+
 function parseHub(main, { document, url }) {
   let path = '';
   try { path = new URL(url).pathname; } catch (e) { /* keep */ }
@@ -69,6 +93,12 @@ function parseHub(main, { document, url }) {
     const h = document.createElement('h1');
     h.textContent = clean(h1.textContent);
     cells.push([h]);
+  }
+  const label = main.querySelector('.beacon-index-filter h4, .beacon-index-filter h3');
+  const groups = groupRows(main, document);
+  if (groups.length) {
+    cells.push(['Filter', clean(label && label.textContent) || (lang === 'es' ? 'Navegar por primera letra' : 'Browse by First Letter')]);
+    cells.push(...groups);
   }
   const here = path.replace(/\/?$/, '/');
   const nav = hub.sections.filter(([href]) => href !== here).map(([href, text]) => linkP(document, href, text));

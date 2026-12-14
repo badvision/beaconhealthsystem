@@ -11,6 +11,7 @@ import beaconLinksTransformer from './transformers/beacon-links.js';
 import beaconNewsTransformer from './transformers/beacon-news.js';
 import beaconSectionsTransformer from './transformers/beacon-sections.js';
 import beaconWiringTransformer from './transformers/beacon-wiring.js';
+import { limitPath } from './links/rewrite.js';
 
 const PAGE_TEMPLATE = {
   "name": "event-calendar",
@@ -226,7 +227,8 @@ export default {
     const rawPath = new URL(params.originalURL).pathname
       .replace(/\/$/, '')
       .replace(/\.html?$/, '');
-    const path = WebImporter.FileUtils.sanitizePath(rawPath === '' ? '/index' : rawPath);
+    // document names over 100 characters are cut at a whole word (links/rewrite.js limitPath)
+    const path = limitPath(WebImporter.FileUtils.sanitizePath(rawPath === '' ? '/index' : rawPath));
 
     return [{
       element: main,

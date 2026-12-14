@@ -18,10 +18,10 @@
  *  - related-cards option: a few upcoming events as cards (no toolbar, no ports used).
  */
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { queryIndex } from '../../scripts/query-index.js';
+import { indexSources, queryIndexWithFallback } from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
-  DEFAULT_EVENT_SOURCE, EVENT_LOCK_KEYS, normaliseEvent, zoned, sameDay, formatRange,
+  DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_LOCK_KEYS, normaliseEvent, zoned, sameDay, formatRange,
   fmtDate, fmtMonth, fmtWeekday, fmtBadgeMonth, filterOptions, selectEvents,
 } from '../../scripts/events.js';
 import { pageOf, withLocked, normalizeState } from '../../scripts/filter-state.js';
@@ -37,6 +37,8 @@ const CONFIG_KEYS = {
   'query-index': 'source',
   data: 'source',
   sheet: 'sheet',
+  fallback: 'fallback',
+  'fallback-sheet': 'fallback',
   limit: 'limit',
   'page-size': 'limit',
   count: 'limit',
@@ -262,10 +264,10 @@ function renderCards(block, events, config, intro) {
   const limit = parseInt(config.limit, 10) || 3;
   const here = window.location.pathname.replace(/\/$/, '');
   const now = new Date();
-  const cat = (config.category || '').toLowerCase();
+  const cat = toKey(config.category || '');
   const list = events
     .filter((e) => e.end && e.end >= now && e.path.replace(/\/$/, '') !== here)
-    .filter((e) => !cat || e.categories.some((c) => c.toLowerCase() === cat))
+    .filter((e) => !cat || e.categories.some((c) => toKey(c) === cat))
     .sort((a, b) => a.start - b.start)
     .slice(0, limit);
 
@@ -580,7 +582,12 @@ export default async function decorate(block) {
 
   let events = [];
   try {
-    const rows = await queryIndex(config.source || DEFAULT_SOURCE, { sheet: config.sheet });
+    const { rows } = await queryIndexWithFallback(indexSources({
+      source: config.source,
+      fallback: config.fallback,
+      defaultSource: DEFAULT_SOURCE,
+      defaultFallback: DEFAULT_EVENT_FALLBACK,
+    }), { sheet: config.sheet });
     events = rows.map(normaliseEvent).filter((e) => e.title || e.path);
   } catch (e) {
     // eslint-disable-next-line no-console

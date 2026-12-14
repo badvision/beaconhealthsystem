@@ -59,6 +59,67 @@ export async function queryIndex(url = '/query-index.json', { sheet, chunk = 500
   return cache.get(key);
 }
 
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]', '::1'];
+const OFF = /^(off|none|no|false)$/i;
+
+/**
+ * The URLs a list reads, in order: the live query index (`source`), then the fallback sheet
+ * (`fallback`, generated from the imported pages until publishing has filled the index).
+ * On localhost the repo copy of a sheet (`/content/<path>`) is tried before the served one.
+ * `fallback: off` (or none/no/false) disables the fallback.
+ * @param {object} opts
+ * @param {string} [opts.source] configured index (block/binding `index` or `source`)
+ * @param {string} [opts.fallback] configured fallback sheet
+ * @param {string} opts.defaultSource
+ * @param {string} [opts.defaultFallback]
+ * @param {string} [hostname] page host (default: window.location.hostname)
+ * @returns {{url: string, primary: boolean}[]}
+ */
+export function indexSources({
+  source, fallback, defaultSource, defaultFallback,
+} = {}, hostname = (globalThis.location || {}).hostname) {
+  const list = [{ url: `${source || defaultSource}`.trim(), primary: true }];
+  const fb = fallback === undefined || `${fallback}`.trim() === '' ? defaultFallback : `${fallback}`.trim();
+  if (fb && !OFF.test(fb)) {
+    const local = LOCAL_HOSTS.includes(hostname) && fb.startsWith('/') && !fb.startsWith('/content/');
+    if (local) list.push({ url: `/content${fb}`, primary: false });
+    list.push({ url: fb, primary: false });
+  }
+  return list.filter((s, i, all) => s.url && all.findIndex((o) => o.url === s.url) === i);
+}
+
+/**
+ * Reads the first source that has rows: a source that fails (e.g. the live index 404s before
+ * it is configured) or is empty (configured, nothing published yet) passes to the next.
+ * `sheet` applies to the primary index only (the fallback sheets are single sheets).
+ * Throws only when every source failed.
+ * @param {{url: string, primary: boolean}[]} sources from indexSources
+ * @param {object} [opts] queryIndex options (`sheet`, `chunk`, `max`)
+ * @returns {Promise<{rows: object[], source: string}>}
+ */
+export async function queryIndexWithFallback(sources, opts = {}) {
+  let error = null;
+  let empty = null;
+  for (let i = 0; i < sources.length; i += 1) {
+    const { url, primary } = sources[i];
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      const rows = await queryIndex(url, { ...opts, sheet: primary ? opts.sheet : undefined });
+      if (rows.length) return { rows, source: url };
+      empty = empty || url;
+    } catch (e) {
+      error = e;
+    }
+  }
+  if (empty || !error) return { rows: [], source: empty || '' };
+  throw error;
+}
+
+/** Test hook: forget cached index responses. */
+export function clearIndexCache() {
+  cache.clear();
+}
+
 /**
  * Splits a comma/semicolon separated index cell (tags, categories) into trimmed values.
  * Also accepts JSON array strings.

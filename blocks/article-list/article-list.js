@@ -13,7 +13,9 @@
  * ?page override.
  */
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { queryIndex, splitList, readKeyValueRows } from '../../scripts/query-index.js';
+import {
+  indexSources, queryIndexWithFallback, splitList, readKeyValueRows,
+} from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
   NEWS_DEFAULTS, NEWS_LOCK_KEYS, toArticle, slug, filterArticles,
@@ -335,7 +337,12 @@ export default async function decorate(block) {
 
   let articles;
   try {
-    const rows = await queryIndex(config.index || DEFAULTS.index, { sheet: config.sheet });
+    const { rows } = await queryIndexWithFallback(indexSources({
+      source: config.index || config.source,
+      fallback: config.fallback,
+      defaultSource: DEFAULTS.index,
+      defaultFallback: DEFAULTS.fallback,
+    }), { sheet: config.sheet });
     articles = rows.map(toArticle);
   } catch (e) {
     // eslint-disable-next-line no-console

@@ -12,7 +12,7 @@
  * Locked pre-filters: category/tag/author set in a wired article-list's binding (or this
  * block's own) are not offered.
  */
-import { readKeyValueRows, queryIndex } from '../../scripts/query-index.js';
+import { readKeyValueRows, indexSources, queryIndexWithFallback } from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
   NEWS_DEFAULTS, NEWS_SCHEMA, NEWS_LOCK_KEYS, toArticle, scopeArticles, articleMatches,
@@ -20,6 +20,7 @@ import {
 } from '../../scripts/news.js';
 import {
   stateFromParams, legacyParams, withoutParams, normalizeState, splitValues, toPage, withLocked,
+  matchOption,
 } from '../../scripts/filter-state.js';
 
 let instance = 0;
@@ -93,12 +94,13 @@ export default async function decorate(block) {
     input.value = state.q || '';
     Object.entries(selects).forEach(([name, select]) => {
       const value = (state.facets[name] || [])[0] || '';
-      if (value && ![...select.options].some((o) => o.value === value)) {
+      const match = matchOption([...select.options].map((o) => o.value).filter(Boolean), value);
+      if (value && !match) {
         const opt = el('option', '', value);
         opt.value = value;
         select.append(opt);
       }
-      select.value = value;
+      select.value = match || value;
     });
     reset.hidden = !state.q && !Object.values(state.facets).some((v) => v.length);
   };
@@ -156,7 +158,12 @@ export default async function decorate(block) {
   block.setAttribute('aria-busy', 'true');
   let articles = [];
   try {
-    const rows = await queryIndex(config.index || NEWS_DEFAULTS.index, { sheet: config.sheet });
+    const { rows } = await queryIndexWithFallback(indexSources({
+      source: config.index || config.source,
+      fallback: config.fallback,
+      defaultSource: NEWS_DEFAULTS.index,
+      defaultFallback: NEWS_DEFAULTS.fallback,
+    }), { sheet: config.sheet });
     articles = rows.map(toArticle);
   } catch (e) {
     // eslint-disable-next-line no-console

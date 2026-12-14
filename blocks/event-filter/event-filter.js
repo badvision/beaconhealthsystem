@@ -15,13 +15,14 @@
  * Locked pre-filters: dimensions set in the binding of a wired event-list (or this block's
  * own binding), e.g. `venue: {meta:venue}`, are not offered as filters.
  */
-import { readKeyValueRows, queryIndex } from '../../scripts/query-index.js';
+import { readKeyValueRows, indexSources, queryIndexWithFallback } from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
-  DEFAULT_EVENT_SOURCE, EVENT_SCHEMA, EVENT_LOCK_KEYS, normaliseEvent, filterOptions, eventMatches,
+  DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_SCHEMA, EVENT_LOCK_KEYS, normaliseEvent, filterOptions, eventMatches,
 } from '../../scripts/events.js';
 import {
   stateFromParams, legacyParams, withoutParams, normalizeState, splitValues, toPage, withLocked,
+  matchOption,
 } from '../../scripts/filter-state.js';
 
 let instance = 0;
@@ -191,12 +192,13 @@ export default async function decorate(block) {
     modeBtn.setAttribute('aria-pressed', past ? 'true' : 'false');
     Object.entries(selects).forEach(([name, select]) => {
       const value = (state.facets[name] || [])[0] || '';
-      if (value && ![...select.options].some((o) => o.value === value)) {
+      const match = matchOption([...select.options].map((o) => o.value).filter(Boolean), value);
+      if (value && !match) {
         const opt = el('option', '', value);
         opt.value = value;
         select.append(opt);
       }
-      select.value = value;
+      select.value = match || value;
     });
   };
 
@@ -256,7 +258,12 @@ export default async function decorate(block) {
   block.setAttribute('aria-busy', 'true');
   let events = [];
   try {
-    const rows = await queryIndex(config.source || DEFAULT_EVENT_SOURCE, { sheet: config.sheet });
+    const { rows } = await queryIndexWithFallback(indexSources({
+      source: config.source,
+      fallback: config.fallback,
+      defaultSource: DEFAULT_EVENT_SOURCE,
+      defaultFallback: DEFAULT_EVENT_FALLBACK,
+    }), { sheet: config.sheet });
     events = rows.map(normaliseEvent).filter((e) => e.title || e.path);
   } catch (e) {
     // eslint-disable-next-line no-console

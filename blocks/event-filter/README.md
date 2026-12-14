@@ -14,6 +14,7 @@ A block table with the same key/value rows also works.
 | --- | --- |
 | `source` | Events index or sheet (default `/events/query-index.json`); filter options come from it |
 | `sheet` | Sheet name of a multi-sheet source |
+| `fallback` | Sheet read when the index 404s or is empty (default `/events/events-index.json`, generated from the imported events; on localhost `/content/events/events-index.json` first); `off` disables it |
 | `facets` | Filters to offer, comma list of `category,venue,day,time,city` (default: all that have data) |
 | `subscribe` | Calendar links: `Label\|url` items separated by `;` or new lines, a JSON array of `{label,url}`, or authored links |
 | `pastToggle` / `dateRange` | `off` hides the Past events toggle / the date range |

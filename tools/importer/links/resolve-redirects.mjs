@@ -169,6 +169,20 @@ for (const [key, url] of todo) {
   await sleep(delay);
 }
 save();
+
+/* Yext 404s: a moved/removed location lands on its city directory (`/in/south-bend?ourl=…`, status
+   404 for the old page). Check the directory itself; gen-links uses it when it is a real page. */
+const yextMisses = Object.values(map).filter((e) => e.status === 404 && /^https:\/\/locations\./.test(e.finalUrl || '')
+  && /[?&]ourl=/.test(e.finalUrl) && !e.directoryStatus);
+for (const e of yextMisses) {
+  const u = new URL(e.finalUrl);
+  const dir = await load(`${u.origin}${u.pathname}`);
+  e.directoryUrl = dir.finalUrl;
+  e.directoryStatus = dir.status;
+  await sleep(delay);
+}
+if (yextMisses.length) save();
+console.log(JSON.stringify({ yextDirectories: yextMisses.length }));
 await browser.close();
 
 const summary = {};

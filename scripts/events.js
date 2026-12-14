@@ -163,8 +163,9 @@ export const EVENT_SCHEMA = {
 };
 
 const lower = (v) => `${v || ''}`.toLowerCase();
-/** Facet values compare as slugs: `flu-clinic`, `Flu Clinic` and `flu clinic` are the same value. */
-export const facetKey = (v) => `${v || ''}`.toLowerCase().trim().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-')
+/** Facet values compare as slugs (`flu-clinic`, `Flu Clinic` and `flu clinic` are one value). */
+export const facetKey = (v) => `${v || ''}`.toLowerCase().trim().replace(/&amp;/g, '&')
+  .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '');
 
 /**

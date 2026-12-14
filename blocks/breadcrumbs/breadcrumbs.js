@@ -26,7 +26,8 @@ function trailFromPath() {
     const last = i === segments.length - 1;
     crumbs.push({
       label: last ? currentTitle() || humanize(seg) : humanize(seg),
-      href: last ? '' : `${href}/`,
+      // EDS serves pages without a trailing slash
+      href: last ? '' : href,
     });
   });
   return crumbs;

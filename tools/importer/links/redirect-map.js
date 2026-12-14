@@ -10,12 +10,28 @@ export const REDIRECTS = {
   "finalUrl": "https://impact.beaconhealthsystem.org/",
   "status": 200
  },
+ "/574-256-9824": {
+  "finalUrl": "https://www.beaconhealthsystem.org/574-256-9824/",
+  "status": 404
+ },
  "/574.647.7430": {
   "finalUrl": "https://www.beaconhealthsystem.org/574.647.7430/",
   "status": 404
  },
+ "/833-317-0625": {
+  "finalUrl": "https://www.beaconhealthsystem.org/833-317-0625/",
+  "status": 404
+ },
+ "/a-story-of-survival-after-internal-decapitation": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2018/08/01/a-story-of-survival-after-internal-decapitation/",
+  "status": 200
+ },
  "/about-us/contact-us": {
   "finalUrl": "https://www.beaconhealthsystem.org/contact-us/",
+  "status": 200
+ },
+ "/about-us/patient-visitor-information/patient-privacy": {
+  "finalUrl": "https://www.beaconhealthsystem.org/patient-privacy/",
   "status": 200
  },
  "/about-us/safety-quality": {
@@ -46,6 +62,10 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/mini-medical-university-for-teens/",
   "status": 200
  },
+ "/acts-of-kindness-during-winter-storm": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2018/02/09/acts-of-kindness-during-winter-storm/",
+  "status": 200
+ },
  "/ambulatory-infusion": {
   "finalUrl": "https://www.beaconhealthsystem.org/medical-oncology/",
   "status": 200
@@ -54,12 +74,28 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/services/mental-and-behavioral-health-care/attention-deficit-hyperactivity-disorder-adhd/",
   "status": 200
  },
+ "/baby-friendly": {
+  "finalUrl": "https://www.beaconhealthsystem.org/baby-friendly/?_ga=2.258092495.496758995.1643637560-1478819460.1642014940&_gac=1.248696693.1642784292.CjwKCAiA0KmPBhBqEiwAJqKK48zUtuOs7H4fRG_VDJhaYmGNa5xFwlkQOJjJjSPKo-aLrypjefAMJhoC6R0QAvD_BwE",
+  "status": 404
+ },
  "/be-a-beacon": {
   "finalUrl": "https://www.beaconhealthsystem.org/news/2016/01/27/be-a-beacon-tip-of-the-month/",
   "status": 200
  },
+ "/beacon-childrens-hospital": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/",
+  "status": 200
+ },
+ "/beacon-childrens-hospital/art-therapy": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/art-therapy/",
+  "status": 200
+ },
  "/beacon-childrens-hospital/bereavement": {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/bereavement-2/",
+  "status": 200
+ },
+ "/beacon-childrens-hospital/car-seat-safety-program": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/car-seat-safety-program/",
   "status": 200
  },
  "/beacon-childrens-hospital/child-life-specialists": {
@@ -68,6 +104,18 @@ export const REDIRECTS = {
  },
  "/beacon-childrens-hospital/during-your-visit": {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/during-your-visit/",
+  "status": 200
+ },
+ "/beacon-childrens-hospital/education-and-resources": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/education-and-resources/",
+  "status": 200
+ },
+ "/beacon-childrens-hospital/music-therapy": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/music-therapy/",
+  "status": 200
+ },
+ "/beacon-childrens-hospital/newborn-intensive-care-unit-nicu": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/newborn-intensive-care-unit-nicu/",
   "status": 200
  },
  "/beacon-childrens-hospital/pediatric-endocrinology": {
@@ -90,24 +138,68 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/pediatric-neurology/",
   "status": 200
  },
+ "/beacon-childrens-hospital/pediatric-sleep-medicine": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/pediatric-sleep-medicine/",
+  "status": 200
+ },
  "/beacon-childrens-hospital/pulmonology": {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/pulmonology/",
+  "status": 200
+ },
+ "/beacon-childrens-hospital/rehabilitation-at-memorial-childrens-therapy-center": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-childrens-hospital/rehabilitation-at-memorial-childrens-therapy-center/",
   "status": 200
  },
  "/beacon-health-fitness": {
   "finalUrl": "https://fitness.beaconhealthsystem.org/",
   "status": 200
  },
+ "/beacon-health-fitness/organizer/beacon-sports-performance-3": {
+  "finalUrl": "chrome-error://chromewebdata/",
+  "status": 0
+ },
+ "/beacon-health-fitness/organizer/bridget-hardy-2": {
+  "finalUrl": "chrome-error://chromewebdata/",
+  "status": 0
+ },
+ "/beacon-health-fitness/organizer/del-stukel-2": {
+  "finalUrl": "chrome-error://chromewebdata/",
+  "status": 0
+ },
+ "/beacon-health-fitness/sports-performance": {
+  "finalUrl": "chrome-error://chromewebdata/",
+  "status": 0
+ },
  "/beacon-launches-online-scheduling-for-ortho-sports-med": {
   "finalUrl": "https://www.beaconhealthsystem.org/news/2018/09/25/beacon-launches-online-scheduling-for-ortho-sports-med/",
+  "status": 200
+ },
+ "/beacon-manager-named-caregiver-year": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2017/10/04/beacon-manager-named-caregiver-year/",
+  "status": 200
+ },
+ "/beacon-medical-group": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-medical-group/",
+  "status": 200
+ },
+ "/beacon-medical-group/beacon-medical-group": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-medical-group/",
   "status": 200
  },
  "/beacon-medical-group/clinical-research": {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-medical-group/clinical-research/",
   "status": 200
  },
+ "/beacon-medical-group/medical-group-practice": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend",
+  "status": 200
+ },
  "/beacon-medical-group/physician-recruitment": {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-medical-group/physician-recruitment/",
+  "status": 200
+ },
+ "/beacon-medical-transport": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-medical-transport/",
   "status": 200
  },
  "/beacon-medical-transport/memorial-medflight": {
@@ -150,6 +242,18 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/news/2018/06/19/beacon-welcomes-community-hospital-of-bremen/",
   "status": 200
  },
+ "/board-of-directors": {
+  "finalUrl": "https://www.beaconhealthsystem.org/leadership/",
+  "status": 200
+ },
+ "/body": {
+  "finalUrl": "https://www.beaconhealthsystem.org/ready-to-serve/",
+  "status": 200
+ },
+ "/breasts": {
+  "finalUrl": "https://www.beaconhealthsystem.org/ready-to-serve/",
+  "status": 200
+ },
  "/business-services/courier-services": {
   "finalUrl": "https://www.beaconhealthsystem.org/courier-services/",
   "status": 200
@@ -160,6 +264,10 @@ export const REDIRECTS = {
  },
  "/cancer-care-team": {
   "finalUrl": "https://www.beaconhealthsystem.org/cancer-care/",
+  "status": 200
+ },
+ "/cancer-patient-gets-last-wish-at-elkhart-general": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2018/03/08/cancer-patient-gets-last-wish-at-elkhart-general/",
   "status": 200
  },
  "/cancer-services-and-procedures": {
@@ -174,11 +282,63 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/cardiologists-2/",
   "status": 200
  },
+ "/careers/current-associates": {
+  "finalUrl": "https://www.beaconhealthsystem.org/Careers/Current-Associates/",
+  "status": 404
+ },
+ "/careers/current-associates/be-a-beacon": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2016/01/27/be-a-beacon-tip-of-the-month/",
+  "status": 200
+ },
+ "/chanetwork.com": {
+  "finalUrl": "https://www.beaconhealthsystem.org/chanetwork.com",
+  "status": 404
+ },
  "/chemotherapy": {
   "finalUrl": "https://www.beaconhealthsystem.org/medical-oncology/",
   "status": 200
  },
+ "/classes-and-events/stop-the-bleed": {
+  "finalUrl": "https://www.beaconhealthsystem.org/classes-and-events/stop-the-bleed/",
+  "status": 404
+ },
+ "/colorsforkids5k.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/ColorsForKids5K.org",
+  "status": 404
+ },
+ "/comm_why_1200x628_202208_1": {
+  "finalUrl": "https://www.beaconhealthsystem.org/wp-content/uploads/2022/09/COMM_Why_1200x628_202208_1.jpg",
+  "status": 200
+ },
+ "/comm_why_1200x628_202208_2": {
+  "finalUrl": "https://www.beaconhealthsystem.org/wp-content/uploads/2022/09/COMM_Why_1200x628_202208_2.jpg",
+  "status": 200
+ },
+ "/comm_why_1200x628_202208_3": {
+  "finalUrl": "https://www.beaconhealthsystem.org/wp-content/uploads/2022/09/COMM_Why_1200x628_202208_3.jpg",
+  "status": 200
+ },
  "/community-impact": {
+  "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/community-impact/2018/09/27/baby-me-tobacco-free": {
+  "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/community-impact/venue/amc-classic-elkhart-14": {
+  "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/community-impact/venue/amc-south-bend-16": {
+  "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/community-impact/venue/bremen-high-school": {
+  "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/community-impact/venue/century-center": {
   "finalUrl": "https://impact.beaconhealthsystem.org/",
   "status": 200
  },
@@ -186,20 +346,48 @@ export const REDIRECTS = {
   "finalUrl": "https://impact.beaconhealthsystem.org/",
   "status": 200
  },
+ "/community-impact/venue/elkhart-health-and-aquatics-center": {
+  "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
  "/community-impact/venue/memorial-hospital": {
   "finalUrl": "https://impact.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/community-wellness/symposiums-lectures/2017-mary-morris-leighton-lecture": {
+  "finalUrl": "https://www.beaconhealthsystem.org/community-wellness/symposiums-lectures/2017-mary-morris-leighton-lecture/",
+  "status": 404
+ },
+ "/connect/flu-symptoms": {
+  "finalUrl": "https://www.beaconhealthsystem.org/flu-symptoms/",
   "status": 200
  },
  "/coronavirus": {
   "finalUrl": "https://coronavirus.beaconhealthsystem.org/",
   "status": 404
  },
+ "/default.aspx": {
+  "finalUrl": "https://www.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/doctor-reflects-on-life-after-cardiac-arrhythmia": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2018/10/11/doctor-reflects-on-life-after-cardiac-arrhythmia/",
+  "status": 200
+ },
  "/electroconvulsive-therapy": {
   "finalUrl": "https://www.beaconhealthsystem.org/mental-and-behavioral-health-care/",
   "status": 200
  },
+ "/elkhart-general-hospital/about-elkhart-general-hospital/daisy-award": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2015/08/17/daisy-award-winners/",
+  "status": 200
+ },
  "/elkhart-health-aquatics": {
   "finalUrl": "https://www.beaconhealthsystem.org/elkhart-health-aquatics/?_ga=2.235174402.2099293129.1621265864-1244590358.1618594204&_gac=1.128260606.1620331790.Cj0KCQjwp86EBhD7ARIsAFkgakgIQ_owjNsVgi3jzeH90Aqx8k4ddfIVCTV5jRIW50EpEIKnYWGsMcMaAlQcEALw_wcB",
+  "status": 200
+ },
+ "/elkhart-health-aquatics/embed": {
+  "finalUrl": "https://www.beaconhealthsystem.org/elkhart-health-aquatics/embed/",
   "status": 200
  },
  "/es/library/articles/terms-of-use-for-licensed-content": {
@@ -230,6 +418,18 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/events/category/child-birth-classes/childbirth-tours/",
   "status": 200
  },
+ "/face-and-neck": {
+  "finalUrl": "https://www.beaconhealthsystem.org/ready-to-serve/",
+  "status": 200
+ },
+ "/family-medicine-residency": {
+  "finalUrl": "https://residency.beaconhealthsystem.org/",
+  "status": 200
+ },
+ "/find-a-doctor/find-a-doctor": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
  "/find-a-provider": {
   "finalUrl": "https://providers.beaconhealthsystem.org/",
   "status": 200
@@ -249,6 +449,10 @@ export const REDIRECTS = {
  "/for-current-associates/education": {
   "finalUrl": "https://www.beaconhealthsystem.org/for-current-associates/voluntary-benefits/education/",
   "status": 200
+ },
+ "/for-current-associates/gem": {
+  "finalUrl": "https://www.beaconhealthsystem.org/?page_id=19393",
+  "status": 404
  },
  "/for-current-associates/health": {
   "finalUrl": "https://www.beaconhealthsystem.org/associate-resources/health/",
@@ -286,7 +490,35 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/gallery/nggallery/hearts-of-gold-mall-walk-2014/hearts-of-gold-2014/",
   "status": 404
  },
+ "/gallery/nggallery/pet-photo-contest-2014/pet-photo-contest-2014": {
+  "finalUrl": "https://www.beaconhealthsystem.org/gallery/nggallery/pet-photo-contest-2014/pet-photo-contest-2014/",
+  "status": 404
+ },
+ "/gallery/nggallery/sunburst-2014/sunburst-2014": {
+  "finalUrl": "https://www.beaconhealthsystem.org/gallery/nggallery/sunburst-2014/sunburst-2014/",
+  "status": 404
+ },
+ "/gem": {
+  "finalUrl": "https://www.beaconhealthsystem.org/?page_id=19393",
+  "status": 404
+ },
+ "/glitter-and-give": {
+  "finalUrl": "https://www.beaconhealthsystem.org/glitter-and-give/",
+  "status": 404
+ },
+ "/golfmichiana.com": {
+  "finalUrl": "https://www.beaconhealthsystem.org/golfmichiana.com",
+  "status": 404
+ },
+ "/happily-ever-after-er-serves-as-wedding-chapel-for-mishawaka-couple": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2016/11/02/happily-ever-after-er-serves-as-wedding-chapel-for-mishawaka-couple/",
+  "status": 200
+ },
  "/heart-and-vascular-care": {
+  "finalUrl": "https://www.beaconhealthsystem.org/heart-vascular-stroke-care/",
+  "status": 200
+ },
+ "/heart-and-vascular-care/heart-and-vascular-care": {
   "finalUrl": "https://www.beaconhealthsystem.org/heart-vascular-stroke-care/",
   "status": 200
  },
@@ -294,33 +526,397 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/mitral-and-tricuspid-valve-clips/",
   "status": 200
  },
+ "/home-care/compassionate-caregivers/compassionate-caregivers": {
+  "finalUrl": "https://www.beaconhealthsystem.org/home-care/compassionate-caregivers/compassionate-caregivers/",
+  "status": 404
+ },
+ "/idealbeachtri.com": {
+  "finalUrl": "https://www.beaconhealthsystem.org/IdealBeachTri.com",
+  "status": 404
+ },
+ "/kbrassell@beaconhealthsystem.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/kbrassell@beaconhealthsystem.org",
+  "status": 404
+ },
  "/know-my-risk": {
   "finalUrl": "https://www.beaconhealthsystem.org/know-my-risk/",
   "status": 404
  },
+ "/kreg-gruber-transformative-thinker-trusted-colleague": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2017/09/19/kreg-gruber-transformative-thinker-trusted-colleague/",
+  "status": 200
+ },
  "/leadership-resources": {
   "finalUrl": "https://www.beaconhealthsystem.org/leadership-resources/",
+  "status": 404
+ },
+ "/leightonlecture": {
+  "finalUrl": "https://www.beaconhealthsystem.org/LeightonLecture/",
   "status": 404
  },
  "/location/b-b-e": {
   "finalUrl": "https://www.beaconhealthsystem.org/location/b-b-e/",
   "status": 200
  },
+ "/location/b-b-e-express": {
+  "finalUrl": "https://www.beaconhealthsystem.org/location/b-b-e-express/",
+  "status": 200
+ },
  "/location/beacon-childrens-hospital": {
   "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-childrens-hospital",
+  "status": 200
+ },
+ "/location/beacon-cleveland-road-south-bend-in": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-cleveland-road?_ga=2.64064367.1989679555.1624902658-97892642.1619633952&_gac=1.220457834.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-fulton-street-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-ent-and-audiology-elkhart",
+  "status": 200
+ },
+ "/location/beacon-granger-hospital": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/beacon-granger-hospital",
+  "status": 200
+ },
+ "/location/beacon-health-fitness-granger": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/beacon-health-fitness-granger",
+  "status": 200
+ },
+ "/location/beacon-health-fitness-mishawaka": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/beacon-health-fitness-granger",
+  "status": 200
+ },
+ "/location/beacon-health-fitness-south-bend": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend",
+  "status": 200
+ },
+ "/location/beacon-medical-group-advanced-cardiovascular-specialists-riverpointe": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-advanced-cardiovascular-specialists-riverpointe",
+  "status": 200
+ },
+ "/location/beacon-medical-group-ambulatory-infusion-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-ambulatory-infusion-center",
   "status": 200
  },
  "/location/beacon-medical-group-behavioral-health-south-bend": {
   "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-behavioral-health-south-bend",
   "status": 200
  },
+ "/location/beacon-medical-group-bremen": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/bremen/beacon-medical-group-bremen",
+  "status": 200
+ },
+ "/location/beacon-medical-group-bristol": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/bristol/beacon-medical-group-bristol?_ga=2.105941187.1989679555.1624902658-97892642.1619633952&_gac=1.258140920.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-cardiothoracic-surgery-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-cardiothoracic-surgery-elkhart",
+  "status": 200
+ },
+ "/location/beacon-medical-group-critical-kids-2": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-childrens-hospital-critical-kids",
+  "status": 200
+ },
+ "/location/beacon-medical-group-e-blair-warner": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-e.-blair-warner?_ga=2.5384435.1989679555.1624902658-97892642.1619633952&_gac=1.186787546.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-edwardsburg": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/mi",
+  "status": 200
+ },
+ "/location/beacon-medical-group-elkhart-east": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-elkhart-east?_ga=2.32197758.1989679555.1624902658-97892642.1619633952&_gac=1.21032521.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-goshen-center-for-family-practice": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/goshen/beacon-medical-group-goshen-center-for-family-practice?_ga=2.267087822.1989679555.1624902658-97892642.1619633952&_gac=1.247211638.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-goshen-family-medicine-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/goshen/beacon-medical-group-goshen-family-medicine-center?_ga=2.97092831.1989679555.1624902658-97892642.1619633952&_gac=1.48898644.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-ireland-road": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-ireland-road?_ga=2.262169804.1989679555.1624902658-97892642.1619633952&_gac=1.20195914.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-kidney-hypertension-navarre": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-kidney-hypertension",
+  "status": 200
+ },
+ "/location/beacon-medical-group-laporte": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/la-porte/beacon-medical-group-la-porte?_ga=2.32006526.1989679555.1624902658-97892642.1619633952&_gac=1.114429685.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-main-street": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/beacon-medical-group-main-street",
+  "status": 200
+ },
+ "/location/beacon-medical-group-main-street-suite-100": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger",
+  "status": 200
+ },
+ "/location/beacon-medical-group-maternal-fetal-medicine": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend",
+  "status": 200
+ },
+ "/location/beacon-medical-group-middlebury": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/middlebury/beacon-medical-group-middlebury?_ga=2.97092831.1989679555.1624902658-97892642.1619633952&_gac=1.48898644.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-midwifery-centered-care": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-midwifery-centered-care",
+  "status": 200
+ },
+ "/location/beacon-medical-group-nappanee": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/nappanee",
+  "status": 200
+ },
+ "/location/beacon-medical-group-north-central-neurosurgery-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-north-central-neurosurgery-elkhart",
+  "status": 200
+ },
+ "/location/beacon-medical-group-north-central-neurosurgery-south-bend": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-north-central-neurosurgery-south-bend",
+  "status": 200
+ },
+ "/location/beacon-medical-group-obstetrics-gynecology-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart",
+  "status": 200
+ },
+ "/location/beacon-medical-group-oncology-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-cancer-care-elkhart",
+  "status": 200
+ },
+ "/location/beacon-medical-group-pediatric-hematology-oncology": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-pediatric-hematology/oncology",
+  "status": 200
+ },
+ "/location/beacon-medical-group-pediatric-multi-specialty": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-pediatric-multi-specialty",
+  "status": 200
+ },
+ "/location/beacon-medical-group-pediatrics-bristol-street": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-pediatrics-bristol-street?_ga=2.1065073.1989679555.1624902658-97892642.1619633952&_gac=1.27984590.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-pediatrics-goshen": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/goshen/beacon-medical-group-pediatrics-goshen?_ga=2.267087822.1989679555.1624902658-97892642.1619633952&_gac=1.247211638.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-pediatrics-ireland-road": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/beacon-medical-group-pediatrics-ireland-road",
+  "status": 200
+ },
+ "/location/beacon-medical-group-pediatrics-main-street": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/beacon-medical-group-pediatrics-main-street",
+  "status": 200
+ },
+ "/location/beacon-medical-group-rheumatology-main-street": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/beacon-rheumatology",
+  "status": 200
+ },
+ "/location/beacon-medical-group-schwartz-wiekamp": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/mishawaka/beacon-medical-group-schwartz-wiekamp?_ga=2.262889548.1989679555.1624902658-97892642.1619633952&_gac=1.221382250.1624301336.CjwKCAjw8cCGBhB6EiwAgORey8_mVcdMb_vD3aOLg16mF1IkADGwW5VX85A5n2OAwDlSAuGzYS-LSBoCcEIQAvD_BwE",
+  "status": 200
+ },
+ "/location/beacon-medical-group-sleep-medicine-elkhart-east": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-medical-group-sleep-medicine",
+  "status": 200
+ },
+ "/location/beacon-medical-group-specialties-mishawaka": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/mishawaka",
+  "status": 200
+ },
+ "/location/beacon-medical-group-wakarusa": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in",
+  "status": 200
+ },
+ "/location/beacon-occupational-health-bristol-street": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart",
+  "status": 200
+ },
+ "/location/beacon-occupational-health-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/beacon-occupational-health-elkhart",
+  "status": 200
+ },
+ "/location/beacon-occupational-health-goshen": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/goshen/beacon-occupational-health-goshen",
+  "status": 200
+ },
+ "/location/community-health-alliance": {
+  "finalUrl": "https://www.beaconhealthsystem.org/location/community-health-alliance/",
+  "status": 200
+ },
+ "/location/community-hospital-of-bremen": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/bremen/community-hospital-of-bremen",
+  "status": 200
+ },
+ "/location/community-hospital-of-bremen-radiology": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/bremen/community-hospital-of-bremen-radiology",
+  "status": 200
+ },
+ "/location/elkhart-general-anticoagulation-clinic": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-anticoagulation-clinic",
+  "status": 200
+ },
+ "/location/elkhart-general-blood-donor-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart",
+  "status": 200
+ },
+ "/location/elkhart-general-breast-care-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-breast-care-center",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-cardiac-rehabilitation": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-cardiac-rehabilitation",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-center-cardiac-care": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-center-for-cardiac-care",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-center-joint-replacement": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-center-for-joint-replacement",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-diabetes-program": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-emergency-department": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-emergency-department",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-outpatient-pharmacy": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-outpatient-pharmacy",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-outpatient-rehabilitation-services": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-outpatient-rehabilitation-services",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-pediatrics-unit": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-pediatrics-unit",
+  "status": 200
+ },
+ "/location/elkhart-general-hospital-radiology": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-hospital-radiology",
+  "status": 200
+ },
+ "/location/elkhart-general-outpatient-nutrition": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-outpatient-nutrition?_ga=2.95316316.1946245740.1632139313-2139222816.1621425689",
+  "status": 200
+ },
+ "/location/elkhart-general-sleep-disorder-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-sleep-disorder-center",
+  "status": 200
+ },
+ "/location/elkhart-general-surgery-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-general-surgery-center",
+  "status": 200
+ },
+ "/location/elkhart-health-and-aquatics": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart/elkhart-health-aquatics",
+  "status": 200
+ },
  "/location/epworth-hospital": {
   "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-epworth-center",
+  "status": 200
+ },
+ "/location/franciscan-beacon-hospital": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/la-porte",
+  "status": 200
+ },
+ "/location/memorial-childrens-therapy-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-childrens-therapy-center",
+  "status": 200
+ },
+ "/location/memorial-hospital": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-hospital",
+  "status": 200
+ },
+ "/location/memorial-hospital-cardiopulmonary-rehabilitation": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-hospital-cardiopulmonary-rehabilitation",
+  "status": 200
+ },
+ "/location/memorial-hospital-ortho-neuro-patient-care-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-hospital-ortho-neuro-patient-care-center",
+  "status": 200
+ },
+ "/location/memorial-hospital-outpatient-infusion-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-hospital-outpatient-infusion-center",
+  "status": 200
+ },
+ "/location/memorial-hospital-surgical-services": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-hospital-surgical-services",
+  "status": 200
+ },
+ "/location/memorial-leighton-heart-vascular-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-leighton-heart-and-vascular-center",
   "status": 200
  },
  "/location/memorial-leighton-trauma-center": {
   "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-leighton-trauma-center",
   "status": 200
+ },
+ "/location/memorial-lighthouse-imaging-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/memorial-lighthouse-imaging-center",
+  "status": 200
+ },
+ "/location/memorial-lymphedema-edema-clinic": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/granger/memorial-lymphedema-and-edema-clinic",
+  "status": 200
+ },
+ "/location/memorial-outpatient-therapy-services": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend",
+  "status": 200
+ },
+ "/location/memorial-regional-breast-care-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-regional-breast-care-center",
+  "status": 200
+ },
+ "/location/memorial-regional-rehabilitation-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-hospital-inpatient-rehabilitation-services",
+  "status": 200
+ },
+ "/location/memorial-sleep-disorders-center": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend",
+  "status": 200
+ },
+ "/location/memorial-women-children-services": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/memorial-women-children-services",
+  "status": 200
+ },
+ "/location/navarre-radiology": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/navarre-radiology",
+  "status": 200
+ },
+ "/location/neurohospitalists-elkhart-general": {
+  "finalUrl": "https://www.beaconhealthsystem.org/location/neurohospitalists-elkhart-general/",
+  "status": 200
+ },
+ "/location/paragon-clinic": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/south-bend/paragon-clinic",
+  "status": 200
+ },
+ "/location/thoracic-oncology-clinic-elkhart": {
+  "finalUrl": "https://locations.beaconhealthsystem.org/in/elkhart",
+  "status": 200
+ },
+ "/medical-group": {
+  "finalUrl": "https://www.beaconhealthsystem.org/beacon-medical-group/",
+  "status": 200
+ },
+ "/medical-group/providers/elizabeth-hay-md": {
+  "finalUrl": "https://www.beaconhealthsystem.org/medical-group/providers/elizabeth-hay-md/",
+  "status": 404
  },
  "/medical-professionals": {
   "finalUrl": "https://www.beaconhealthsystem.org/medical-professionals/",
@@ -350,32 +946,112 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/urgent-care/",
   "status": 200
  },
+ "/memorial-hospital/about-memorial-hospital/the-daisy-award-for-extraordinary-nurses": {
+  "finalUrl": "https://www.beaconhealthsystem.org/the-daisy-award-for-extraordinary-nurses/",
+  "status": 200
+ },
  "/memorial-leighton-trauma-center": {
   "finalUrl": "https://www.beaconhealthsystem.org/emergency-and-trauma-care/",
   "status": 200
+ },
+ "/michianawomensshow.com": {
+  "finalUrl": "https://www.beaconhealthsystem.org/MichianaWomensShow.com",
+  "status": 404
  },
  "/mitraclip-repair-for-leaky-heart-valves": {
   "finalUrl": "https://www.beaconhealthsystem.org/mitral-and-tricuspid-valve-clips/",
   "status": 200
  },
+ "/news/2014/09/11/law-and-order": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2014/09/11/law-and-order/?_ga=2.173914790.483021957.1642448645-1478819460.1642014940&_gac=1.81230309.1642620311.Cj0KCQiAip-PBhDVARIsAPP2xc2p-QV4a64bjnWroR8cYcZhsnSfBNULHQCiibhAGjsnDNuIxUZDgjgaArZJEALw_wcB",
+  "status": 404
+ },
  "/news/2021/07/07/two-beacon-health-system-hospitals-awarded-advanced-total-hip-and-total-knee-replacement-accreditation-from-the-joint-commission": {
   "finalUrl": "https://www.beaconhealthsystem.org/news/2021/07/07/two-beacon-health-system-hospitals-awarded-advanced-total-hip-and-total-knee-replacement-certification-from-the-joint-commission/",
   "status": 200
  },
+ "/news/2021/10/29/memorial-hospital-president-bestows-traditional-military-coins-on-indiana-national-guard-team-for-its-support": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2021/10/29/memorial-hospital-president-bestows-traditional-military-coins-on-indiana-national-guard-team-for-its-support/",
+  "status": 404
+ },
  "/news/2023/06/28/we-can-deal-with-this-couple-leans-on-each-other-and-beacon-cancer-care-team-following-stage-4-cancer-diagnosis": {
   "finalUrl": "https://www.beaconhealthsystem.org/news/2023/06/28/we-can-deal-with-this-couple-leans-on-each-other-and-beacon-cancer-care-team-following-stage-4-cancer-diagnosis/",
+  "status": 404
+ },
+ "/news/location_type/dining": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/dining/",
+  "status": 200
+ },
+ "/news/location_type/emergency-room": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/emergency-room/",
+  "status": 200
+ },
+ "/news/location_type/family-practice": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/family-practice/",
+  "status": 200
+ },
+ "/news/location_type/fitness-center": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/fitness-center/",
+  "status": 200
+ },
+ "/news/location_type/gift-shop": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/gift-shop/",
+  "status": 200
+ },
+ "/news/location_type/hospital": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/hospital/",
+  "status": 200
+ },
+ "/news/location_type/rehabilitation-center": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/rehabilitation-center/",
+  "status": 200
+ },
+ "/news/location_type/specialists": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/specialists/",
+  "status": 200
+ },
+ "/news/location_type/trauma-center": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/location_type/trauma-center/",
+  "status": 200
+ },
+ "/news/news-article": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/news-article?news=1087",
   "status": 404
  },
  "/nutrition-counseling": {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-connected-care/",
   "status": 200
  },
+ "/ortho-back-and-spine": {
+  "finalUrl": "https://www.beaconhealthsystem.org/back-and-spine-care/",
+  "status": 200
+ },
  "/ortho-concussions": {
   "finalUrl": "https://www.beaconhealthsystem.org/concussions/",
   "status": 200
  },
+ "/ortho-foot-and-ankle": {
+  "finalUrl": "https://www.beaconhealthsystem.org/foot-and-ankle-care/",
+  "status": 200
+ },
+ "/ortho-head-and-neck": {
+  "finalUrl": "https://www.beaconhealthsystem.org/neck-and-head-care/",
+  "status": 200
+ },
+ "/ortho-hip": {
+  "finalUrl": "https://www.beaconhealthsystem.org/hip-care/",
+  "status": 200
+ },
  "/ortho-joint-replacement-and-fractures": {
   "finalUrl": "https://www.beaconhealthsystem.org/joint-replacement/",
+  "status": 200
+ },
+ "/ortho-knee": {
+  "finalUrl": "https://www.beaconhealthsystem.org/knee-care/",
+  "status": 200
+ },
+ "/ortho-shoulder": {
+  "finalUrl": "https://www.beaconhealthsystem.org/shoulder-care/",
   "status": 200
  },
  "/ortho-sports-medicine": {
@@ -398,6 +1074,10 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/bone-and-joint-care/",
   "status": 200
  },
+ "/orthopedics-hand-wrist-and-elbow": {
+  "finalUrl": "https://www.beaconhealthsystem.org/bone-and-joint-care/",
+  "status": 200
+ },
  "/outpatient-mental-and-behavioral-health-care": {
   "finalUrl": "https://www.beaconhealthsystem.org/mental-and-behavioral-health-care/",
   "status": 200
@@ -406,17 +1086,145 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/access-patient-portals/",
   "status": 200
  },
+ "/phil-newbold-innovator-leader-trusted-mentor": {
+  "finalUrl": "https://www.beaconhealthsystem.org/news/2017/09/19/phil-newbold-innovator-leader-trusted-mentor/",
+  "status": 200
+ },
+ "/prostate-cancer-care": {
+  "finalUrl": "https://www.beaconhealthsystem.org/cancer-care/",
+  "status": 200
+ },
+ "/provider/bryan-a-boyer-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/christiaan-n-mamczak-do": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
  "/provider/daniel-fulkerson-md": {
   "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/gregg-ebersole-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/jackie-lenfestey-demont-np": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/jared-vogler-do-2": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/jeanna-geddes-np": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/joel-post-do": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/john-h-mahon-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/jose-l-lopez-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/kevin-c-anderson-md": {
+  "finalUrl": "https://www.beaconhealthsystem.org/provider/kevin-c-anderson-md/",
+  "status": 410
+ },
+ "/provider/kristine-e-jennings-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/linda-a-mansfield-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/m-omer-toor-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/m-uzair-saqlain-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/michael-j-hall-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/michael-r-messmer-do": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/randall-j-suttor-md": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/provider/thomas-moretti-mpa-pa-c": {
+  "finalUrl": "https://www.beaconhealthsystem.org/provider/thomas-moretti-mpa-pa-c/",
+  "status": 404
+ },
+ "/provider/walter-h-halloran-md-facs": {
+  "finalUrl": "https://providers.beaconhealthsystem.org/index.html",
+  "status": 404
+ },
+ "/ribbonofhope.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/RibbonOfHope.org",
   "status": 404
  },
  "/save-my-spot-at-medpoint-urgent-care": {
   "finalUrl": "https://www.beaconhealthsystem.org/news/2018/08/22/save-my-spot-at-medpoint-urgent-care/",
   "status": 200
  },
+ "/services/behavioral-health/anxiety": {
+  "finalUrl": "https://www.beaconhealthsystem.org/anxiety/",
+  "status": 200
+ },
+ "/services/behavioral-health/depression": {
+  "finalUrl": "https://www.beaconhealthsystem.org/depression-services/",
+  "status": 200
+ },
+ "/services/behavioral-health/ketamine-therapy": {
+  "finalUrl": "https://www.beaconhealthsystem.org/ketamine-therapy/",
+  "status": 200
+ },
+ "/services/behavioral-health/schizophrenia": {
+  "finalUrl": "https://www.beaconhealthsystem.org/schizophrenia/",
+  "status": 200
+ },
+ "/services/cancer-care/cancer-care": {
+  "finalUrl": "https://www.beaconhealthsystem.org/cancer-care/",
+  "status": 200
+ },
+ "/services/maternity/elkhart-general-center-for-women-and-children": {
+  "finalUrl": "https://www.beaconhealthsystem.org/elkhart-general-center-for-women-and-children/",
+  "status": 200
+ },
+ "/services/rehabilitation/physical-therapy": {
+  "finalUrl": "https://www.beaconhealthsystem.org/physical-therapy/",
+  "status": 200
+ },
+ "/services/stroke/stroke-care": {
+  "finalUrl": "https://www.beaconhealthsystem.org/stroke-care/",
+  "status": 200
+ },
+ "/services/weight-loss/medical-weight-loss": {
+  "finalUrl": "https://www.beaconhealthsystem.org/?page_id=20151",
+  "status": 404
+ },
  "/spine": {
   "finalUrl": "https://www.beaconhealthsystem.org/neurosurgery/",
   "status": 200
+ },
+ "/sstrefling@beaconhealthsystem.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/sstrefling@beaconhealthsystem.org",
+  "status": 404
  },
  "/stroke-education-and-resources": {
   "finalUrl": "https://www.beaconhealthsystem.org/stroke-education-and-resources-2/",
@@ -426,9 +1234,17 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/stroke-care/",
   "status": 200
  },
+ "/sunburst-races": {
+  "finalUrl": "https://sunburst.beaconhealthsystem.org/",
+  "status": 200
+ },
  "/the-watchman-difference": {
   "finalUrl": "https://www.beaconhealthsystem.org/left-atrial-appendage-closure-is-it-right-for-me/",
   "status": 200
+ },
+ "/thebeam@beaconhealthsystem.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/TheBeam@beaconhealthsystem.org",
+  "status": 404
  },
  "/transcatheter-aortic-valve-replacement-tavr": {
   "finalUrl": "https://www.beaconhealthsystem.org/transcatheter-aortic-valve-replacement/",
@@ -438,14 +1254,39 @@ export const REDIRECTS = {
   "finalUrl": "https://www.beaconhealthsystem.org/beacon-connected-care/",
   "status": 200
  },
+ "/valber@beaconhealthsystem.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/valber@beaconhealthsystem.org",
+  "status": 404
+ },
+ "/vascular-surgeons-interventional-radiology": {
+  "finalUrl": "https://www.beaconhealthsystem.org/vascular-surgeons-interventional-radiology/",
+  "status": 404
+ },
  "/watchman-at-beacon": {
   "finalUrl": "https://www.beaconhealthsystem.org/left-atrial-appendage-closure-is-it-right-for-me/",
   "status": 200
+ },
+ "/wp-admin/post.php?post=37280&action=edit&classic-editor": {
+  "finalUrl": "https://www.beaconhealthsystem.org/wp-admin/post.php?post=37280&action=edit&classic-editor",
+  "status": 500
+ },
+ "/www.beaconhealthsystem.org": {
+  "finalUrl": "https://www.beaconhealthsystem.org/www.BeaconHealthSystem.org",
+  "status": 404
  }
 };
 
 // WordPress taxonomy labels (<kind>:<slug> -> name): the filtered views compare slug(name).
 export const LABELS = {
+ "location_type:dining": "Dining",
+ "location_type:emergency-room": "Emergency Room",
+ "location_type:family-practice": "Family Practice Physician",
+ "location_type:fitness-center": "Fitness Center",
+ "location_type:gift-shop": "Gift Shop",
+ "location_type:hospital": "Hospital",
+ "location_type:rehabilitation-center": "Rehabilitation Center",
+ "location_type:specialists": "Specialists",
+ "location_type:trauma-center": "Trauma Center",
  "tag:2017": "2017",
  "tag:2018": "2018",
  "tag:healthyselfie": "#HealthySelfie",

@@ -18,7 +18,7 @@ import fs from 'fs';
 import path from 'path';
 import { createRewriter, rewriteHtml, SITE_ORIGIN } from './rewrite.js';
 import {
-  listPages, hrefs, readJson, writeJson, labelsFrom,
+  listPages, hrefs, readJson, writeJson, labelsFrom, redirectsFrom,
 } from './common.mjs';
 
 const args = process.argv.slice(2);
@@ -36,14 +36,8 @@ const pages = listPages(contentDir).map((p) => p.path).filter((p) => !NOT_PAGES.
 const map = readJson(path.join(linksDir, 'redirect-map.json'), {});
 const taxonomy = readJson(path.join(linksDir, 'taxonomy.json'), {});
 
-const decode = (s) => `${s || ''}`.replace(/&#0?39;|&#8217;|&rsquo;/g, "'").replace(/&quot;/g, '"')
-  .replace(/&#8211;|&ndash;/g, '–').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-  .replace(/&amp;/g, '&');
-const labels = Object.fromEntries(Object.entries(labelsFrom(taxonomy)).map(([k, v]) => [k, decode(v)]));
-// keep only what the rewriter reads
-const redirects = Object.fromEntries(Object.entries(map)
-  .filter(([, e]) => e && (e.finalUrl || e.status))
-  .map(([k, e]) => [k, { finalUrl: e.finalUrl || '', status: e.status || 0 }]));
+const labels = labelsFrom(taxonomy, map);
+const redirects = redirectsFrom(map); // only what the rewriter reads
 const rewriter = createRewriter({ pages, redirects, labels });
 const out = {};
 

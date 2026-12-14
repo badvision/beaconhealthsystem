@@ -35,15 +35,45 @@ export function writeJson(file, data, space = 1) {
   fs.writeFileSync(file, `${JSON.stringify(data, null, space)}\n`);
 }
 
-/** Taxonomy labels for the rewriter from migration-work/links/taxonomy.json. */
-export function labelsFrom(taxonomy) {
+const decode = (s) => `${s || ''}`.replace(/&#0?39;|&#8217;|&rsquo;/g, "'").replace(/&quot;/g, '"')
+  .replace(/&#8211;|&ndash;/g, '–').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+  .replace(/&amp;/g, '&');
+
+/**
+ * The redirect map as the rewriter reads it ({ finalUrl, status }). A Yext location that moved
+ * or was removed lands on its city directory with status 404 (`/in/south-bend?ourl=…`); when the
+ * directory itself is a page (directoryStatus 200, checked by resolve-redirects.mjs) it is the
+ * target, like on the source.
+ */
+export function redirectsFrom(map) {
+  return Object.fromEntries(Object.entries(map || {})
+    .filter(([, e]) => e && (e.finalUrl || e.status))
+    .map(([k, e]) => {
+      if (e.status === 404 && e.directoryStatus === 200 && e.directoryUrl) {
+        return [k, { finalUrl: e.directoryUrl, status: 200 }];
+      }
+      return [k, { finalUrl: e.finalUrl || '', status: e.status || 0 }];
+    }));
+}
+
+/**
+ * Taxonomy labels for the rewriter from migration-work/links/taxonomy.json (WordPress REST terms)
+ * and, for location types (not in the REST API), the archive titles of the redirect map
+ * ("Dining Archives > Beacon Health System" → "Dining").
+ */
+export function labelsFrom(taxonomy, map = {}) {
   const labels = {};
+  Object.entries(map).forEach(([k, e]) => {
+    const m = k.match(/^\/news\/location_type\/([^/]+)$/);
+    const title = e && (e.title || '').replace(/\s+Archives\b.*$/, '').trim();
+    if (m && title && e.status === 200) labels[`location_type:${m[1]}`] = decode(title);
+  });
   const kinds = {
-    tag: 'tag', category: 'category', author: 'author', 'event-category': 'event-category', location_type: 'category',
+    tag: 'tag', category: 'category', author: 'author', 'event-category': 'event-category',
   };
   Object.entries(kinds).forEach(([src, dst]) => {
     Object.entries((taxonomy && taxonomy[src]) || {}).forEach(([s, name]) => {
-      if (!labels[`${dst}:${s}`]) labels[`${dst}:${s}`] = name;
+      if (!labels[`${dst}:${s}`]) labels[`${dst}:${s}`] = decode(name);
     });
   });
   return labels;

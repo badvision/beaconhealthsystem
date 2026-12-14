@@ -12,8 +12,8 @@
  *
  * afterTransform: WordPress oEmbed cards (iframe.wp-embedded-content, a hidden blockquote holds
  * the link) become a plain link paragraph; WPBakery text separators become h3 headings; tag links
- * point at the news listing filtered by tag (tag archives are not migrated; article-list reads
- * ?tag=).
+ * point at the news listing filtered by tag (`/news?tag=<slug>`; tag archives are not migrated;
+ * news-filter/article-list read ?tag=).
  *
  * afterMetadata (after WebImporter.rules.createMetadata): the page metadata block is rebuilt with
  * the columns the query index needs: Title (post title), Description, Image (featured image when
@@ -206,10 +206,11 @@ function afterTransform(main, document) {
     sep.replaceWith(h);
   });
 
-  // tag links -> news listing filtered by tag
+  // tag links -> news listing filtered by tag (news-filter compares slugs, scripts/news.js)
   main.querySelectorAll('.single_tags a[href], .single-tags a[href], a[rel~="tag"][href]').forEach((a) => {
     const name = clean(a.textContent);
-    if (name) a.setAttribute('href', `/news/?tag=${encodeURIComponent(name)}`);
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (slug) a.setAttribute('href', `/news?tag=${slug}`);
   });
 }
 

@@ -216,3 +216,26 @@ export function selectEvents(events, state = {}, now = new Date()) {
     .filter((e) => eventMatches(e, state))
     .sort((a, b) => (past && !ranged ? b.start - a.start : a.start - b.start));
 }
+
+/**
+ * Events matching `state` in fuzzy relevance order: the date window and facets
+ * apply exactly as in `selectEvents`, but `q` goes through the search engine
+ * (scripts/fuzzy-search: Damerau–Levenshtein fuzzy + BM25) instead of the
+ * per-word substring check, so near-miss queries still match and results are
+ * relevance-ranked (not chronological).
+ * @returns {Promise<object[]|null>} Ranked events, or null when `q` is empty
+ *   or the engine is unavailable — callers fall back to `selectEvents`.
+ */
+export async function rankedEvents(events, state = {}, now = new Date()) {
+  if (!`${state.q || ''}`.trim()) return null;
+  const { rankDocs, EVENT_FIELDS } = await import('./fuzzy-search/rank.js');
+  const ranked = await rankDocs(events, EVENT_FIELDS, state.q);
+  if (!ranked) return null;
+  const past = state.past === '1' || state.past === true;
+  const ranged = Boolean(state.from || state.to);
+  const dated = new Set(events
+    .filter((e) => e.start)
+    .filter((e) => ranged || (past ? e.end < now : e.end >= now)));
+  return ranked
+    .filter((e) => dated.has(e) && eventMatches(e, { ...state, q: '' }));
+}

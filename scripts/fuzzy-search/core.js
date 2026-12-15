@@ -1,8 +1,7 @@
-/* eslint-disable max-classes-per-file, no-continue */
+/* eslint-disable max-classes-per-file */
 
 import getStopWords from './stop-words.js';
 import createTokenizer from './tokenizer.js';
-import createSimdEngine, { CHUNK_TERMS, MAX_TERM_LENGTH } from './simd.js';
 
 /**
  * Calculate restricted Damerau-Levenshtein distance (adjacent transpositions
@@ -62,57 +61,6 @@ function damerauLevenshtein(first, second, maxDistance = Infinity) {
   return Math.min(previous[second.length], cap);
 }
 
-/* Reused synchronous scratch for the scalar fuzzy pre-pass below. Search is
- * synchronous, so this module-level scratch cannot interleave across calls.
- * Sized for query tokens up to MAX_TERM_LENGTH - 2 code units, which keeps
- * every candidate length (and distinct-character count) within the buffers. */
-const bagQueryHist = new Uint8Array(256);
-const bagQueryTouched = new Uint16Array(MAX_TERM_LENGTH);
-const bagTermHist = new Uint8Array(256);
-const bagTermTouched = new Uint16Array(MAX_TERM_LENGTH);
-
-/**
- * Lower-bound check for the scalar fuzzy pre-pass: bag (character-multiset)
- * distance between two strings is at most twice their edit distance, so a
- * term whose bag difference exceeds 2 * maxDistance cannot be within
- * maxDistance edits and skips the dynamic program. Only code units below 256
- * are counted; ignoring the rest weakens the bound but never invalidates it.
- * The caller must have built the query histogram before calling.
- * @param {string} term Candidate token to test
- * @param {number} bound Twice the edit threshold
- * @param {number} queryCount Distinct query code units below 256
- * @returns {boolean} Whether the term could still match
- */
-function bagWithin(term, bound, queryCount) {
-  let touchedCount = 0;
-  let excess = 0;
-  for (let j = 0; j < term.length; j += 1) {
-    const c = term.charCodeAt(j);
-    if (c < 256) {
-      if (bagTermHist[c] >= bagQueryHist[c]) excess += 1;
-      if (bagTermHist[c] === 0) {
-        bagTermTouched[touchedCount] = c;
-        touchedCount += 1;
-      }
-      bagTermHist[c] += 1;
-    }
-    if (excess > bound) break;
-  }
-  let within = excess <= bound;
-  if (within) {
-    for (let q = 0; q < queryCount; q += 1) {
-      const c = bagQueryTouched[q];
-      if (bagTermHist[c] < bagQueryHist[c]) excess += bagQueryHist[c] - bagTermHist[c];
-      if (excess > bound) {
-        within = false;
-        break;
-      }
-    }
-  }
-  for (let k = 0; k < touchedCount; k += 1) bagTermHist[bagTermTouched[k]] = 0;
-  return within;
-}
-
 /**
  * @typedef {object} Token
  * @property {string} text Original form of the token
@@ -134,7 +82,6 @@ function bagWithin(term, bound, queryCount) {
  * @property {string[]} skipFields List of fields to skip
  * @property {string} [endpoint] Optional endpoint for fetching search data
  * @property {Set<string>} [stopWords] Preloaded normalized stop words
- * @property {'auto'|'scalar'|'simd'} [acceleration] Fuzzy-distance backend selection
  *
  * @typedef {object} FieldMatch
  * @property {Field} field
@@ -169,9 +116,6 @@ function bagWithin(term, bound, queryCount) {
  * @property {(value: string, callback: TokenVisitor) => void} forEachToken
  */
 
-/** Pending terms per field that trigger a merge into the sorted lookup array. */
-const PENDING_MERGE_THRESHOLD = 512;
-
 class FieldIndex {
   /**
    * @type {Map<string, Term>}
@@ -182,17 +126,6 @@ class FieldIndex {
    * @type {Map<number, Array<Term>>}
    */
   #lengths = new Map();
-
-  /** Terms sorted by normalized form for O(log n) prefix lookup; merged in batches. */
-  #sortedTerms = [];
-
-  /** Terms appended since the last merge, in insertion order. */
-  #pendingTerms = [];
-
-  /** Insertion position per term, preserving original #terms iteration order for hits. */
-  #termSeq = new Map();
-
-  #nextSeq = 0;
 
   #documentLengths = [];
 
@@ -224,19 +157,15 @@ class FieldIndex {
    * @param {number} documentIndex Document index
    * @param {number} tokenIndex Token position within the field
    * @param {number} termFrequency Term occurrences in the document field
-   * @param {number} inverseDocumentFrequency Per-term IDF cached for this query
-   * @param {number} averageDocumentLength Corpus average document length for this query
    */
-  #addFieldMatch(
-    fieldMatches,
-    candidate,
-    documentIndex,
-    tokenIndex,
-    termFrequency,
-    inverseDocumentFrequency,
-    averageDocumentLength,
-  ) {
+  #addFieldMatch(fieldMatches, candidate, documentIndex, tokenIndex, termFrequency) {
+    const documentCount = this.#documentLengths.length;
+    const averageDocumentLength = this.#totalDocumentLength / documentCount || 1;
     const documentLength = this.#documentLengths[documentIndex];
+    const { documentFrequency } = candidate.term;
+    const inverseDocumentFrequency = Math.log1p(
+      (documentCount - documentFrequency + 0.5) / (documentFrequency + 0.5),
+    );
     const k1 = 1.2;
     const b = 0.75;
     const lengthNormalization = 1 - b + (b * (documentLength / averageDocumentLength));
@@ -265,11 +194,30 @@ class FieldIndex {
   }
 
   /**
+   * Classify a direct token match, ordered by relevance quality.
+   * @param {Token} queryToken Prepared query token
+   * @param {Term} candidate Indexed term
+   * @returns {{type: string, quality: number}|null} Match classification
+   */
+  static #classifyTerm(queryToken, candidate) {
+    if (candidate.normalized === queryToken.normalized) {
+      return { type: 'exact', quality: 100 };
+    }
+    if (queryToken.normalized.length === 2) {
+      return null;
+    }
+    if (candidate.normalized.startsWith(queryToken.normalized)) {
+      return { type: 'prefix', quality: 85 };
+    }
+    return null;
+  }
+
+  /**
   * Add one document's tokens to this field index
   * @param {object} document Search document
   * @param {number} documentIndex Index of the document being appended
   */
-  addDocument(document, documentIndex, simd) {
+  addDocument(document, documentIndex) {
     let tokenIndex = 0;
     const value = this.#get ? this.#get(document) : document[this.name];
     this.#tokenize.forEachToken(value, (_text, normalized) => {
@@ -279,13 +227,7 @@ class FieldIndex {
         this.#terms.set(normalized, term);
         const { length } = term.normalized;
         if (!this.#lengths.has(length)) this.#lengths.set(length, []);
-        const bucket = this.#lengths.get(length);
-        bucket.push(term);
-        if (simd) simd.append(bucket, normalized);
-        this.#termSeq.set(term, this.#nextSeq);
-        this.#nextSeq += 1;
-        this.#pendingTerms.push(term);
-        if (this.#pendingTerms.length >= PENDING_MERGE_THRESHOLD) this.#mergePendingTerms();
+        this.#lengths.get(length).push(term);
       }
 
       const lastPosting = term.postings.length - 3;
@@ -302,105 +244,11 @@ class FieldIndex {
   }
 
   /**
-   * Merge pending terms into the sorted lookup array in batches.
-   * @returns {void}
-   */
-  #mergePendingTerms() {
-    const pending = this.#pendingTerms.sort((first, second) => (
-      first.normalized < second.normalized ? -1 : 1
-    ));
-    const merged = [];
-    let i = 0;
-    let j = 0;
-    while (i < this.#sortedTerms.length && j < pending.length) {
-      if (this.#sortedTerms[i].normalized < pending[j].normalized) {
-        merged.push(this.#sortedTerms[i]);
-        i += 1;
-      } else {
-        merged.push(pending[j]);
-        j += 1;
-      }
-    }
-    while (i < this.#sortedTerms.length) {
-      merged.push(this.#sortedTerms[i]);
-      i += 1;
-    }
-    while (j < pending.length) {
-      merged.push(pending[j]);
-      j += 1;
-    }
-    this.#sortedTerms = merged;
-    this.#pendingTerms = [];
-  }
-
-  /**
-   * Collect exact and prefix matches in original term insertion order.
-   * @param {string} normalized Normalized query token
-   * @param {Array<Term>} hits Receives matching terms in insertion order
-   * @returns {void}
-   */
-  #collectDirectHits(normalized, hits) {
-    const exactTerm = this.#terms.get(normalized);
-    if (exactTerm) hits.push(exactTerm);
-    if (normalized.length <= 2) return;
-    const sorted = this.#sortedTerms;
-    let low = 0;
-    let high = sorted.length;
-    while (low < high) {
-      const middle = Math.floor((low + high) / 2);
-      if (sorted[middle].normalized < normalized) low = middle + 1;
-      else high = middle;
-    }
-    for (let i = low; i < sorted.length; i += 1) {
-      const term = sorted[i];
-      if (!term.normalized.startsWith(normalized)) break;
-      if (term !== exactTerm) hits.push(term);
-    }
-    for (let i = 0; i < this.#pendingTerms.length; i += 1) {
-      const term = this.#pendingTerms[i];
-      if (term.normalized.startsWith(normalized) && term !== exactTerm) hits.push(term);
-    }
-    hits.sort((first, second) => this.#termSeq.get(first) - this.#termSeq.get(second));
-  }
-
-  /**
-   * Record one fuzzy term's postings when the document is not already matched.
-   * @param {Map<number, FieldMatch>} fieldMatches Document matches
-   * @param {Token} query Prepared query token
-   * @param {Term} term Fuzzy-matched indexed term
-   * @param {number} distance Edit distance within maxDistance
-   * @param {(term: Term) => number} idfOf Per-query IDF cache accessor
-   * @param {number} averageDocumentLength Corpus average document length for this query
-   * @returns {void}
-   */
-  #addFuzzyMatch(fieldMatches, query, term, distance, idfOf, averageDocumentLength) {
-    const fuzzyMatch = {
-      query, term, type: 'fuzzy', quality: 50 - (distance * 10),
-    };
-    const inverseDocumentFrequency = idfOf(term);
-    for (let i = 0; i < term.postings.length; i += 3) {
-      const documentIndex = term.postings[i];
-      // Fuzzy matching is a per-document fallback after all direct matches.
-      if (!fieldMatches.has(documentIndex)) {
-        this.#addFieldMatch(
-          fieldMatches,
-          fuzzyMatch,
-          documentIndex,
-          term.postings[i + 1],
-          term.postings[i + 2],
-          inverseDocumentFrequency,
-          averageDocumentLength,
-        );
-      }
-    }
-  }
-
-  /**
    * Find direct and fuzzy postings for one query token in a field.
    * @param {Token} query Prepared query token
    * @returns {Map<number, FieldMatch>} Best match by document index
    */
-  findMatches(query, simd) {
+  findMatches(query) {
     const { normalized } = query;
     /**
      * @type {Map<number, FieldMatch>}
@@ -410,35 +258,14 @@ class FieldIndex {
      * @type {Set<string>}
      */
     const directTerms = new Set();
-    const documentCount = this.#documentLengths.length;
-    const averageDocumentLength = this.#totalDocumentLength / documentCount || 1;
-    /**
-     * IDF depends on the document count and term frequency, both stable within
-     * one query; caching per term avoids recomputing it for every posting.
-     * @type {Map<Term, number>}
-     */
-    const idfCache = new Map();
-    const idfOf = (term) => {
-      let idf = idfCache.get(term);
-      if (idf === undefined) {
-        idf = Math.log1p(
-          (documentCount - term.documentFrequency + 0.5) / (term.documentFrequency + 0.5),
-        );
-        idfCache.set(term, idf);
-      }
-      return idf;
-    };
 
-    const hits = [];
-    this.#collectDirectHits(normalized, hits);
-    for (let h = 0; h < hits.length; h += 1) {
-      const term = hits[h];
-      const match = term.normalized === normalized
-        ? { type: 'exact', quality: 100 }
-        : { type: 'prefix', quality: 85 };
+    this.#terms.forEach((term) => {
+      const match = FieldIndex.#classifyTerm(query, term);
+      if (!match) {
+        return;
+      }
       directTerms.add(term.normalized);
       const candidate = { ...match, query, term };
-      const inverseDocumentFrequency = idfOf(term);
       for (let i = 0; i < term.postings.length; i += 3) {
         this.#addFieldMatch(
           fieldMatches,
@@ -446,11 +273,9 @@ class FieldIndex {
           term.postings[i],
           term.postings[i + 1],
           term.postings[i + 2],
-          inverseDocumentFrequency,
-          averageDocumentLength,
         );
       }
-    }
+    });
 
     const { length } = normalized;
     if (length >= 3) {
@@ -458,72 +283,31 @@ class FieldIndex {
       for (let candidateLength = Math.max(3, length - maxDistance);
         candidateLength <= length + maxDistance;
         candidateLength += 1) {
-        const terms = this.#lengths.get(candidateLength);
-        if (!terms) continue;
-        const useSimd = simd && length <= MAX_TERM_LENGTH && candidateLength <= MAX_TERM_LENGTH;
-        if (useSimd) {
-          // The kernel filters each chunk to terms within maxDistance, so this
-          // loop visits fuzzy hits instead of sweeping the whole bucket.
-          for (let offset = 0; offset < terms.length; offset += CHUNK_TERMS) {
-            const hitCount = simd.distancesFiltered(normalized, terms, offset, maxDistance);
-            const pairs = simd.hits;
-            for (let h = 0; h < hitCount; h += 1) {
-              const term = terms[offset + pairs[h * 2]];
-              if (directTerms.has(term.normalized)) continue;
-              this.#addFuzzyMatch(
+        (this.#lengths.get(candidateLength) || []).forEach((term) => {
+          if (directTerms.has(term.normalized)) {
+            return;
+          }
+          const distance = damerauLevenshtein(normalized, term.normalized, maxDistance);
+          if (distance > maxDistance) {
+            return;
+          }
+          const fuzzyMatch = {
+            query, term, type: 'fuzzy', quality: 50 - (distance * 10),
+          };
+          for (let i = 0; i < term.postings.length; i += 3) {
+            const documentIndex = term.postings[i];
+            // Fuzzy matching is a per-document fallback after all direct matches.
+            if (!fieldMatches.has(documentIndex)) {
+              this.#addFieldMatch(
                 fieldMatches,
-                query,
-                term,
-                pairs[h * 2 + 1],
-                idfOf,
-                averageDocumentLength,
+                fuzzyMatch,
+                documentIndex,
+                term.postings[i + 1],
+                term.postings[i + 2],
               );
             }
           }
-        } else {
-          // Scalar pre-pass: a term whose character-multiset difference from
-          // the query exceeds twice the edit threshold cannot be within
-          // maxDistance (bag distance <= 2 * edit distance) and skips the
-          // dynamic program, which dominates this path. Gated to tokens
-          // short enough for the fixed scratch buffers; longer tokens keep
-          // the plain loop.
-          const useBag = length <= MAX_TERM_LENGTH - 2;
-          let bagBound = 0;
-          let bagQueryCount = 0;
-          if (useBag) {
-            bagBound = 2 * maxDistance;
-            for (let i = 0; i < length; i += 1) {
-              const c = normalized.charCodeAt(i);
-              if (c < 256) {
-                if (bagQueryHist[c] === 0) {
-                  bagQueryTouched[bagQueryCount] = c;
-                  bagQueryCount += 1;
-                }
-                bagQueryHist[c] += 1;
-              }
-            }
-          }
-          for (let termIndex = 0; termIndex < terms.length; termIndex += 1) {
-            const term = terms[termIndex];
-            if (directTerms.has(term.normalized)) continue;
-            if (useBag && !bagWithin(term.normalized, bagBound, bagQueryCount)) continue;
-            const distance = damerauLevenshtein(normalized, term.normalized, maxDistance);
-            if (distance > maxDistance) continue;
-            this.#addFuzzyMatch(
-              fieldMatches,
-              query,
-              term,
-              distance,
-              idfOf,
-              averageDocumentLength,
-            );
-          }
-          if (useBag) {
-            for (let q = 0; q < bagQueryCount; q += 1) {
-              bagQueryHist[bagQueryTouched[q]] = 0;
-            }
-          }
-        }
+        });
       }
     }
     return fieldMatches;
@@ -543,13 +327,6 @@ export default class SearchIndex {
 
   #tokenizer;
 
-  #simd = null;
-
-  /** Actual initialized backend; unsupported token lengths still use scalar distance. */
-  get acceleration() {
-    return this.#simd ? 'simd' : 'scalar';
-  }
-
   /**
    * @param {IndexConfig} [config] Initialization dependencies and search options
    */
@@ -566,26 +343,13 @@ export default class SearchIndex {
   }
 
   /**
-   * Create a search index after loading stop words and the requested acceleration backend.
+   * Create a search index after loading only the locale's stop-word list.
    * @param {IndexConfig} [config] Initialization dependencies and search options
    * @returns {Promise<SearchIndex>} Ready index
    */
   static async create(config = {}) {
-    const acceleration = config.acceleration || 'auto';
-    if (!['auto', 'scalar', 'simd'].includes(acceleration)) {
-      throw new TypeError(`Unknown search acceleration: ${acceleration}`);
-    }
     const stopWords = await getStopWords(config.locale || 'en');
-    const index = new SearchIndex({ ...config, stopWords });
-    if (acceleration !== 'scalar') {
-      try {
-        index.#simd = await createSimdEngine();
-      } catch (error) {
-        // Loading/compiling WASM can be forbidden by CSP or unsupported by the browser.
-        if (acceleration === 'simd') throw error;
-      }
-    }
-    return index;
+    return new SearchIndex({ ...config, stopWords });
   }
 
   /**
@@ -596,7 +360,7 @@ export default class SearchIndex {
     const documentIndex = this.#documents.length;
     this.#documents.push(document);
     Object.values(this.#index).forEach((fieldIndex) => (
-      fieldIndex.addDocument(document, documentIndex, this.#simd)
+      fieldIndex.addDocument(document, documentIndex)
     ));
   }
 
@@ -617,7 +381,7 @@ export default class SearchIndex {
        */
       const bestByDocument = new Map();
       Object.values(this.#index).forEach((fieldIndex) => {
-        const fieldMatches = fieldIndex.findMatches(queryToken, this.#simd);
+        const fieldMatches = fieldIndex.findMatches(queryToken);
         fieldMatches.forEach((match, documentIndex) => {
           const weightedMatch = { ...match };
           delete weightedMatch.quality;

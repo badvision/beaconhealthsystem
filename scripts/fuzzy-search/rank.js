@@ -1,14 +1,15 @@
 /*
  * rank.js — fuzzy relevance ranking for the query-index-driven news and event lists.
  *
- * Wraps the in-browser search engine (scripts/fuzzy-search/core.js: Damerau–
- * Levenshtein fuzzy matching + BM25 ranking, WASM SIMD with scalar fallback,
- * ported from the AEM block-search feature) as a ranking service: one index
- * per document set (WeakMap-cached), then relevance-ordered queries. The
- * engine is loaded on demand (dynamic import from the callers), so pages
- * without a keyword query never fetch it. Under a strict CSP the WASM compile
- * can be blocked; SearchIndex 'auto' then falls back to scalar — same
- * results, still fast at news-scale corpora.
+ * Wraps the in-browser search engine in scripts/fuzzy-search/core.js — the
+ * site-search engine from https://github.com/klcodanr/fuzzy-site-search
+ * (BM25 scoring, locale-aware tokenization and stop words, exact and prefix
+ * matches plus Damerau–Levenshtein typo correction for longer words; no
+ * substring matching, and queries whose tokens are too short are not
+ * searched) — as a ranking service: one index per document set
+ * (WeakMap-cached), then relevance-ordered queries. The engine is loaded on
+ * demand (dynamic import from the callers), so pages without a keyword query
+ * never fetch it. Plain JavaScript, no WASM and no runtime dependencies.
  */
 import SearchIndex from './core.js';
 

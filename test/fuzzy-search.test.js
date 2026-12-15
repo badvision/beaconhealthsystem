@@ -72,6 +72,14 @@ test('rankDocs: relevance order — title match (weight 3) outranks description-
   );
 });
 
+test('rankDocs: very short queries are not searched (engine semantics)', async () => {
+  // klcodanr/fuzzy-site-search intentionally avoids substring matching and
+  // does not search tokens shorter than the engine's minimum — empty results,
+  // not a fallback to the substring matcher
+  assert.deepEqual(await rankDocs(articles, NEWS_FIELDS, 'ca'), []);
+  assert.deepEqual(await rankDocs(articles, NEWS_FIELDS, 'c'), []);
+});
+
 test('rankDocs: repeated queries reuse the cached index', async () => {
   const docs = [...articles];
   const first = await rankDocs(docs, NEWS_FIELDS, 'heart');

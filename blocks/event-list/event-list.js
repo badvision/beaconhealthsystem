@@ -23,7 +23,7 @@ import { wiringHandle } from '../../scripts/wiring.js';
 import {
   DEFAULT_EVENT_SOURCE, DEFAULT_EVENT_FALLBACK, EVENT_LOCK_KEYS, normaliseEvent, zoned, sameDay,
   formatRange,
-  fmtDate, fmtMonth, fmtWeekday, fmtBadgeMonth, filterOptions, selectEvents,
+  fmtDate, fmtMonth, fmtWeekday, fmtBadgeMonth, filterOptions, selectEvents, rankedEvents,
 } from '../../scripts/events.js';
 import { pageOf, withLocked, normalizeState } from '../../scripts/filter-state.js';
 
@@ -389,8 +389,18 @@ function renderList(block, events, config, intro, subscribe) {
     past: state.past ? '1' : '',
   });
 
-  const render = () => {
-    const pool = selectEvents(events, asFilterState());
+  let renderSeq = 0;
+  const render = async () => {
+    renderSeq += 1;
+    const seq = renderSeq;
+    let pool = selectEvents(events, asFilterState());
+    if (state.q) {
+      // fuzzy relevance ranking (scripts/fuzzy-search); falls back to the
+      // chronological pool above when the query is empty or the engine is unavailable
+      const ranked = await rankedEvents(events, asFilterState());
+      if (seq !== renderSeq) return; // a newer render superseded this one
+      if (ranked) pool = ranked;
+    }
     const pages = Math.max(1, Math.ceil(pool.length / pageSize));
     state.page = Math.min(Math.max(state.page, 0), pages - 1);
     const slice = pool.slice(state.page * pageSize, (state.page + 1) * pageSize);
@@ -402,11 +412,16 @@ function renderList(block, events, config, intro, subscribe) {
     modeBtn.setAttribute('aria-pressed', state.past ? 'true' : 'false');
 
     if (slice.length) {
-      const first = slice[0].start;
-      const last = slice[slice.length - 1].start;
-      const [from, to] = state.past ? [last, first] : [first, last];
-      const fromLabel = !state.past && state.page === 0 ? 'Now' : fmtDate.format(from);
-      range.textContent = sameDay(from, to) && fromLabel !== 'Now' ? fromLabel : `${fromLabel} - ${fmtDate.format(to)}`;
+      if (state.q) {
+        // ranked results are not chronological; the date-range label would mislead
+        range.textContent = `${pool.length} ${pool.length === 1 ? 'result' : 'results'}`;
+      } else {
+        const first = slice[0].start;
+        const last = slice[slice.length - 1].start;
+        const [from, to] = state.past ? [last, first] : [first, last];
+        const fromLabel = !state.past && state.page === 0 ? 'Now' : fmtDate.format(from);
+        range.textContent = sameDay(from, to) && fromLabel !== 'Now' ? fromLabel : `${fromLabel} - ${fmtDate.format(to)}`;
+      }
     } else {
       range.textContent = state.past ? 'Past events' : 'Upcoming events';
     }
@@ -491,9 +506,19 @@ function renderListOnly(block, events, config, intro, wire) {
   nav.append(prevBtn, nextBtn, todayBtn, range);
   const results = el('div', 'event-list-results');
 
-  const render = () => {
+  let renderSeq = 0;
+  const render = async () => {
+    renderSeq += 1;
+    const seq = renderSeq;
     const past = state.past === '1';
-    const pool = selectEvents(events, state);
+    let pool = selectEvents(events, state);
+    if (state.q) {
+      // fuzzy relevance ranking (scripts/fuzzy-search); falls back to the
+      // chronological pool above when the query is empty or the engine is unavailable
+      const ranked = await rankedEvents(events, state);
+      if (seq !== renderSeq) return; // a newer render superseded this one
+      if (ranked) pool = ranked;
+    }
     const pages = Math.max(1, Math.ceil(pool.length / pageSize));
     const page = Math.min(pageOf(state), pages);
     const slice = pool.slice((page - 1) * pageSize, page * pageSize);
@@ -505,12 +530,17 @@ function renderListOnly(block, events, config, intro, wire) {
     todayBtn.disabled = page <= 1;
 
     if (slice.length) {
-      const first = slice[0].start;
-      const last = slice[slice.length - 1].start;
-      const [from, to] = past ? [last, first] : [first, last];
-      const now = !past && page === 1 && !state.from && !state.to;
-      const fromLabel = now ? 'Now' : fmtDate.format(from);
-      range.textContent = sameDay(from, to) && !now ? fromLabel : `${fromLabel} - ${fmtDate.format(to)}`;
+      if (state.q) {
+        // ranked results are not chronological; the date-range label would mislead
+        range.textContent = `${pool.length} ${pool.length === 1 ? 'result' : 'results'}`;
+      } else {
+        const first = slice[0].start;
+        const last = slice[slice.length - 1].start;
+        const [from, to] = past ? [last, first] : [first, last];
+        const now = !past && page === 1 && !state.from && !state.to;
+        const fromLabel = now ? 'Now' : fmtDate.format(from);
+        range.textContent = sameDay(from, to) && !now ? fromLabel : `${fromLabel} - ${fmtDate.format(to)}`;
+      }
     } else {
       range.textContent = past ? 'Past events' : 'Upcoming events';
     }

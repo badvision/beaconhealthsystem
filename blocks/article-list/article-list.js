@@ -18,7 +18,7 @@ import {
 } from '../../scripts/query-index.js';
 import { wiringHandle } from '../../scripts/wiring.js';
 import {
-  NEWS_DEFAULTS, NEWS_LOCK_KEYS, toArticle, slug, filterArticles,
+  NEWS_DEFAULTS, NEWS_LOCK_KEYS, toArticle, slug, filterArticles, rankedArticles,
 } from '../../scripts/news.js';
 import { pageOf, withLocked, normalizeState } from '../../scripts/filter-state.js';
 
@@ -363,8 +363,18 @@ export default async function decorate(block) {
     }
   }
 
-  const render = () => {
-    const list = filterArticles(articles, state, config, here);
+  let renderSeq = 0;
+  const render = async () => {
+    renderSeq += 1;
+    const seq = renderSeq;
+    let list = filterArticles(articles, state, config, here);
+    if (state.q) {
+      // fuzzy relevance ranking (scripts/fuzzy-search); falls back to the
+      // substring list above when the query is empty or the engine is unavailable
+      const ranked = await rankedArticles(articles, state, config, here);
+      if (seq !== renderSeq) return; // a newer render superseded this one
+      if (ranked) list = ranked;
+    }
     const totalPages = paginate ? Math.max(1, Math.ceil(list.length / pageSize)) : 1;
     state.page = Math.min(state.page, totalPages);
     const start = paginate ? (state.page - 1) * pageSize : 0;

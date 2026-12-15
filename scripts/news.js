@@ -116,3 +116,20 @@ export const NEWS_SCHEMA = {
 };
 
 export const NEWS_LOCK_KEYS = ['category', 'tag', 'author'];
+
+/**
+ * News articles matching `filters` in fuzzy relevance order: scope and facets
+ * apply exactly as in `filterArticles`, but `q` goes through the search engine
+ * (scripts/fuzzy-search: Damerau–Levenshtein fuzzy + BM25) instead of
+ * substring, so near-miss queries still match and results are relevance-ranked.
+ * @returns {Promise<object[]|null>} Ranked articles, or null when `q` is empty
+ *   or the engine is unavailable — callers fall back to `filterArticles`.
+ */
+export async function rankedArticles(articles, filters = {}, config = {}, here = '') {
+  const { rankDocs, NEWS_FIELDS } = await import('./fuzzy-search/rank.js');
+  const ranked = await rankDocs(articles, NEWS_FIELDS, filters.q);
+  if (!ranked) return null;
+  const scoped = new Set(scopeArticles(articles, config, here));
+  return ranked
+    .filter((a) => scoped.has(a) && articleMatches(a, { ...filters, q: '' }));
+}
